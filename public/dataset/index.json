@@ -4799,6 +4799,202 @@
         "zygarde cell": {
             "name": "Zygarde Cell",
             "path": "/dataset/pokedex/Zygarde Cell.json"
+        },
+        "absol (mega z form)": {
+            "name": "Absol (Mega Z Form)",
+            "path": "/dataset/pokedex/Absol (Mega Z Form).json"
+        },
+        "barbaracle (mega form)": {
+            "name": "Barbaracle (Mega Form)",
+            "path": "/dataset/pokedex/Barbaracle (Mega Form).json"
+        },
+        "baxcalibur (mega form)": {
+            "name": "Baxcalibur (Mega Form)",
+            "path": "/dataset/pokedex/Baxcalibur (Mega Form).json"
+        },
+        "chandelure (mega form)": {
+            "name": "Chandelure (Mega Form)",
+            "path": "/dataset/pokedex/Chandelure (Mega Form).json"
+        },
+        "chesnaught (mega form)": {
+            "name": "Chesnaught (Mega Form)",
+            "path": "/dataset/pokedex/Chesnaught (Mega Form).json"
+        },
+        "chimecho (mega form)": {
+            "name": "Chimecho (Mega Form)",
+            "path": "/dataset/pokedex/Chimecho (Mega Form).json"
+        },
+        "clefable (mega form)": {
+            "name": "Clefable (Mega Form)",
+            "path": "/dataset/pokedex/Clefable (Mega Form).json"
+        },
+        "crabominable (mega form)": {
+            "name": "Crabominable (Mega Form)",
+            "path": "/dataset/pokedex/Crabominable (Mega Form).json"
+        },
+        "darkrai (mega form)": {
+            "name": "Darkrai (Mega Form)",
+            "path": "/dataset/pokedex/Darkrai (Mega Form).json"
+        },
+        "delphox (mega form)": {
+            "name": "Delphox (Mega Form)",
+            "path": "/dataset/pokedex/Delphox (Mega Form).json"
+        },
+        "dragalge (mega form)": {
+            "name": "Dragalge (Mega Form)",
+            "path": "/dataset/pokedex/Dragalge (Mega Form).json"
+        },
+        "dragonite (mega form)": {
+            "name": "Dragonite (Mega Form)",
+            "path": "/dataset/pokedex/Dragonite (Mega Form).json"
+        },
+        "drampa (mega form)": {
+            "name": "Drampa (Mega Form)",
+            "path": "/dataset/pokedex/Drampa (Mega Form).json"
+        },
+        "eelektross (mega form)": {
+            "name": "Eelektross (Mega Form)",
+            "path": "/dataset/pokedex/Eelektross (Mega Form).json"
+        },
+        "emboar (mega form)": {
+            "name": "Emboar (Mega Form)",
+            "path": "/dataset/pokedex/Emboar (Mega Form).json"
+        },
+        "excadrill (mega form)": {
+            "name": "Excadrill (Mega Form)",
+            "path": "/dataset/pokedex/Excadrill (Mega Form).json"
+        },
+        "falinks (mega form)": {
+            "name": "Falinks (Mega Form)",
+            "path": "/dataset/pokedex/Falinks (Mega Form).json"
+        },
+        "feraligatr (mega form)": {
+            "name": "Feraligatr (Mega Form)",
+            "path": "/dataset/pokedex/Feraligatr (Mega Form).json"
+        },
+        "floette (eternal flower)": {
+            "name": "Floette (Eternal Flower)",
+            "path": "/dataset/pokedex/Floette (Eternal Flower).json"
+        },
+        "floette (mega form)": {
+            "name": "Floette (Mega Form)",
+            "path": "/dataset/pokedex/Floette (Mega Form).json"
+        },
+        "froslass (mega form)": {
+            "name": "Froslass (Mega Form)",
+            "path": "/dataset/pokedex/Froslass (Mega Form).json"
+        },
+        "garchomp (mega z form)": {
+            "name": "Garchomp (Mega Z Form)",
+            "path": "/dataset/pokedex/Garchomp (Mega Z Form).json"
+        },
+        "glimmora (mega form)": {
+            "name": "Glimmora (Mega Form)",
+            "path": "/dataset/pokedex/Glimmora (Mega Form).json"
+        },
+        "golisopod (mega form)": {
+            "name": "Golisopod (Mega Form)",
+            "path": "/dataset/pokedex/Golisopod (Mega Form).json"
+        },
+        "golurk (mega form)": {
+            "name": "Golurk (Mega Form)",
+            "path": "/dataset/pokedex/Golurk (Mega Form).json"
+        },
+        "greninja (mega form)": {
+            "name": "Greninja (Mega Form)",
+            "path": "/dataset/pokedex/Greninja (Mega Form).json"
+        },
+        "hawlucha (mega form)": {
+            "name": "Hawlucha (Mega Form)",
+            "path": "/dataset/pokedex/Hawlucha (Mega Form).json"
+        },
+        "heatran (mega form)": {
+            "name": "Heatran (Mega Form)",
+            "path": "/dataset/pokedex/Heatran (Mega Form).json"
+        },
+        "lucario (mega z form)": {
+            "name": "Lucario (Mega Z Form)",
+            "path": "/dataset/pokedex/Lucario (Mega Z Form).json"
+        },
+        "magearna (mega form)": {
+            "name": "Magearna (Mega Form)",
+            "path": "/dataset/pokedex/Magearna (Mega Form).json"
+        },
+        "magearna (mega original form)": {
+            "name": "Magearna (Mega Original Form)",
+            "path": "/dataset/pokedex/Magearna (Mega Original Form).json"
+        },
+        "malamar (mega form)": {
+            "name": "Malamar (Mega Form)",
+            "path": "/dataset/pokedex/Malamar (Mega Form).json"
+        },
+        "meganium (mega form)": {
+            "name": "Meganium (Mega Form)",
+            "path": "/dataset/pokedex/Meganium (Mega Form).json"
+        },
+        "meowstic (mega form)": {
+            "name": "Meowstic (Mega Form)",
+            "path": "/dataset/pokedex/Meowstic (Mega Form).json"
+        },
+        "pyroar (mega form)": {
+            "name": "Pyroar (Mega Form)",
+            "path": "/dataset/pokedex/Pyroar (Mega Form).json"
+        },
+        "raichu (mega x form)": {
+            "name": "Raichu (Mega X Form)",
+            "path": "/dataset/pokedex/Raichu (Mega X Form).json"
+        },
+        "raichu (mega y form)": {
+            "name": "Raichu (Mega Y Form)",
+            "path": "/dataset/pokedex/Raichu (Mega Y Form).json"
+        },
+        "scolipede (mega form)": {
+            "name": "Scolipede (Mega Form)",
+            "path": "/dataset/pokedex/Scolipede (Mega Form).json"
+        },
+        "scovillain (mega form)": {
+            "name": "Scovillain (Mega Form)",
+            "path": "/dataset/pokedex/Scovillain (Mega Form).json"
+        },
+        "scrafty (mega form)": {
+            "name": "Scrafty (Mega Form)",
+            "path": "/dataset/pokedex/Scrafty (Mega Form).json"
+        },
+        "skarmory (mega form)": {
+            "name": "Skarmory (Mega Form)",
+            "path": "/dataset/pokedex/Skarmory (Mega Form).json"
+        },
+        "staraptor (mega form)": {
+            "name": "Staraptor (Mega Form)",
+            "path": "/dataset/pokedex/Staraptor (Mega Form).json"
+        },
+        "starmie (mega form)": {
+            "name": "Starmie (Mega Form)",
+            "path": "/dataset/pokedex/Starmie (Mega Form).json"
+        },
+        "tatsugiri (mega curly form)": {
+            "name": "Tatsugiri (Mega Curly Form)",
+            "path": "/dataset/pokedex/Tatsugiri (Mega Curly Form).json"
+        },
+        "tatsugiri (mega droopy form)": {
+            "name": "Tatsugiri (Mega Droopy Form)",
+            "path": "/dataset/pokedex/Tatsugiri (Mega Droopy Form).json"
+        },
+        "tatsugiri (mega stretchy form)": {
+            "name": "Tatsugiri (Mega Stretchy Form)",
+            "path": "/dataset/pokedex/Tatsugiri (Mega Stretchy Form).json"
+        },
+        "victreebel (mega form)": {
+            "name": "Victreebel (Mega Form)",
+            "path": "/dataset/pokedex/Victreebel (Mega Form).json"
+        },
+        "zeraora (mega form)": {
+            "name": "Zeraora (Mega Form)",
+            "path": "/dataset/pokedex/Zeraora (Mega Form).json"
+        },
+        "zygarde (mega 100% form)": {
+            "name": "Zygarde (Mega 100% Form)",
+            "path": "/dataset/pokedex/Zygarde (Mega 100% Form).json"
         }
     },
     "abilities": {
@@ -11559,6 +11755,12 @@
                     "weight": 5
                 },
                 {
+                    "name": "Absolite Z",
+                    "path": "/dataset/items/HeldItems/MegaStone/Absolite Z.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Aerodactylite",
                     "path": "/dataset/items/HeldItems/MegaStone/Aerodactylite.json",
                     "pmd": false,
@@ -11601,6 +11803,18 @@
                     "weight": 5
                 },
                 {
+                    "name": "Barbaracite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Barbaracite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Baxcalibrite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Baxcalibrite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Beedrillite",
                     "path": "/dataset/items/HeldItems/MegaStone/Beedrillite.json",
                     "pmd": false,
@@ -11625,6 +11839,12 @@
                     "weight": 5
                 },
                 {
+                    "name": "Chandelurite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Chandelurite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Charizardite X",
                     "path": "/dataset/items/HeldItems/MegaStone/Charizardite X.json",
                     "pmd": false,
@@ -11637,8 +11857,104 @@
                     "weight": 5
                 },
                 {
+                    "name": "Chesnaughtite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Chesnaughtite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Chimechite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Chimechite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Clefablite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Clefablite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Crabominite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Crabominite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Darkranite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Darkranite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Delphoxite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Delphoxite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Diancite",
                     "path": "/dataset/items/HeldItems/MegaStone/Diancite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Dragalgite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Dragalgite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Dragoninite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Dragoninite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Drampanite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Drampanite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Eelektrossite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Eelektrossite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Emboarite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Emboarite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Excadrite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Excadrite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Falinksite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Falinksite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Feraligite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Feraligite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Floettite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Floettite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Froslassite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Froslassite.json",
                     "pmd": false,
                     "weight": 5
                 },
@@ -11651,6 +11967,12 @@
                 {
                     "name": "Garchompite",
                     "path": "/dataset/items/HeldItems/MegaStone/Garchompite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Garchompite Z",
+                    "path": "/dataset/items/HeldItems/MegaStone/Garchompite Z.json",
                     "pmd": false,
                     "weight": 5
                 },
@@ -11673,8 +11995,44 @@
                     "weight": 5
                 },
                 {
+                    "name": "Glimmoranite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Glimmoranite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Golisopite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Golisopite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Golurkite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Golurkite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Greninjite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Greninjite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Gyaradosite",
                     "path": "/dataset/items/HeldItems/MegaStone/Gyaradosite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Hawluchanite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Hawluchanite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Heatranite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Heatranite.json",
                     "pmd": false,
                     "weight": 5
                 },
@@ -11721,6 +12079,24 @@
                     "weight": 5
                 },
                 {
+                    "name": "Lucarionite Z",
+                    "path": "/dataset/items/HeldItems/MegaStone/Lucarionite Z.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Magearnite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Magearnite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Malamarite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Malamarite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Manectite",
                     "path": "/dataset/items/HeldItems/MegaStone/Manectite.json",
                     "pmd": false,
@@ -11735,6 +12111,18 @@
                 {
                     "name": "Medichamite",
                     "path": "/dataset/items/HeldItems/MegaStone/Medichamite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Meganiumite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Meganiumite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Meowsticite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Meowsticite.json",
                     "pmd": false,
                     "weight": 5
                 },
@@ -11769,6 +12157,24 @@
                     "weight": 5
                 },
                 {
+                    "name": "Pyroarite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Pyroarite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Raichunite X",
+                    "path": "/dataset/items/HeldItems/MegaStone/Raichunite X.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Raichunite Y",
+                    "path": "/dataset/items/HeldItems/MegaStone/Raichunite Y.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Sablenite",
                     "path": "/dataset/items/HeldItems/MegaStone/Sablenite.json",
                     "pmd": false,
@@ -11793,14 +12199,50 @@
                     "weight": 5
                 },
                 {
+                    "name": "Scolipite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Scolipite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Scovillainite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Scovillainite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Scraftinite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Scraftinite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Sharpedonite",
                     "path": "/dataset/items/HeldItems/MegaStone/Sharpedonite.json",
                     "pmd": false,
                     "weight": 5
                 },
                 {
+                    "name": "Skarmorite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Skarmorite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Slowbronite",
                     "path": "/dataset/items/HeldItems/MegaStone/Slowbronite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Staraptite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Staraptite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Starminite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Starminite.json",
                     "pmd": false,
                     "weight": 5
                 },
@@ -11817,6 +12259,12 @@
                     "weight": 5
                 },
                 {
+                    "name": "Tatsugirinite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Tatsugirinite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
                     "name": "Tyranitarite",
                     "path": "/dataset/items/HeldItems/MegaStone/Tyranitarite.json",
                     "pmd": false,
@@ -11825,6 +12273,24 @@
                 {
                     "name": "Venusaurite",
                     "path": "/dataset/items/HeldItems/MegaStone/Venusaurite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Victreebelite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Victreebelite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Zeraorite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Zeraorite.json",
+                    "pmd": false,
+                    "weight": 5
+                },
+                {
+                    "name": "Zygardite",
+                    "path": "/dataset/items/HeldItems/MegaStone/Zygardite.json",
                     "pmd": false,
                     "weight": 5
                 }
