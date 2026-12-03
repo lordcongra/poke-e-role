@@ -6242,6 +6242,10 @@
             "name": "Piercing Drill",
             "path": "/dataset/abilities/Piercing Drill.json"
         },
+        "premium grade": {
+            "name": "Premium Grade",
+            "path": "/dataset/abilities/Premium Grade.json"
+        },
         "spicy spray": {
             "name": "Spicy Spray",
             "path": "/dataset/abilities/Spicy Spray.json"
