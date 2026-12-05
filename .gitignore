@@ -34,3 +34,9 @@ AGENTS.md
 # Local maintenance scripts
 scripts/checkFileSizes.js
 scripts/test_ui_interactions.js
+
+# Local PDF errata diff tooling, source PDFs, reports, and Python venv
+scripts/local/
+*.pdf
+errata-report.*
+.venv/
