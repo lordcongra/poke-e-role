@@ -5922,10 +5922,6 @@
             "name": "Solid Rock",
             "path": "/dataset/abilities/Solid Rock.json"
         },
-        "soul heart": {
-            "name": "Soul Heart",
-            "path": "/dataset/abilities/Soul Heart.json"
-        },
         "soundproof": {
             "name": "Soundproof",
             "path": "/dataset/abilities/Soundproof.json"
@@ -6245,6 +6241,10 @@
         "premium grade": {
             "name": "Premium Grade",
             "path": "/dataset/abilities/Premium Grade.json"
+        },
+        "soul-heart": {
+            "name": "Soul-Heart",
+            "path": "/dataset/abilities/Soul-Heart.json"
         },
         "spicy spray": {
             "name": "Spicy Spray",
@@ -7634,9 +7634,9 @@
                 "weight": 50
             },
             {
-                "name": "Soft Boiled",
+                "name": "Soft-Boiled",
                 "type": "Normal",
-                "path": "/dataset/moves/support/Soft Boiled.json",
+                "path": "/dataset/moves/support/Soft-Boiled.json",
                 "weight": 50
             },
             {
@@ -8177,9 +8177,9 @@
                     "weight": 100
                 },
                 {
-                    "name": "Mud Slap",
+                    "name": "Mud-Slap",
                     "type": "Ground",
-                    "path": "/dataset/moves/basic/power_1/Mud Slap.json",
+                    "path": "/dataset/moves/basic/power_1/Mud-Slap.json",
                     "weight": 100
                 },
                 {
@@ -9699,9 +9699,9 @@
                     "weight": 20
                 },
                 {
-                    "name": "Freeze Dry",
+                    "name": "Freeze-Dry",
                     "type": "Ice",
-                    "path": "/dataset/moves/basic/power_3/Freeze Dry.json",
+                    "path": "/dataset/moves/basic/power_3/Freeze-Dry.json",
                     "weight": 20
                 },
                 {
@@ -10275,7 +10275,7 @@
                     "weight": 20
                 },
                 {
-                    "name": "Strength ",
+                    "name": "Strength",
                     "type": "Normal",
                     "path": "/dataset/moves/basic/power_3/Strength.json",
                     "weight": 20

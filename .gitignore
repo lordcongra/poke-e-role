@@ -39,4 +39,5 @@ scripts/test_ui_interactions.js
 scripts/local/
 *.pdf
 errata-report.*
+errata-post.*
 .venv/

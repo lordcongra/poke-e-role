@@ -66,4 +66,62 @@ describe('apiLookupSafety', () => {
         expect(second).toBeNull();
         expect(mockFetch).toHaveBeenCalledTimes(1);
     });
+
+    it('resolves hyphen, spacing, and trailing-whitespace variants for moves and abilities', async () => {
+        vi.resetModules();
+        const freshApi = await import('@/utils/api/api');
+
+        expect(freshApi.normalizeEntityLookupKey('Freeze-Dry')).toBe('freezedry');
+        expect(freshApi.normalizeEntityLookupKey('Freeze Dry')).toBe('freezedry');
+        expect(freshApi.normalizeEntityLookupKey('Strength ')).toBe('strength');
+
+        const mockFetch = vi.fn().mockImplementation(async (url: string) => {
+            if (url.includes('index.json')) {
+                return {
+                    ok: true,
+                    json: async () => ({
+                        pokemon: [],
+                        abilities: [{ name: 'Soul-Heart', path: '/dataset/abilities/Soul Heart.json' }],
+                        natures: [],
+                        moves: {
+                            basic: {
+                                power_1: [{ name: 'Mud-Slap', path: '/dataset/moves/basic/power_1/Mud-Slap.json' }],
+                                power_3: [
+                                    { name: 'Freeze-Dry', path: '/dataset/moves/basic/power_3/Freeze-Dry.json' },
+                                    { name: 'Strength', path: '/dataset/moves/basic/power_3/Strength.json' },
+                                    { name: 'Will-O-Wisp', path: '/dataset/moves/support/Will-O-Wisp.json' }
+                                ]
+                            }
+                        },
+                        items: {}
+                    })
+                };
+            }
+            return {
+                ok: true,
+                json: async () => ({ Name: url })
+            };
+        });
+        globalThis.fetch = mockFetch as unknown as typeof fetch;
+
+        await freshApi.loadLocalDataset();
+
+        expect(freshApi.getCanonicalMoveName('Freeze Dry')).toBe('Freeze-Dry');
+        expect(freshApi.getCanonicalMoveName('Mud Slap')).toBe('Mud-Slap');
+        expect(freshApi.getCanonicalMoveName('Soft Boiled')).toBe('Soft-Boiled');
+        expect(freshApi.getCanonicalMoveName('Will O Wisp')).toBe('Will-O-Wisp');
+        expect(freshApi.getCanonicalMoveName('Strength ')).toBe('Strength');
+
+        const [freezeDry, strength, willOWisp, soulHeart] = await Promise.all([
+            freshApi.fetchMoveData('Freeze Dry'),
+            freshApi.fetchMoveData('Strength '),
+            freshApi.fetchMoveData('Will O Wisp'),
+            freshApi.fetchAbilityData('Soul Heart')
+        ]);
+
+        expect(freezeDry).not.toBeNull();
+        expect(strength).not.toBeNull();
+        expect(willOWisp).not.toBeNull();
+        expect(soulHeart).not.toBeNull();
+    });
 });

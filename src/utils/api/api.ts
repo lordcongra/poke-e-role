@@ -44,18 +44,37 @@ const formatLocalPath = (pathStr: string) => {
 
 export const SPECIES_URLS: Record<string, string> = {};
 export const ABILITIES_URLS: Record<string, string> = {};
+export const ABILITIES_NORMALIZED_URLS: Record<string, string> = {};
 export const MOVES_URLS: Record<string, string> = {};
+export const MOVES_NORMALIZED_URLS: Record<string, string> = {};
+export const MOVES_NORMALIZED_NAMES: Record<string, string> = {};
 export const ITEMS_URLS: Record<string, string> = {};
 export const NATURES_URLS: Record<string, string> = {};
 
+/**
+ * Normalize an entity name for hyphen/space/punctuation-insensitive lookup
+ * (e.g. "Freeze Dry", "Freeze-Dry", "Strength " -> "freezedry", "strength").
+ */
+export function normalizeEntityLookupKey(name: string): string {
+    return name
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '');
+}
+
 export const MOVE_ALIASES: Record<string, string> = {
-    'vice grip': 'Vise Grip'
+    'vice grip': 'Vise Grip',
+    'freeze dry': 'Freeze-Dry',
+    'mud slap': 'Mud-Slap',
+    'soft boiled': 'Soft-Boiled'
 };
 
 export function getCanonicalMoveName(name: string): string {
     if (!name) return name;
     const clean = name.trim().toLowerCase();
-    return MOVE_ALIASES[clean] || name;
+    if (MOVE_ALIASES[clean]) return MOVE_ALIASES[clean];
+    const normKey = normalizeEntityLookupKey(name);
+    return MOVES_NORMALIZED_NAMES[normKey] || name;
 }
 
 export const ALL_SPECIES: string[] = [];
@@ -113,7 +132,13 @@ export async function loadLocalDataset(): Promise<LocalDatasetIndex | null> {
                     arr.forEach((moveItem) => {
                         if (!moveItem || !moveItem.name) return; // Safeguard against null names
                         const cleanKey = moveItem.name.toLowerCase();
-                        MOVES_URLS[cleanKey] = formatLocalPath(moveItem.path);
+                        const localPath = formatLocalPath(moveItem.path);
+                        MOVES_URLS[cleanKey] = localPath;
+                        const normKey = normalizeEntityLookupKey(moveItem.name);
+                        if (normKey) {
+                            MOVES_NORMALIZED_URLS[normKey] = localPath;
+                            MOVES_NORMALIZED_NAMES[normKey] = moveItem.name;
+                        }
                         if (!ALL_MOVES.includes(moveItem.name)) ALL_MOVES.push(moveItem.name);
                     });
                 };
@@ -177,7 +202,10 @@ export async function loadLocalDataset(): Promise<LocalDatasetIndex | null> {
             if (ALL_ABILITIES.length === 0 && data.abilities) {
                 Object.values(data.abilities).forEach((a) => {
                     if (!a || !a.name) return; // Safeguard against null names
-                    ABILITIES_URLS[a.name.toLowerCase()] = formatLocalPath(a.path);
+                    const localPath = formatLocalPath(a.path);
+                    ABILITIES_URLS[a.name.toLowerCase()] = localPath;
+                    const normKey = normalizeEntityLookupKey(a.name);
+                    if (normKey) ABILITIES_NORMALIZED_URLS[normKey] = localPath;
                     if (!ALL_ABILITIES.includes(a.name)) ALL_ABILITIES.push(a.name);
                 });
                 ALL_ABILITIES.sort();
@@ -271,8 +299,11 @@ export async function fetchAbilityData(abilityName: string): Promise<AbilityApiR
 
     // 2. Check Local Dataset
     await loadLocalDataset();
+    const normAbilityKey = normalizeEntityLookupKey(baseName);
     const selectedUrl =
-        ABILITIES_URLS[cleanName] || (isDatasetLoaded ? null : formatLocalPath(`/dataset/abilities/${baseName}.json`));
+        ABILITIES_URLS[cleanName] ||
+        ABILITIES_NORMALIZED_URLS[normAbilityKey] ||
+        (isDatasetLoaded ? null : formatLocalPath(`/dataset/abilities/${baseName}.json`));
 
     // 3. Prevent Fetching non-existent Data
     if (!selectedUrl) {
@@ -330,13 +361,15 @@ export async function fetchMoveData(moveName: string): Promise<MoveApiResponse |
 
     // 2. Check Local Dataset
     await loadLocalDataset();
-    let targetPath = MOVES_URLS[cleanExactName];
-    let fetchKey = cleanExactName;
+    const normExactKey = normalizeEntityLookupKey(exactName);
+    const normBaseKey = normalizeEntityLookupKey(baseName);
+    let targetPath = MOVES_URLS[cleanExactName] || MOVES_NORMALIZED_URLS[normExactKey];
+    let fetchKey = MOVES_URLS[cleanExactName] ? cleanExactName : normExactKey;
     let displayName = exactName;
 
     if (!targetPath && cleanExactName !== cleanBaseName) {
-        targetPath = MOVES_URLS[cleanBaseName];
-        fetchKey = cleanBaseName;
+        targetPath = MOVES_URLS[cleanBaseName] || MOVES_NORMALIZED_URLS[normBaseKey];
+        fetchKey = MOVES_URLS[cleanBaseName] ? cleanBaseName : normBaseKey;
         displayName = baseName;
     }
 

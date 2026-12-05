@@ -34,7 +34,15 @@ const datasetIndex = {
 };
 
 const MOVE_NAME_ERRATA = {
-    'Vice Grip': 'Vise Grip'
+    'Vice Grip': 'Vise Grip',
+    'Strength ': 'Strength',
+    'Freeze Dry': 'Freeze-Dry',
+    'Mud Slap': 'Mud-Slap',
+    'Soft Boiled': 'Soft-Boiled'
+};
+
+const ABILITY_NAME_ERRATA = {
+    'Soul Heart': 'Soul-Heart'
 };
 
 // Helper: Safely write JSON only if content has changed (avoids unnecessary disk I/O)
@@ -275,6 +283,23 @@ async function build() {
                     }
                 });
             }
+
+            // Normalize ability names before saving and constructing pokemonLookup
+            [
+                'Ability1',
+                'ability1',
+                'Ability2',
+                'ability2',
+                'HiddenAbility',
+                'hiddenAbility',
+                'EventAbilities',
+                'eventAbilities'
+            ].forEach((field) => {
+                const val = data[field];
+                if (typeof val === 'string' && ABILITY_NAME_ERRATA[val]) {
+                    data[field] = ABILITY_NAME_ERRATA[val];
+                }
+            });
 
             const destPath = path.join(POKEDEX_DIR, fileName);
             safeWriteJson(destPath, data);
