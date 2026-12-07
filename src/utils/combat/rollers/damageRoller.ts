@@ -288,12 +288,14 @@ export async function executeDamageRoll(
             stabTag = isProtean && !hasTypeMatch ? 'Protean STAB (+1 Die)' : 'STAB (+1 Die)';
         }
 
-        const teraInfo = getTeraDamageBonus(move, state);
-        if (teraInfo.shouldConsume) {
-            useCharacterStore.getState().setIdentity('terastallizeBonusActive', false);
-        }
+        if (!isImmune) {
+            const teraInfo = getTeraDamageBonus(move, state);
+            if (teraInfo.shouldConsume) {
+                useCharacterStore.getState().setIdentity('terastallizeBonusActive', false);
+            }
 
-        if (teraInfo.tag) tags.push(teraInfo.tag);
+            if (teraInfo.tag) tags.push(teraInfo.tag);
+        }
         if (stabBonus > 0) tags.push(stabTag);
 
         const isHalfHp = state.health.hpCurr <= Math.floor(state.health.hpMax / 2);

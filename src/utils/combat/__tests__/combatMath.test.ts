@@ -7,7 +7,9 @@ import {
     calculateCriticalRequirement,
     calculateBaseDamage,
     calculateTotalDamage,
-    getTeraDamageBonus
+    getTeraDamageBonus,
+    calculateDefTotal,
+    calculateSDefTotal
 } from '@/utils/combat/combatMath';
 import { createTestCharacterState } from '@/test/testStateHelpers';
 import { createEmptyBonuses } from '@/utils/tagParser/parseCombatTags';
@@ -495,6 +497,92 @@ describe('combatMath', () => {
             expect(calculateBaseDamage(makeMove('Grass'), postBurstState, buffs)).toBe(7); // 2 + 2 + 1 STAB + 2 Tera Boost
             expect(calculateBaseDamage(makeMove('Water'), postBurstState, buffs)).toBe(7); // 2 + 2 + 1 STAB + 2 Tera Boost
             expect(calculateBaseDamage(makeMove('Normal'), postBurstState, buffs)).toBe(6); // 2 + 2 + 0 STAB + 2 Tera Boost
+        });
+    });
+
+    describe('Terastallize defensive weather bonuses (Snow / Sandstorm)', () => {
+        const emptySide = {
+            forceFields: [
+                { name: '', remainingRounds: 0 },
+                { name: '', remainingRounds: 0 }
+            ] as [{ name: string; remainingRounds: number }, { name: string; remainingRounds: number }],
+            entryHazard: '',
+            cover: '',
+            other: ''
+        };
+
+        const makeWeatherBattlefield = (weatherName: string) => ({
+            location: '',
+            weather: { name: weatherName, remainingRounds: 3 },
+            terrain: { name: 'None', remainingRounds: 0 },
+            other: { name: 'None', remainingRounds: 0 },
+            playerSide: emptySide,
+            foeSide: emptySide,
+            playerTargets: 0,
+            foeTargets: 0,
+            highlightedSide: 'all' as const
+        });
+
+        it('uses terastallizeAffinity instead of base types for Snow +1 Def bonus', () => {
+            const buffs = createEmptyBonuses();
+            const snowField = makeWeatherBattlefield('Snow');
+
+            const teraIceToFire = createTestCharacterState({
+                identity: {
+                    type1: 'Ice',
+                    type2: 'Water',
+                    rank: 'Starter',
+                    activeTransformation: 'Terastallize',
+                    terastallizeAffinity: 'Fire'
+                },
+                stats: { vit: { base: 2, rank: 0, buff: 0, debuff: 0 } },
+                activeBattlefield: snowField
+            });
+            expect(calculateDefTotal(teraIceToFire, buffs)).toBe(2);
+
+            const teraNormalToIce = createTestCharacterState({
+                identity: {
+                    type1: 'Normal',
+                    type2: '',
+                    rank: 'Starter',
+                    activeTransformation: 'Terastallize',
+                    terastallizeAffinity: 'Ice'
+                },
+                stats: { vit: { base: 2, rank: 0, buff: 0, debuff: 0 } },
+                activeBattlefield: snowField
+            });
+            expect(calculateDefTotal(teraNormalToIce, buffs)).toBe(3);
+        });
+
+        it('uses terastallizeAffinity instead of base types for Sandstorm +1 SDef bonus', () => {
+            const buffs = createEmptyBonuses();
+            const sandField = makeWeatherBattlefield('Sandstorm');
+
+            const teraRockToWater = createTestCharacterState({
+                identity: {
+                    type1: 'Rock',
+                    type2: 'Ground',
+                    rank: 'Starter',
+                    activeTransformation: 'Terastallize',
+                    terastallizeAffinity: 'Water'
+                },
+                stats: { ins: { base: 2, rank: 0, buff: 0, debuff: 0 } },
+                activeBattlefield: sandField
+            });
+            expect(calculateSDefTotal(teraRockToWater, buffs)).toBe(2);
+
+            const teraNormalToRock = createTestCharacterState({
+                identity: {
+                    type1: 'Normal',
+                    type2: '',
+                    rank: 'Starter',
+                    activeTransformation: 'Terastallize',
+                    terastallizeAffinity: 'Rock'
+                },
+                stats: { ins: { base: 2, rank: 0, buff: 0, debuff: 0 } },
+                activeBattlefield: sandField
+            });
+            expect(calculateSDefTotal(teraNormalToRock, buffs)).toBe(3);
         });
     });
 });

@@ -100,6 +100,41 @@ describe('macroHelpers', () => {
             expect(converted[0].power).toBe(6); // 4 + 2
             expect(converted[0].desc).toBe('Creates a gravitational field. [Acc +2] [Area]');
         });
+
+        it('safely adds +2 to numeric string power and preserves non-numeric string power', () => {
+            const moves: MoveData[] = [
+                {
+                    id: 'm4',
+                    name: 'Ember',
+                    type: 'Fire',
+                    category: 'Special',
+                    acc1: 'spe',
+                    acc2: 'none',
+                    dmg1: 'spe',
+                    power: '3' as never,
+                    desc: 'Small flame.',
+                    active: false,
+                    marker: ''
+                },
+                {
+                    id: 'm5',
+                    name: 'Gyro Ball',
+                    type: 'Steel',
+                    category: 'Physical',
+                    acc1: 'str',
+                    acc2: 'none',
+                    dmg1: 'str',
+                    power: 'Variable' as never,
+                    desc: 'Speed-based power.',
+                    active: false,
+                    marker: ''
+                }
+            ];
+
+            const converted = convertMovesToMax(moves, []);
+            expect(converted[0].power).toBe(5);
+            expect(converted[1].power).toBe('Variable');
+        });
     });
 
     describe('createFormBackup & restoreFormBackup', () => {

@@ -484,11 +484,13 @@ export const convertMovesToMax = (moves: MoveData[], customTypes: CustomType[]):
         }
 
         const retainedTags = (m.desc || '').match(/\[.*?\]/g)?.join(' ') || '';
+        const power =
+            typeof m.power === 'number' || /^\d+$/.test(String(m.power).trim()) ? (Number(m.power) || 0) + 2 : m.power;
 
         return {
             ...m,
             name: maxName,
-            power: m.power + 2,
+            power,
             desc: `${maxEffect} [Acc +2] ${retainedTags}`.trim()
         };
     });

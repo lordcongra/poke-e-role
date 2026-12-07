@@ -489,8 +489,8 @@ export function TransformationModal({ onClose }: TransformationModalProps) {
                             )}
                             {targetTrans === 'Terastallize' && (
                                 <>
-                                    Replaces your typing with Stellar, applies STAB to your affinity type, and grants
-                                    bonus damage to your next attack.
+                                    Replaces your defensive typing with your Tera Affinity, grants STAB to your affinity
+                                    type, and grants Tera Burst on your first attack followed by +2 Tera Boost.
                                     <span
                                         className="transformation-modal__cost-warning"
                                         style={{ color: 'var(--semantic-danger)', fontWeight: 'bold' }}
