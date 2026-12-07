@@ -308,7 +308,8 @@ export function calculateSkillTotal(skillKey: string, state: CharacterState, ite
 }
 
 export function calculateBaseDamage(move: MoveData, state: CharacterState, itemBuffs?: CombatBonuses): number {
-    if (move.category === 'Status' || (move.power === 0 && !move.dmg1)) return 0;
+    const numericPower = Number(move.power) || 0;
+    if (move.category === 'Status' || (numericPower === 0 && !move.dmg1)) return 0;
 
     const abilityText = getEffectiveAbilityText(state);
     const invMods = itemBuffs || parseCombatTags(state.inventory, state.extraCategories, move, abilityText);
@@ -372,7 +373,7 @@ export function calculateBaseDamage(move: MoveData, state: CharacterState, itemB
 
     return Math.max(
         1,
-        move.power +
+        numericPower +
             scalingValue +
             extraDice +
             sameTypeAttackBonus +
@@ -385,7 +386,8 @@ export function calculateBaseDamage(move: MoveData, state: CharacterState, itemB
 }
 
 export function calculateTotalDamage(move: MoveData, state: CharacterState, itemBuffs?: CombatBonuses): number {
-    if (move.category === 'Status' || (move.power === 0 && !move.dmg1)) {
+    const numericPower = Number(move.power) || 0;
+    if (move.category === 'Status' || (numericPower === 0 && !move.dmg1)) {
         return 0;
     }
     const isHalfHp = state.health.hpCurr <= Math.floor(state.health.hpMax / 2);

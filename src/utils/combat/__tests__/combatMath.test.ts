@@ -5,7 +5,8 @@ import {
     getPainPenalty,
     getStatusPenalties,
     calculateCriticalRequirement,
-    calculateBaseDamage
+    calculateBaseDamage,
+    calculateTotalDamage
 } from '@/utils/combat/combatMath';
 import { createTestCharacterState } from '@/test/testStateHelpers';
 import { createEmptyBonuses } from '@/utils/tagParser/parseCombatTags';
@@ -367,6 +368,22 @@ describe('combatMath', () => {
                 }
             });
             expect(calculateBaseDamage(makeMove('Fire'), proteanSuppressed, buffs)).toBe(4);
+        });
+
+        it('coerces non-numeric move power (e.g. "X" or "Variable") to 0 without returning NaN', () => {
+            const state = createTestCharacterState({
+                identity: { type1: 'Normal', type2: '', ability: '' },
+                stats: { str: { base: 3, rank: 0, buff: 0, debuff: 0 } }
+            });
+            const buffs = createEmptyBonuses();
+            const xPowerMove: MoveData = { ...makeMove('Ground'), power: 'X' as never };
+            const varPowerMove: MoveData = { ...makeMove('Dark'), power: 'Variable' as never };
+            const noDmgVarMove: MoveData = { ...makeMove('Dark'), power: 'Variable' as never, dmg1: '' };
+
+            expect(calculateBaseDamage(xPowerMove, state, buffs)).toBe(3);
+            expect(calculateTotalDamage(varPowerMove, state, buffs)).toBe(3);
+            expect(calculateBaseDamage(noDmgVarMove, state, buffs)).toBe(0);
+            expect(calculateTotalDamage(noDmgVarMove, state, buffs)).toBe(0);
         });
     });
 });
