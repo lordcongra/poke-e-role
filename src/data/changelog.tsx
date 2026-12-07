@@ -30,7 +30,7 @@ import {
     Compass
 } from 'lucide-react';
 
-export const CURRENT_VERSION = '3.7.8';
+export const CURRENT_VERSION = '3.7.9';
 
 export interface ChangelogHighlight {
     id: string;
@@ -131,6 +131,88 @@ export function getChangelogDiff(lastSeenVersion: string | null): ChangelogDiffR
 }
 
 export const CHANGELOG_DATA: ChangelogEntry[] = [
+    {
+        version: '3.7.9',
+        date: 'December 2026',
+        changes: [
+            <strong
+                key="mega-charges-title"
+                className="text-title-primary"
+                style={{ fontSize: '1.1em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+                <Zap size={16} /> Mega Charges & Transformation Updates
+            </strong>,
+            <ul
+                key="mega-charges-list"
+                className="text-subtext"
+                style={{
+                    color: 'var(--text-main)',
+                    paddingLeft: '20px',
+                    marginTop: '6px',
+                    marginBottom: '16px',
+                    fontSize: '0.9em',
+                    lineHeight: '1.5'
+                }}
+            >
+                <li>
+                    <strong>Mega Charges (Key Stone):</strong> Added a <strong>Mega Charges</strong> counter (0–10) to
+                    the Round Tracker. Mega-Evolving now costs 1 Willpower + 1 Mega Charge (with an option to skip
+                    spending from the current sheet if charges are tracked on a Trainer sheet), and advancing to a new
+                    Round prompts to spend 1 Mega Charge to maintain Mega Evolution or revert to base form. Taking a{' '}
+                    <strong>Long Rest</strong> recharges all 10 Mega Charges.
+                </li>
+                <li>
+                    <strong>Terastallization Overhaul:</strong> Updated Terastallization to match the latest corebook
+                    rules—replacing your defensive typing with your Tera Affinity (including weather defense bonuses),
+                    granting STAB to your Tera Affinity type, and applying <strong>Tera Burst</strong> (+5 Dice when
+                    matching your original typing, or +3 Dice otherwise) on your first damaging hit followed by{' '}
+                    <strong>Tera Boost</strong> (+2 Dice) on subsequent attacks.
+                </li>
+                <li>
+                    <strong>GM Screen Gimmick Reference:</strong> Added a breakdown of the updated mechanics for Mega
+                    Evolution, Dynamax/Gigantamax, Terastallization, and Z-Moves to the <strong>GM Screen</strong>—check
+                    there anytime if you need a refresher on the new rules!
+                </li>
+                <li>
+                    <strong>Transformation & Background Math Fixes:</strong> Fixed an issue where Tera Burst could be
+                    consumed on an attack the target is immune to, fixed Dynamax/Gigantamax Max Move power
+                    calculations for variable-power moves, and resolved edge-case damage math bugs.
+                </li>
+            </ul>,
+            <strong
+                key="dataset-errata-title"
+                className="text-title-primary"
+                style={{ fontSize: '1.1em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            >
+                <BookOpen size={16} /> Legends: Z-A Megas & Corebook Errata
+            </strong>,
+            <ul
+                key="dataset-errata-list"
+                className="text-subtext"
+                style={{
+                    color: 'var(--text-main)',
+                    paddingLeft: '20px',
+                    marginTop: '6px',
+                    marginBottom: '16px',
+                    fontSize: '0.9em',
+                    lineHeight: '1.5'
+                }}
+            >
+                <li>
+                    <strong>Legends: Z-A Mega Evolutions:</strong> Added the new Legends: Z-A Mega forms and their
+                    corresponding Mega Stones to the Pokédex and Item datasets (big thanks to NorthLight for compiling
+                    the data!).
+                </li>
+                <li>
+                    <strong>Corebook Errata & Abilities (Ongoing):</strong> Added the <em>Premium Grade</em> ability
+                    for Mega Tatsugiri (note: this name may change to <em>Special Order</em> in a future corebook
+                    release, pending confirmation) and updated Mega Evolution stats, abilities, and moves. The dataset
+                    is still actively being updated with corebook errata, so it will take some time before all moves
+                    and abilities are completely up to date.
+                </li>
+            </ul>
+        ]
+    },
     {
         version: '3.7.8',
         date: 'November 2026',

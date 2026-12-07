@@ -5,6 +5,7 @@ import { calculateMaxHp } from '../../combat/combatMath';
 import { CombatStat } from '../../../types/enums';
 import type { CharacterState, CustomForm, MoveData } from '../../../store/storeTypes';
 import { createTestCharacterState } from '../../../test/testStateHelpers';
+import { useCharacterStore } from '../../../store/useCharacterStore';
 
 vi.mock('../../api', () => ({
     fetchPokemonData: vi.fn(async () => null),
@@ -321,6 +322,46 @@ describe('transformationLogic', () => {
 
             const calculatedHpInBase = calculateMaxHp(baseFormState);
             expect(calculatedHpInBase).toBe(10);
+        });
+    });
+
+    describe('Mega Charges & Long Rest', () => {
+        it('deducts 1 Mega Charge on toggleTransformation when spendMegaCharge is true, and preserves when false', () => {
+            useCharacterStore.setState({
+                identity: {
+                    ...useCharacterStore.getState().identity,
+                    activeTransformation: 'None',
+                    species: 'Lucario'
+                },
+                will: {
+                    ...useCharacterStore.getState().will,
+                    willCurr: 4,
+                    willMax: 4,
+                    temporaryWill: 0,
+                    temporaryWillMax: 0
+                },
+                trackers: { ...useCharacterStore.getState().trackers, megaCharges: 10 }
+            });
+
+            useCharacterStore.getState().toggleTransformation('Mega', '', false, undefined, undefined, true);
+            expect(useCharacterStore.getState().identity.activeTransformation).toBe('Mega');
+            expect(useCharacterStore.getState().trackers.megaCharges).toBe(9);
+
+            // Revert and test opt-out (e.g., Trainer sheet tracks charges)
+            useCharacterStore.getState().toggleTransformation('None');
+            expect(useCharacterStore.getState().identity.activeTransformation).toBe('None');
+
+            useCharacterStore.getState().toggleTransformation('Mega', '', false, undefined, undefined, false);
+            expect(useCharacterStore.getState().trackers.megaCharges).toBe(9);
+        });
+
+        it('recharges Mega Charges to 10 on Long Rest', () => {
+            useCharacterStore.setState({
+                trackers: { ...useCharacterStore.getState().trackers, megaCharges: 2 }
+            });
+
+            useCharacterStore.getState().longRest(true);
+            expect(useCharacterStore.getState().trackers.megaCharges).toBe(10);
         });
     });
 });

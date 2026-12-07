@@ -23,7 +23,8 @@ export function RestModal({ onClose }: RestModalProps) {
                     <Tent size={22} /> Take a Long Rest?
                 </h3>
                 <p className="rest-modal__description text-subtext">
-                    This will fully heal HP and Will, reset Trackers and Temp HP/Will, and clear all Status Conditions.
+                    This will fully heal HP and Will, reset Trackers and Temp HP/Will, recharge Mega Charges to 10, and
+                    clear all Status Conditions.
                 </p>
                 <label className="rest-modal__checkbox-label text-subtext">
                     <input type="checkbox" checked={resetBuffs} onChange={(e) => setResetBuffs(e.target.checked)} />

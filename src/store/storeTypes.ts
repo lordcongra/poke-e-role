@@ -661,7 +661,8 @@ export interface MacroSlice {
         affinity?: string,
         autoMaxMoves?: boolean,
         teraBlastConfig?: TeraBlastConfig,
-        customFormId?: string
+        customFormId?: string,
+        spendMegaCharge?: boolean
     ) => void;
     applySpeciesData: (data: Record<string, unknown>, wipeData?: boolean, updateStats?: boolean) => void;
     refreshSpeciesData: (data: Record<string, unknown>, shouldSave?: boolean) => void;

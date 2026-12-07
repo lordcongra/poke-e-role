@@ -20,6 +20,7 @@ import {
     UserCheck,
     Zap,
     Award,
+    Gem,
     FileDown
 } from 'lucide-react';
 import { GM_CHEAT_ITEMS, type GmCheatItem } from '../../../data/gmScreenData';
@@ -38,7 +39,16 @@ interface GmScreenModalProps {
     initialTab?: string;
 }
 
-type TabCategory = 'all' | 'rules' | 'trainer' | 'maneuvers' | 'environment' | 'progression' | 'lookup' | 'homebrew';
+type TabCategory =
+    | 'all'
+    | 'rules'
+    | 'trainer'
+    | 'maneuvers'
+    | 'environment'
+    | 'progression'
+    | 'gimmicks'
+    | 'lookup'
+    | 'homebrew';
 
 export function GmScreenModal({ onClose, initialTab }: GmScreenModalProps) {
     const [searchQuery, setSearchQuery] = useState<string>('');
@@ -57,6 +67,7 @@ export function GmScreenModal({ onClose, initialTab }: GmScreenModalProps) {
                 'maneuvers',
                 'environment',
                 'progression',
+                'gimmicks',
                 'lookup',
                 'homebrew'
             ];
@@ -253,7 +264,7 @@ export function GmScreenModal({ onClose, initialTab }: GmScreenModalProps) {
                                 <input
                                     type="text"
                                     className="gm-screen-modal__search-input text-subtext"
-                                    placeholder="Search rules, statuses, weather, tables, actions, catching, PMD, Rangers..."
+                                    placeholder="Search rules, statuses, weather, tables, actions, catching, Dynamax, Mega, Tera, Z-Moves, PMD, Rangers..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                 />
@@ -329,6 +340,13 @@ export function GmScreenModal({ onClose, initialTab }: GmScreenModalProps) {
                             onClick={() => setActiveTab('progression')}
                         >
                             <Target size={14} /> Catching & Progression ({tabCounts.progression})
+                        </button>
+                        <button
+                            type="button"
+                            className={`gm-screen-modal__tab-btn ${activeTab === 'gimmicks' ? 'gm-screen-modal__tab-btn--active' : ''}`}
+                            onClick={() => setActiveTab('gimmicks')}
+                        >
+                            <Gem size={14} /> Gimmicks ({tabCounts.gimmicks})
                         </button>
                         <button
                             type="button"

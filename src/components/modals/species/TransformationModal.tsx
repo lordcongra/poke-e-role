@@ -70,6 +70,7 @@ export function TransformationModal({ onClose }: TransformationModalProps) {
     const willCurr = useCharacterStore((state) => state.will.willCurr);
     const tempWill = useCharacterStore((state) => state.will.temporaryWill);
     const hpCurr = useCharacterStore((state) => state.health.hpCurr);
+    const megaCharges = useCharacterStore((state) => state.trackers.megaCharges ?? 10);
     const tokenId = useCharacterStore((state) => state.tokenId);
 
     const roomCustomTypes = useCharacterStore((state) => state.roomCustomTypes);
@@ -88,6 +89,7 @@ export function TransformationModal({ onClose }: TransformationModalProps) {
 
     const [affinity, setAffinity] = useState(currentType1 || 'Normal');
     const [autoMaxMoves, setAutoMaxMoves] = useState(true);
+    const [spendMegaCharge, setSpendMegaCharge] = useState(true);
     const [clearConfirmType, setClearConfirmType] = useState<'Mega' | 'Max' | 'Custom' | null>(null);
 
     const [teraCategory, setTeraCategory] = useState<'Physical' | 'Special'>('Special');
@@ -243,7 +245,8 @@ export function TransformationModal({ onClose }: TransformationModalProps) {
                 acc2: 'channel',
                 dmg1: teraCategory === 'Physical' ? 'str' : 'spe'
             },
-            targetFormId
+            targetFormId,
+            targetTrans === 'Mega' ? spendMegaCharge : false
         );
 
         onClose();
@@ -435,8 +438,26 @@ export function TransformationModal({ onClose }: TransformationModalProps) {
                                         className="transformation-modal__cost-warning"
                                         style={{ color: 'var(--semantic-danger)', fontWeight: 'bold' }}
                                     >
-                                        Costs 1 Willpower.
+                                        Costs 1 Willpower + 1 Mega Charge (plus 1 Mega Charge per round to maintain).
                                     </span>
+                                    <label className="transformation-modal__label--checkbox text-subtext">
+                                        <input
+                                            type="checkbox"
+                                            checked={spendMegaCharge}
+                                            onChange={(e) => setSpendMegaCharge(e.target.checked)}
+                                            className="transformation-modal__checkbox"
+                                        />
+                                        Spend 1 Mega Charge from this sheet ({megaCharges}/10)
+                                    </label>
+                                    {spendMegaCharge && megaCharges <= 0 && (
+                                        <div
+                                            className="transformation-modal__save-notice"
+                                            style={{ color: 'var(--semantic-danger)', fontWeight: 'bold' }}
+                                        >
+                                            0 Mega Charges remaining on this sheet (does not block if tracked on a
+                                            Trainer sheet).
+                                        </div>
+                                    )}
                                 </>
                             )}
                             {targetTrans === 'Dynamax' && (
@@ -468,8 +489,8 @@ export function TransformationModal({ onClose }: TransformationModalProps) {
                             )}
                             {targetTrans === 'Terastallize' && (
                                 <>
-                                    Replaces your typing with Stellar, applies STAB to your affinity type, and grants
-                                    bonus damage to your next attack.
+                                    Replaces your defensive typing with your Tera Affinity, grants STAB to your affinity
+                                    type, and grants Tera Burst on your first attack followed by +2 Tera Boost.
                                     <span
                                         className="transformation-modal__cost-warning"
                                         style={{ color: 'var(--semantic-danger)', fontWeight: 'bold' }}

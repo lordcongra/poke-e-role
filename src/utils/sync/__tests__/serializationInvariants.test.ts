@@ -95,6 +95,7 @@ describe('Token Metadata & Serialization Invariants', () => {
                 ignoredPain: 0,
                 firstHitAcc: false,
                 firstHitDmg: false,
+                megaCharges: 0,
                 bankedAccDice: {},
                 boostLevels: {}
             }
@@ -110,6 +111,7 @@ describe('Token Metadata & Serialization Invariants', () => {
         assert.equal(meta['global-succ-mod'], 0, 'global-succ-mod must serialize as 0');
         assert.equal(meta['global-chance-mod'], 0, 'global-chance-mod must serialize as 0');
         assert.equal(meta['ignored-pain-mod'], 0, 'ignored-pain-mod must serialize as 0');
+        assert.equal(meta['mega-charges'], 0, 'mega-charges must explicitly serialize as 0');
         assert.equal(meta['currency'], 0, 'currency must explicitly serialize as 0');
         assert.equal(meta['training-points'], 0, 'training-points must explicitly serialize as 0');
     });
@@ -173,6 +175,7 @@ describe('Token Metadata & Serialization Invariants', () => {
                 ignoredPain: 0,
                 firstHitAcc: false,
                 firstHitDmg: false,
+                megaCharges: 0,
                 bankedAccDice: {},
                 boostLevels: {}
             },
@@ -333,6 +336,7 @@ describe('Token Metadata & Serialization Invariants', () => {
                 ignoredPain: 0,
                 firstHitAcc: false,
                 firstHitDmg: false,
+                megaCharges: 0,
                 bankedAccDice: {},
                 boostLevels: {}
             },

@@ -257,6 +257,7 @@ export function executeSpeciesChange(
                     ignoredPain: 0,
                     firstHitAcc: false,
                     firstHitDmg: false,
+                    megaCharges: 10,
                     bankedAccDice: {},
                     boostLevels: {}
                 }

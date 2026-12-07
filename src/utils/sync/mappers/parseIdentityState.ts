@@ -100,6 +100,7 @@ export function parseTrackers(meta: Record<string, unknown>) {
         ignoredPain: parseFiniteNumber(meta['ignored-pain-mod'], 0),
         firstHitAcc: meta['first-hit-acc-active'] === true || meta['first-hit-acc-active'] === 'true',
         firstHitDmg: meta['first-hit-dmg-active'] === true || meta['first-hit-dmg-active'] === 'true',
+        megaCharges: parseFiniteNumber(meta['mega-charges'], 10),
         bankedAccDice: parsedBankedAccDice,
         boostLevels: parsedBoostLevels,
         activeCombatBoost: parsedActiveCombatBoost

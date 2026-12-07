@@ -307,6 +307,40 @@ export function calculateSkillTotal(skillKey: string, state: CharacterState, ite
     return 0;
 }
 
+export interface TeraDamageBonusInfo {
+    bonus: number;
+    tag: string;
+    shouldConsume: boolean;
+}
+
+export function getTeraDamageBonus(move: MoveData, state: CharacterState): TeraDamageBonusInfo {
+    if (state.identity.activeTransformation !== 'Terastallize' || move.category === 'Status') {
+        return { bonus: 0, tag: '', shouldConsume: false };
+    }
+
+    const normalizeType = (t?: string) => (t || '').trim().toLowerCase();
+    const ignoredTypes = new Set(['', 'none', 'typeless']);
+    const moveTypeNorm = normalizeType(move.type);
+    const type1Norm = normalizeType(state.identity.type1);
+    const type2Norm = normalizeType(state.identity.type2);
+    const teraAffinityNorm = normalizeType(state.identity.terastallizeAffinity);
+
+    const matchesOriginal =
+        !ignoredTypes.has(teraAffinityNorm) && (type1Norm === teraAffinityNorm || type2Norm === teraAffinityNorm);
+
+    if (state.identity.terastallizeBonusActive) {
+        if (matchesOriginal) {
+            if (!ignoredTypes.has(teraAffinityNorm) && moveTypeNorm === teraAffinityNorm) {
+                return { bonus: 5, tag: 'Tera Burst (+5 Dice)', shouldConsume: true };
+            }
+            return { bonus: 0, tag: '', shouldConsume: false };
+        }
+        return { bonus: 3, tag: 'Tera Burst (+3 Dice)', shouldConsume: true };
+    }
+
+    return { bonus: 2, tag: 'Tera Boost (+2 Dice)', shouldConsume: false };
+}
+
 export function calculateBaseDamage(move: MoveData, state: CharacterState, itemBuffs?: CombatBonuses): number {
     const numericPower = Number(move.power) || 0;
     if (move.category === 'Status' || (numericPower === 0 && !move.dmg1)) return 0;
@@ -324,10 +358,13 @@ export function calculateBaseDamage(move: MoveData, state: CharacterState, itemB
     const ignoredTypes = new Set(['', 'none', 'typeless']);
     const type1Norm = normalizeType(state.identity.type1);
     const type2Norm = normalizeType(state.identity.type2);
+    const isTera = state.identity.activeTransformation === 'Terastallize';
+    const teraAffinityNorm = normalizeType(state.identity.terastallizeAffinity);
     const hasTypeMatch =
         !ignoredTypes.has(moveTypeNorm) &&
         ((!ignoredTypes.has(type1Norm) && type1Norm === moveTypeNorm) ||
-            (!ignoredTypes.has(type2Norm) && type2Norm === moveTypeNorm));
+            (!ignoredTypes.has(type2Norm) && type2Norm === moveTypeNorm) ||
+            (isTera && !ignoredTypes.has(teraAffinityNorm) && teraAffinityNorm === moveTypeNorm));
 
     const abilityIsActive = isCharacterAbilityActive(state);
     const proteanResult = shouldShiftTypeForAbility(
@@ -345,17 +382,7 @@ export function calculateBaseDamage(move: MoveData, state: CharacterState, itemB
         proteanResult.shouldShift;
     const sameTypeAttackBonus = hasTypeMatch || hasProteanStab ? 1 : 0;
 
-    let teraBonus = 0;
-    if (state.identity.activeTransformation === 'Terastallize' && move.type === state.identity.terastallizeAffinity) {
-        if (state.identity.terastallizeBonusActive) {
-            const matchesOriginal =
-                state.identity.type1 === state.identity.terastallizeAffinity ||
-                state.identity.type2 === state.identity.terastallizeAffinity;
-            teraBonus = matchesOriginal ? 3 : 2;
-        } else {
-            teraBonus = 1;
-        }
-    }
+    const { bonus: teraBonus } = getTeraDamageBonus(move, state);
 
     const customFirstHitTag = invMods.firstHitDmg !== 0 && state.trackers.firstHitDmg ? invMods.firstHitDmg : 0;
     const cleanAbility = (state.identity.ability || '')
@@ -469,6 +496,13 @@ export function calculateMaxWill(state: CharacterState, itemBuffs?: CombatBonuse
     return getSharedHighestResource(currentWill, 'willMax', 'shareHighestWill', state);
 }
 
+function getEffectiveDefensiveTypes(state: CharacterState): string[] {
+    if (state.identity.activeTransformation === 'Terastallize' && state.identity.terastallizeAffinity?.trim()) {
+        return [state.identity.terastallizeAffinity.trim()];
+    }
+    return [state.identity.type1, state.identity.type2].filter((t): t is string => Boolean(t));
+}
+
 export function calculateDefTotal(state: CharacterState, itemBuffs?: CombatBonuses): number {
     const abilityText = getEffectiveAbilityText(state);
     const invMods =
@@ -483,7 +517,8 @@ export function calculateDefTotal(state: CharacterState, itemBuffs?: CombatBonus
             const clean = (w.name || '').trim().toLowerCase();
             return (clean.includes('snow') || clean === 'snowy') && !clean.includes('hail');
         });
-        const isIce = state.identity.type1?.toLowerCase() === 'ice' || state.identity.type2?.toLowerCase() === 'ice';
+        const defTypes = getEffectiveDefensiveTypes(state);
+        const isIce = defTypes.some((t) => t.trim().toLowerCase() === 'ice');
         if (isSnowy && isIce) weatherBonus = 1;
     }
 
@@ -528,7 +563,8 @@ export function calculateSDefTotal(state: CharacterState, itemBuffs?: CombatBonu
     if (state.activeBattlefield) {
         const activeWeathers = getEffectsByCategory(state.activeBattlefield, 'weather');
         const isSand = activeWeathers.some((w) => (w.name || '').trim().toLowerCase().includes('sand'));
-        const isRock = state.identity.type1?.toLowerCase() === 'rock' || state.identity.type2?.toLowerCase() === 'rock';
+        const defTypes = getEffectiveDefensiveTypes(state);
+        const isRock = defTypes.some((t) => t.trim().toLowerCase() === 'rock');
         if (isSand && isRock) weatherBonus = 1;
     }
 

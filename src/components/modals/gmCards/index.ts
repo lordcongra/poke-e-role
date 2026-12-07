@@ -10,3 +10,4 @@ export { GmReferenceCards } from './GmReferenceCards';
 export { GmStatusCards } from './GmStatusCards';
 export { GmTrainerCards } from './GmTrainerCards';
 export { GmManeuverCards } from './GmManeuverCards';
+export { GmGimmicksCards } from './GmGimmicksCards';

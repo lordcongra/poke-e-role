@@ -10,7 +10,7 @@ import { resolveCharacterSide } from '@/utils/combat/combatantSideUtils';
 export interface RoundEndTrigger {
     id: string;
     source: string;
-    type: 'healHp' | 'damageHp' | 'restoreWill' | 'reduceWill' | 'resetIgnoredPain';
+    type: 'healHp' | 'damageHp' | 'restoreWill' | 'reduceWill' | 'resetIgnoredPain' | 'spendMegaCharge';
     amount: number;
     promptText: string;
     conditionText?: string;
@@ -390,6 +390,19 @@ export function findRoundEndTriggers(state: CharacterState): RoundEndTrigger[] {
             amount: stacks,
             promptText: `Scene Concluded: Clear Ignored Pain Penalties (${stacks} stack${stacks > 1 ? 's' : ''})? (Note: Normally lasts for the entire scene)`,
             checked: false
+        });
+    }
+
+    // 8. Inspect Mega Evolution Upkeep
+    if (state.identity.activeTransformation === 'Mega') {
+        const currentMegaCharges = state.trackers?.megaCharges ?? 10;
+        triggers.push({
+            id: 'mega-evolution-upkeep',
+            source: 'Mega Evolution',
+            type: 'spendMegaCharge',
+            amount: 1,
+            promptText: `Spend 1 Mega Charge to maintain Mega Evolution? (${currentMegaCharges}/10 remaining — unchecking will revert to base form)`,
+            checked: currentMegaCharges > 0
         });
     }
 

@@ -171,6 +171,17 @@ export function TrackerSection() {
             store.updateTracker('ignoredPain', 0);
         }
 
+        const hadMegaUpkeep = pendingTriggers?.some((t) => t.type === 'spendMegaCharge');
+        const confirmedMegaUpkeep = confirmed.some((t) => t.type === 'spendMegaCharge');
+        if (confirmedMegaUpkeep) {
+            const currentCharges = store.trackers.megaCharges ?? 10;
+            if (currentCharges > 0) {
+                store.updateTracker('megaCharges', Math.max(0, currentCharges - 1));
+            }
+        } else if (hadMegaUpkeep) {
+            store.toggleTransformation('None');
+        }
+
         confirmed.forEach((t) => {
             if (t.itemId) {
                 store.consumeItemCharge(t.itemId);
@@ -284,8 +295,35 @@ export function TrackerSection() {
         onRefresh: () => setRefreshNonce((n) => n + 1)
     });
 
+    const megaChargesHeaderElements = (
+        <div className="tracker-section__mega-charges">
+            <span className="text-label">Mega Charges</span>
+            <TooltipIcon
+                onClick={() =>
+                    setTooltipInfo({
+                        title: 'Mega Charges (Key Stone)',
+                        desc: 'Key Stones hold up to 10 Mega Charges. Mega-Evolving costs 1 Willpower + 1 Mega Charge, and maintaining Mega Evolution costs 1 Mega Charge at the start of each new Round (and persists if recalled). Multiple Pokémon can share a Trainer’s Key Stone charges, and all charges recharge daily on a Long Rest.'
+                    })
+                }
+            />
+            <span className="text-label">:</span>
+            <NumberSpinner
+                value={trackers.megaCharges ?? 10}
+                onChange={(value) => updateTracker('megaCharges', Math.max(0, Math.min(10, value)))}
+                min={0}
+                max={10}
+                compact
+            />
+            <span className="text-label">/ 10</span>
+        </div>
+    );
+
     return (
-        <CollapsingSection title="ROUND TRACKER" className="sheet-panel tracker-section">
+        <CollapsingSection
+            title="ROUND TRACKER"
+            className="sheet-panel tracker-section"
+            headerElements={megaChargesHeaderElements}
+        >
             <div className="tracker-section__horizontal-wrapper">
                 <div className="tracker-section__horizontal-col">
                     <div className="tracker-section__row-space-between">

@@ -59,6 +59,7 @@ export interface GmCheatItem {
         | 'maneuvers'
         | 'environment'
         | 'progression'
+        | 'gimmicks'
         | 'homebrew';
     categoryLabel: string;
     badge?: string;
@@ -1891,5 +1892,203 @@ ${formatDiscordTable(
   - **Level 5 (5/5):** Automatic success on any 1 crucial skill check (GM permission, once per session).
 
 > 💡 *Note: Assist and partner rules are from Prof. Drake’s optional Pokémon Rangers supplement for Pokerole.*`
+    },
+    {
+        id: 'gimmick-dynamax-gigamax',
+        title: 'Dynamax & Gigantamax',
+        category: 'gimmicks',
+        categoryLabel: 'Gimmicks',
+        badge: '3 Rounds • +Extra HP',
+        summary:
+            '3-round Max transformation rules, Dynamax Band & Ball setup, +6/+12 Extra HP, Gigantamax stat buffs, immunities, and Full-Body Cover.',
+        keywords: [
+            'dynamax',
+            'gigantamax',
+            'gigamax',
+            'max',
+            'gimmick',
+            'dynamax band',
+            'dynamax ball',
+            'extra hp',
+            'full-body cover',
+            'stadium',
+            'max guard',
+            'formshift'
+        ],
+        broadcastText:
+            'Dynamax & Gigantamax:\n• Setup: Dynamax Band + Dynamax Ball; triggers at start of Round; 1 Max Pokémon per Trainer/battle; Moves become Max Moves (Support -> Max Guard).\n• In-Battle (3 Rounds): Fainting/switching ends it. Immune to Flinch, In-Love, weight Moves, OHKO, Destiny Bond, Switcher Moves, & Ability change/removal. Full-Body Cover for allies (except other Max). Foes target Max Pokémon when able. Cannot Evade or Clash.\n• Extra HP & Buffs: Dynamax = +6 Extra HP. Gigantamax = +12 Extra HP & +2 Str, Spe, Dex, Def, Sp.Def (stacking rules apply). Disappear when Max ends.',
+        discordMarkdown: `## 💥 **Dynamax & Gigantamax**
+> *Supported in this app via the Formshift functions on a Pokémon sheet.*
+
+• **Setup & Rules:**
+  - Trainer must wear a **Dynamax Band** and own a **Dynamax Ball**.
+  - Max transformation happens at the **beginning of a Round**.
+  - Any Pokémon can be Dynamaxed; only certain Pokémon may be Gigantamaxed at Storyteller's discretion.
+  - Mostly restricted to Stadiums/certain league facilities (wild occurrence at Storyteller's discretion).
+  - Only **1 Pokémon** may be Maxed per Trainer each battle.
+  - All Moves become **Max Moves** sharing Type & Category with existing Moves (all Support Moves become **Max Guard**).
+
+• **In-Battle (3 Rounds):**
+  - Active for **3 Rounds** starting from the Round of transformation (fainting or switching out removes effects).
+  - Immune to Flinch, In-Love, weight-based Moves, OHKO Moves (Guillotine, Sheer Cold, Fissure, etc.), Destiny Bond, Switcher Moves, & Ability change/removal.
+  - Other Pokémon cannot transform into a Max Pokémon via Moves or Abilities.
+  - Considered **Full-Body Cover** for everyone on their side of the field except other Max Pokémon.
+  - When able, all foe Moves target the Max Pokémon until transformation ends.
+  - **Cannot Evade or Clash.**
+  - **Extra HP & Buffs:** Gain Extra HP on top of regular HP (once Extra HP is depleted while transformed, damage hits regular HP): **Dynamax = +6 Extra HP**, **Gigantamax = +12 Extra HP** and **+2** to Strength, Special, Dexterity, Defense, and Sp. Defense (buff stacking rules apply). Extra HP and buffs disappear when Max transformation ends.`
+    },
+    {
+        id: 'gimmick-max-moves',
+        title: 'Max Moves',
+        category: 'gimmicks',
+        categoryLabel: 'Gimmicks',
+        badge: '1 / Round • No Clash',
+        summary:
+            'Base Move Type/Category matching, Max Guard for Support Moves, targeting all foes (or opposing Max), and no Clash/copying.',
+        keywords: [
+            'max moves',
+            'max guard',
+            'max flare',
+            'dynamax',
+            'gigantamax',
+            'gigamax',
+            'gimmick',
+            'area move',
+            'clash'
+        ],
+        broadcastText:
+            'Max Moves:\n• Usable only while Dynamaxed/Gigantamaxed. Must use a Move of the same Type in Move set as Base; Category matches Base Move (Support -> Max Guard).\n• Targets all Foes in Range by default (unless opposing side has a Max Pokémon, which must be targeted instead). Area Moves remain Area Moves.\n• Added Effects of Base Move are replaced by the Max Move. Usable 1/Round. Cannot be Clashed, used to Clash, or copied.',
+        discordMarkdown: `## ⚡ **Max Moves**
+• Usable only while under **Dynamax or Gigantamax** transformation.
+• Must take a Move of the same Type already in the Pokémon's Move set as a **Base** (e.g., Ember or Flamethrower -> Max Flare based on player's choice).
+• **Category** matches the Base Move; all Support Moves become **Max Guard**.
+• Targets **all Foes in Range** by default, unless another Max Pokémon is on the opposing side (in which case Max Moves only target another Max Pokémon).
+• If Base Move is an Area Move, it remains an Area Move.
+• Added Effects of Base Move are replaced by those on the Max Move.
+• Usable only **once per Round**.
+• **Cannot be Clashed or used to Clash.**
+• **Cannot be copied.**`
+    },
+    {
+        id: 'gimmick-mega-evolution',
+        title: 'Mega-Evolution',
+        category: 'gimmicks',
+        categoryLabel: 'Gimmicks',
+        badge: 'Key Stone • 1 Will',
+        summary:
+            'Key Stone (10 Mega charges/day), Mega-Stone held item, full HP/Will/Status restore for Mega form, point redistribution, and upkeep.',
+        keywords: [
+            'mega evolution',
+            'mega',
+            'mega-stone',
+            'key stone',
+            'mega charge',
+            'gimmick',
+            'will point',
+            'lethal damage',
+            'redistribute'
+        ],
+        broadcastText:
+            'Mega-Evolution:\n• Setup: Hold Mega-Stone + Trainer Key Stone (10 charges/day). Costs 1 Mega Charge & 1 Will Point; happens on Pokémon Turn (no action cost). Upkeep: 1 Mega Charge at start of each new Round (persists on recall). Multiple Mega Pokémon allowed if charges remain.\n• Stats: Same Rank, Points may be redistributed, can have different Move-Set. Buffs/Debuffs/Vitamins carry over; Attributes can buff past 10.\n• HP/Status: Mega form restores Full HP, Will, & cures Status (original form keeps its damage/Will/Status). Mega-Stones cannot be removed. Lethal Damage does not carry back to original form.',
+        discordMarkdown: `## 🧬 **Mega-Evolution**
+> *Supported in this app via the Formshift functions on a Pokémon sheet.*
+
+• **Setup & Rules:**
+  - Pokémon must hold a **Mega-Stone** in Held Item slot and Trainer must wear a **Key Stone** (**10 Mega charges**; recharges fully each day).
+  - Mega-Evolving costs **1 Mega charge**; happens during Pokémon's Turn and does **NOT** cost an action.
+  - Same Rank as original form, but all Points may be redistributed at Trainer's convenience; can have a different Move-Set.
+  - Only Final Stage Pokémon can Mega-Evolve (save for a few specific exceptions).
+  - At the beginning of a new Round, spend **1 Mega Charge** to keep the transformation for another Round (effects don't end upon being recalled).
+  - Several Pokémon may Mega-Evolve and remain transformed as long as Key Stone has charges.
+  - May lose control if battle bond is not high enough at Storyteller's discretion.
+
+• **In-Battle:**
+  - Costs **1 Will Point**.
+  - Mega-Evolved form restores **Full HP, all spent Will Points, and heals all Status Ailments/Conditions** (original form is unaffected and retains its Damage, spent Will, and Status Ailments/Conditions when transformation ends).
+  - Vitamin effects, Buffs, and Debuffs on Original Form remain on Mega-Evolved Form; Attributes may be buffed **beyond the limit of 10**.
+  - Mega-Stones cannot be stolen, switched, destroyed, or removed during battle.
+  - If Mega-Evolved Pokémon faints, it retains its Mega-Evolved state for the rest of the scene; if battle/scene ends while fainted, it returns to original form unconscious regardless of current HP.
+  - **Lethal Damage** dealt to a Mega-Evolution does not pass to original form after transformation ends.`
+    },
+    {
+        id: 'gimmick-terastallization',
+        title: 'Terastallization',
+        category: 'gimmicks',
+        categoryLabel: 'Gimmicks',
+        badge: 'Tera Orb • 1 Will',
+        summary:
+            'Tera Orb & Tera Jewel/Shard, Stellar-Type affinity selection, Tera Blast, S.T.A.B. retention, +5/+3 first-move & +2 ongoing damage dice.',
+        keywords: [
+            'terastallization',
+            'tera',
+            'terastal',
+            'tera orb',
+            'tera jewel',
+            'tera shard',
+            'tera blast',
+            'stellar',
+            'stab',
+            'gimmick'
+        ],
+        broadcastText:
+            'Terastallization:\n• Setup: Hold Tera Jewel/Shard + Tera Orb; trigger anytime in battle (1/Trainer per battle, lasts whole scene/battle even if recalled). Costs 1 Will Point.\n• Typing: Becomes Stellar-Type with chosen affinity among 18 Types (removes Dual-Type, cannot change mid-battle or be copied/changed). Gains "Tera Blast".\n• Damage & Defense: Keeps S.T.A.B. for original Type(s) + chosen Type. First Move bonus: +5 Damage Dice (matching original Type) or +3 Damage Dice (different Type), then +2 Damage Dice on all subsequent Moves. Always takes Super-Effective Damage from other Tera Pokémon.',
+        discordMarkdown: `## 💎 **Terastallization**
+> *Supported in this app via the Formshift functions on a Pokémon sheet.*
+
+• **Setup & Rules:**
+  - Pokémon must hold a **Tera Jewel/Shard** in Held Item slot and Trainer must own and use a **Tera Orb**.
+  - Transformation can be triggered at any point during battle; lasts for a whole scene or one battle (effects don't end after being recalled).
+  - Only **1 Pokémon** may be Terastallized per Trainer each battle.
+  - Type changes to **Stellar-Type**, allowing selection of affinity to any of the 18 known Energy Types (removing Dual-Type).
+  - Gains access to **Tera Blast** while Terastallized. Crown design is decorative/customizable.
+
+• **In-Battle:**
+  - Costs **1 Will Point**.
+  - Selected affinity Type remains for the rest of the Tera transformation (no mid-battle changes); Tera Crystals cannot be stolen, switched, destroyed, or removed during battle; Stellar-Type cannot be copied or changed by Moves or Abilities.
+  - Considered the chosen affinity Type for Weaknesses, Resistances, and S.T.A.B.; **keeps adding S.T.A.B. dice to Moves of its original Type(s)**.
+  - **First Move Bonus:** **+5 Extra Damage Dice** if affinity Type matches one of original types (on first Move of that Type), or **+3 Extra Damage Dice** if affinity Type differs from original types (on first Move used).
+  - After that first-Move effect is used, add **+2 Damage Dice** to all Moves used.
+  - **Always receives Super-Effective Damage** from other Tera-Pokémon regardless of weaknesses/resistances.`
+    },
+    {
+        id: 'gimmick-z-moves',
+        title: 'Z-Moves',
+        category: 'gimmicks',
+        categoryLabel: 'Gimmicks',
+        badge: 'Z-Ring • 1 / Day',
+        summary:
+            'Z-Ring & Z-Crystal matching Move Type, 1/day (or 3 Will each), Rank Effect budget (1–6), Happiness+Loyalty Power, and no Evade/Clash/Lethal.',
+        keywords: [
+            'z-moves',
+            'z-move',
+            'z-crystal',
+            'z-ring',
+            'gimmick',
+            'happiness',
+            'loyalty',
+            'effect budget',
+            'chance dice'
+        ],
+        broadcastText:
+            'Z-Moves:\n• Setup: Hold Z-Crystal + Z-Ring; ritual dance; 1 Z-Crystal resonates per battle; usable 1/day (again costs 3 Will for both Trainer & Pokémon). Uses matching-Type Move in Move set as Base.\n• Customizing: Effect budget by Rank (Rookie 1, Standard 2, Adv 3, Expert 4, Ace 5, Master+ 6). Single Target only (free). Attribute +/- = 1 Effect/pt; Status via Chance Dice.\n• In-Battle: Power = Base Power + Happiness + Loyalty. Replaces Base Added Effects; counts as Base Move use. Cannot be Evaded, Clashed, used to Clash, or deal Lethal Damage.',
+        discordMarkdown: `## 🌟 **Z-Moves**
+• **Setup & Rules:**
+  - Pokémon must hold a **Z-Crystal** in Held Item slot and Trainer must wear a **Z-Ring**.
+  - Takes one of the user's Moves as a Base matching the Z-Crystal's Energy Type.
+  - Both Trainer & Pokémon must perform a **ritual dance** to activate; only **1 Z-Crystal** resonates with the Trainer's Z-Ring per battle.
+  - Usable **once per day** (using again costs **3 Will Points** for both Trainer and Pokémon). Customizable and re-namable.
+
+• **Customizing Z-Moves:**
+  - **Effect Budget by Rank:** Rookie: **1** | Standard: **2** | Advanced: **3** | Expert: **4** | Ace: **5** | Master+: **6 Effects**.
+  - **Single Target only** (Foe, User, or one Ally — does not cost an Effect).
+  - Attribute Increase/Reduction counts as **1 Effect per Point**.
+  - Status Ailments/Conditions are recommended via **Chance Dice** (e.g., Burn 1 / 3 Chance Dice, Flinch / 3 Chance Dice, Sleep / 3 Chance Dice) rather than direct infliction unless justified at Storyteller's discretion (p. 452 for Added Effects).
+
+• **In-Battle:**
+  - Z-Crystals cannot be stolen, switched, destroyed, or removed during battle.
+  - Category (Physical, Special, Support) matches Base Move (can be changed via customization for 1 Effect).
+  - **Physical/Special Power = Base Move Power + total Happiness + Loyalty** on the Pokémon.
+  - Added Effects of Base Move are replaced by those on the Z-Move; counts as the use of the Base Move for the Round.
+  - **Cannot be Evaded, Clashed, or used to Clash.** Cannot deal **Lethal Damage**.`
     }
 ];

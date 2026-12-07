@@ -206,6 +206,7 @@ export function flattenStateToMetadata(state: CharacterState): Record<string, st
 
             flatMetadata['first-hit-acc-active'] = Boolean(tr.firstHitAcc);
             flatMetadata['first-hit-dmg-active'] = Boolean(tr.firstHitDmg);
+            flatMetadata['mega-charges'] = tr.megaCharges ?? 10;
 
             flatMetadata['banked-acc-dice'] = JSON.stringify(tr.bankedAccDice || {});
             flatMetadata['boost-levels'] = JSON.stringify(tr.boostLevels || {});
