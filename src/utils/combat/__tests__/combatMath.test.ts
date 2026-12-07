@@ -6,7 +6,8 @@ import {
     getStatusPenalties,
     calculateCriticalRequirement,
     calculateBaseDamage,
-    calculateTotalDamage
+    calculateTotalDamage,
+    getTeraDamageBonus
 } from '@/utils/combat/combatMath';
 import { createTestCharacterState } from '@/test/testStateHelpers';
 import { createEmptyBonuses } from '@/utils/tagParser/parseCombatTags';
@@ -384,6 +385,116 @@ describe('combatMath', () => {
             expect(calculateTotalDamage(varPowerMove, state, buffs)).toBe(3);
             expect(calculateBaseDamage(noDmgVarMove, state, buffs)).toBe(0);
             expect(calculateTotalDamage(noDmgVarMove, state, buffs)).toBe(0);
+        });
+    });
+
+    describe('Terastallization STAB and Tera Burst/Boost damage', () => {
+        const makeMove = (type: string, category: 'Physical' | 'Special' = 'Physical'): MoveData => ({
+            id: `m-tera-${type.toLowerCase()}`,
+            active: true,
+            name: `${type} Attack`,
+            type,
+            category,
+            power: 2,
+            acc1: 'str',
+            acc2: 'brawl',
+            dmg1: 'str',
+            desc: ''
+        });
+
+        it('grants +1 STAB and +5 first-hit bonus only on matching-type moves, then +2 on all moves', () => {
+            const buffs = createEmptyBonuses();
+            const baseTeraState = createTestCharacterState({
+                identity: {
+                    type1: 'Fire',
+                    type2: 'Flying',
+                    activeTransformation: 'Terastallize',
+                    terastallizeAffinity: 'fire',
+                    terastallizeBonusActive: true,
+                    ability: ''
+                },
+                stats: { str: { base: 2, rank: 0, buff: 0, debuff: 0 } }
+            });
+
+            // Non-affinity STAB move (Flying) while bonus is active: power(2) + str(2) + STAB(1) + Tera(0) = 5; does not consume
+            expect(calculateBaseDamage(makeMove('Flying'), baseTeraState, buffs)).toBe(5);
+            expect(getTeraDamageBonus(makeMove('Flying'), baseTeraState)).toEqual({
+                bonus: 0,
+                tag: '',
+                shouldConsume: false
+            });
+
+            // Non-STAB move (Normal) while bonus is active: power(2) + str(2) + STAB(0) + Tera(0) = 4; does not consume
+            expect(calculateBaseDamage(makeMove('Normal'), baseTeraState, buffs)).toBe(4);
+            expect(getTeraDamageBonus(makeMove('Normal'), baseTeraState).shouldConsume).toBe(false);
+
+            // Matching affinity move (Fire) while bonus is active: power(2) + str(2) + STAB(1) + TeraBurst(5) = 10; consumes
+            expect(calculateBaseDamage(makeMove('Fire'), baseTeraState, buffs)).toBe(10);
+            expect(getTeraDamageBonus(makeMove('Fire'), baseTeraState)).toEqual({
+                bonus: 5,
+                tag: 'Tera Burst (+5 Dice)',
+                shouldConsume: true
+            });
+
+            // After bonus is consumed: +2 on all attacking moves regardless of type
+            const postBurstState = createTestCharacterState({
+                identity: {
+                    ...baseTeraState.identity,
+                    terastallizeBonusActive: false
+                },
+                stats: { str: { base: 2, rank: 0, buff: 0, debuff: 0 } }
+            });
+            expect(calculateBaseDamage(makeMove('Fire'), postBurstState, buffs)).toBe(7); // 2 + 2 + 1 STAB + 2 Tera Boost
+            expect(calculateBaseDamage(makeMove('Flying'), postBurstState, buffs)).toBe(7); // 2 + 2 + 1 STAB + 2 Tera Boost
+            expect(calculateBaseDamage(makeMove('Normal'), postBurstState, buffs)).toBe(6); // 2 + 2 + 0 STAB + 2 Tera Boost
+            expect(getTeraDamageBonus(makeMove('Normal'), postBurstState)).toEqual({
+                bonus: 2,
+                tag: 'Tera Boost (+2 Dice)',
+                shouldConsume: false
+            });
+        });
+
+        it('grants +1 STAB on affinity & original types, +3 on first move of any type when non-matching, then +2 all moves', () => {
+            const buffs = createEmptyBonuses();
+            const nonMatchingTeraState = createTestCharacterState({
+                identity: {
+                    type1: 'Water',
+                    type2: 'Ground',
+                    activeTransformation: 'Terastallize',
+                    terastallizeAffinity: 'Grass',
+                    terastallizeBonusActive: true,
+                    ability: ''
+                },
+                stats: { str: { base: 2, rank: 0, buff: 0, debuff: 0 } }
+            });
+
+            // Affinity type (Grass) gets +1 STAB and +3 Tera Burst = 2 + 2 + 1 + 3 = 8
+            expect(calculateBaseDamage(makeMove('Grass'), nonMatchingTeraState, buffs)).toBe(8);
+            expect(getTeraDamageBonus(makeMove('Grass'), nonMatchingTeraState)).toEqual({
+                bonus: 3,
+                tag: 'Tera Burst (+3 Dice)',
+                shouldConsume: true
+            });
+
+            // Original type (Water) retains +1 STAB and gets +3 Tera Burst = 2 + 2 + 1 + 3 = 8
+            expect(calculateBaseDamage(makeMove('Water'), nonMatchingTeraState, buffs)).toBe(8);
+            expect(getTeraDamageBonus(makeMove('Water'), nonMatchingTeraState).shouldConsume).toBe(true);
+
+            // Unrelated type (Normal) gets 0 STAB and +3 Tera Burst = 2 + 2 + 0 + 3 = 7
+            expect(calculateBaseDamage(makeMove('Normal'), nonMatchingTeraState, buffs)).toBe(7);
+            expect(getTeraDamageBonus(makeMove('Normal'), nonMatchingTeraState).shouldConsume).toBe(true);
+
+            // After bonus is consumed: +2 on all attacking moves, and Grass still gets +1 STAB
+            const postBurstState = createTestCharacterState({
+                identity: {
+                    ...nonMatchingTeraState.identity,
+                    terastallizeBonusActive: false
+                },
+                stats: { str: { base: 2, rank: 0, buff: 0, debuff: 0 } }
+            });
+            expect(calculateBaseDamage(makeMove('Grass'), postBurstState, buffs)).toBe(7); // 2 + 2 + 1 STAB + 2 Tera Boost
+            expect(calculateBaseDamage(makeMove('Water'), postBurstState, buffs)).toBe(7); // 2 + 2 + 1 STAB + 2 Tera Boost
+            expect(calculateBaseDamage(makeMove('Normal'), postBurstState, buffs)).toBe(6); // 2 + 2 + 0 STAB + 2 Tera Boost
         });
     });
 });

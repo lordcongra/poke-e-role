@@ -9,7 +9,7 @@ import { addRollLogEntry } from './diceRoller';
 import { broadcastRollLog } from './rollLogSync';
 import { showDicePlusRetirementNotice } from '../../hooks/owlbearSync/owlbearSyncConstants';
 import { matchesTarget } from './abilityTargetingUtils';
-import { calculateBaseDamage, parseMissingHpHurtModifier } from './combatMath';
+import { calculateBaseDamage, getTeraDamageBonus, parseMissingHpHurtModifier } from './combatMath';
 
 async function emitRollLogEntry(params: {
     title: string;
@@ -310,6 +310,16 @@ export async function executeMultiTargetDamageRoll(
             obrPlayerName
         });
         return;
+    }
+
+    if (!override.active || override.type !== 'flat') {
+        const teraInfo = getTeraDamageBonus(move, state);
+        if (teraInfo.shouldConsume) {
+            useCharacterStore.getState().setIdentity('terastallizeBonusActive', false);
+        }
+        if (teraInfo.tag) {
+            tags.push(teraInfo.tag);
+        }
     }
 
     // Check Stakeout

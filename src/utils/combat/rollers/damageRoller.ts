@@ -8,6 +8,7 @@ import {
     getWeatherDamageBonus,
     getFieldAuraDamageBonus,
     calculateBaseDamage,
+    getTeraDamageBonus,
     parseMissingHpHurtModifier
 } from '@/utils/combat/combatMath';
 import { parseCombatTags } from '@/utils/tagParser/index';
@@ -31,7 +32,6 @@ export async function executeDamageRoll(
 ) {
     const nickname = getCharacterNickname(state);
     const abilityString = (state.identity.ability || '').toLowerCase();
-    const typingString = `${state.identity.type1} / ${state.identity.type2}`;
     const statuses = getStatusPenalties(state);
 
     const abilityText = getAbilityText(state.identity.ability, state.roomCustomAbilities);
@@ -268,32 +268,33 @@ export async function executeDamageRoll(
         actualDicePool = Math.max(1, actualDicePool);
 
         const isProtean = abilityString.includes('protean') || abilityString.includes('libero');
-        const hasTypeMatch = move.type && typingString.includes(move.type);
+        const normalizeType = (t?: string) => (t || '').trim().toLowerCase();
+        const ignoredTypes = new Set(['', 'none', 'typeless']);
+        const moveTypeNorm = normalizeType(move.type);
+        const type1Norm = normalizeType(state.identity.type1);
+        const type2Norm = normalizeType(state.identity.type2);
+        const isTera = state.identity.activeTransformation === 'Terastallize';
+        const teraAffinityNorm = normalizeType(state.identity.terastallizeAffinity);
+        const hasTypeMatch =
+            !ignoredTypes.has(moveTypeNorm) &&
+            ((!ignoredTypes.has(type1Norm) && type1Norm === moveTypeNorm) ||
+                (!ignoredTypes.has(type2Norm) && type2Norm === moveTypeNorm) ||
+                (isTera && !ignoredTypes.has(teraAffinityNorm) && teraAffinityNorm === moveTypeNorm));
 
         let stabBonus = 0;
         let stabTag = '';
-        if (hasTypeMatch || isProtean) {
+        if (hasTypeMatch || (isProtean && !ignoredTypes.has(moveTypeNorm))) {
             stabBonus = 1;
             stabTag = isProtean && !hasTypeMatch ? 'Protean STAB (+1 Die)' : 'STAB (+1 Die)';
         }
 
-        const isTera = state.identity.activeTransformation === 'Terastallize';
-        const teraAffinity = state.identity.terastallizeAffinity;
-        const teraBonusActive = state.identity.terastallizeBonusActive;
-        let teraBonusTags = '';
-
-        if (isTera && move.type === teraAffinity) {
-            if (teraBonusActive) {
-                const matchesOriginal = state.identity.type1 === teraAffinity || state.identity.type2 === teraAffinity;
-                teraBonusTags = matchesOriginal ? 'Tera Burst (+3 Dice)' : 'Tera Burst (+2 Dice)';
-                useCharacterStore.getState().setIdentity('terastallizeBonusActive', false);
-            } else {
-                teraBonusTags = 'Tera Boost (+1 Dice)';
-            }
+        const teraInfo = getTeraDamageBonus(move, state);
+        if (teraInfo.shouldConsume) {
+            useCharacterStore.getState().setIdentity('terastallizeBonusActive', false);
         }
 
-        if (teraBonusTags) tags.push(teraBonusTags);
-        else if (stabBonus > 0) tags.push(stabTag);
+        if (teraInfo.tag) tags.push(teraInfo.tag);
+        if (stabBonus > 0) tags.push(stabTag);
 
         const isHalfHp = state.health.hpCurr <= Math.floor(state.health.hpMax / 2);
         const weatherInfo = getWeatherDamageBonus(
