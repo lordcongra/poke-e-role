@@ -8,18 +8,13 @@ import { AVAILABLE_FIELD_ICONS, PRESET_FIELD_COLORS } from './homebrewFieldEffec
 import { HomebrewFieldEffectTriggerSection } from './HomebrewFieldEffectTriggerSection';
 import { HomebrewFieldEffectArchetypes } from './HomebrewFieldEffectArchetypes';
 import { HomebrewFieldEffectTagsSection } from './HomebrewFieldEffectTagsSection';
+import { CustomFieldIcon } from './CustomFieldIcon';
 import './HomebrewFieldEffect.css';
 
 interface HomebrewFieldEffectModalProps {
     effect: CustomFieldEffect;
     isOpen: boolean;
     onClose: () => void;
-}
-
-export function renderCustomFieldIcon(iconKey: string, size = 16, className?: string) {
-    const found = AVAILABLE_FIELD_ICONS.find((item) => item.key === iconKey);
-    const Component = found ? found.Icon : AVAILABLE_FIELD_ICONS[0].Icon;
-    return <Component size={size} className={className} />;
 }
 
 export function HomebrewFieldEffectModal({ effect, isOpen, onClose }: HomebrewFieldEffectModalProps) {
@@ -62,7 +57,7 @@ export function HomebrewFieldEffectModal({ effect, isOpen, onClose }: HomebrewFi
                         className="text-theme-header"
                         style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}
                     >
-                        {renderCustomFieldIcon(effect.icon, 18)} Field Effect Smart Builder
+                        <CustomFieldIcon iconKey={effect.icon} size={18} /> Field Effect Smart Builder
                     </h3>
                     <button
                         type="button"

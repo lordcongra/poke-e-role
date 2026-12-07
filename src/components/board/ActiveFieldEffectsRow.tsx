@@ -1,12 +1,8 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useCharacterStore } from '../../store/useCharacterStore';
-import {
-    getFieldEffectInfo,
-    FieldEffectIcon,
-    getAllActiveFieldEffects,
-    type FieldEffectInfo
-} from '../../utils/combat/fieldEffectsData';
+import { getFieldEffectInfo, getAllActiveFieldEffects, type FieldEffectInfo } from '@/utils/combat/fieldEffectsData';
+import { FieldEffectIcon } from '@/utils/combat/FieldEffectIcon';
 import './ActiveFieldEffectsRow.css';
 
 const COLLAPSED_LIMIT = 2;

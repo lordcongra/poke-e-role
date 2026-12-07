@@ -3,10 +3,10 @@ import { X, Minus, Plus, Trash2, Sparkles } from 'lucide-react';
 import { useCharacterStore } from '../../store/useCharacterStore';
 import {
     getFieldEffectInfo,
-    FieldEffectIcon,
     getAllActiveFieldEffects,
     type ActiveFieldEffectItem
-} from '../../utils/combat/fieldEffectsData';
+} from '@/utils/combat/fieldEffectsData';
+import { FieldEffectIcon } from '@/utils/combat/FieldEffectIcon';
 import {
     updateBattlefieldEffectRounds,
     deleteBattlefieldEffect,

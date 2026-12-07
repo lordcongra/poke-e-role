@@ -3,6 +3,7 @@ import type { GeneratorConfig } from '../../../store/storeTypes';
 import { GeneratorDrawer } from './GeneratorDrawer';
 import { GeneratorCombatRulesSection } from './GeneratorCombatRulesSection';
 import { GeneratorThresholdsSection } from './GeneratorThresholdsSection';
+import { getCombatOverridesSummary } from './generatorDrawerUtils';
 
 export interface GeneratorCombatDrawerProps {
     isOpen: boolean;
@@ -13,31 +14,6 @@ export interface GeneratorCombatDrawerProps {
     type2Label?: string;
     hasType2?: boolean;
     onOpenTooltip: (info: { title: string; desc: string }) => void;
-}
-
-export function getCombatOverridesSummary(config: GeneratorConfig): { text: string; isActive: boolean } {
-    const hasMinCombat = Boolean(config.minStats && Object.values(config.minStats).some((v) => Number(v) > 0));
-    const hasMinSocial = Boolean(config.minSocials && Object.values(config.minSocials).some((v) => Number(v) > 0));
-    const hasMoveOverrides =
-        (config.targetAtkCount !== undefined && config.targetAtkCount !== 4) ||
-        (config.targetSupCount !== undefined && config.targetSupCount !== 1) ||
-        Boolean(config.useSpilloverRatio) ||
-        Boolean(config.overridePrimaryStab) ||
-        Boolean(config.overrideSecondaryStab) ||
-        (config.coveragePreference !== undefined && config.coveragePreference !== 'balanced');
-    const hasRuleOverrides =
-        Boolean(config.ensureDefenses) ||
-        Boolean(config.includePmd) ||
-        Boolean(config.includeCustom) ||
-        Boolean(config.includePreEvolutions) ||
-        Boolean(config.allowOverrank);
-
-    const isCustom = hasMinCombat || hasMinSocial || hasMoveOverrides || hasRuleOverrides;
-
-    return {
-        text: isCustom ? 'Custom Overrides Active' : 'Default Allocation',
-        isActive: isCustom
-    };
 }
 
 export function GeneratorCombatDrawer({

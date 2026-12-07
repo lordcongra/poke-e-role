@@ -1,6 +1,13 @@
 export { GeneratorModal } from './GeneratorModal';
 export { GeneratorPreviewModal } from './GeneratorPreviewModal';
-export { PokemonBuildPreview, getPokemonBaseStat, getPokemonTypes } from './PokemonBuildPreview';
+export { PokemonBuildPreview } from './PokemonBuildPreview';
+export {
+    getPokemonBaseStat,
+    getPokemonTypes,
+    getSpeciesDrawerSummary,
+    getCombatOverridesSummary,
+    getPrivacyDrawerSummary
+} from './generatorDrawerUtils';
 export type { PokemonBuildPreviewProps } from './PokemonBuildPreview';
 export { GeneratorPreviewStatSpinner } from './GeneratorPreviewStatSpinner';
 export type { GeneratorPreviewStatSpinnerProps } from './GeneratorPreviewStatSpinner';
@@ -12,11 +19,11 @@ export { GeneratorBatchSection } from './GeneratorBatchSection';
 export type { GeneratorBatchSectionProps } from './GeneratorBatchSection';
 export { GeneratorCoreSection } from './GeneratorCoreSection';
 export type { GeneratorCoreSectionProps } from './GeneratorCoreSection';
-export { GeneratorSpeciesDrawer, getSpeciesDrawerSummary } from './GeneratorSpeciesDrawer';
+export { GeneratorSpeciesDrawer } from './GeneratorSpeciesDrawer';
 export type { GeneratorSpeciesDrawerProps } from './GeneratorSpeciesDrawer';
-export { GeneratorCombatDrawer, getCombatOverridesSummary } from './GeneratorCombatDrawer';
+export { GeneratorCombatDrawer } from './GeneratorCombatDrawer';
 export type { GeneratorCombatDrawerProps } from './GeneratorCombatDrawer';
-export { GeneratorPrivacyDrawer, getPrivacyDrawerSummary } from './GeneratorPrivacyDrawer';
+export { GeneratorPrivacyDrawer } from './GeneratorPrivacyDrawer';
 export type { GeneratorPrivacyDrawerProps } from './GeneratorPrivacyDrawer';
 export { GeneratorRecommendedRankSection } from './GeneratorRecommendedRankSection';
 export type { GeneratorRecommendedRankSectionProps } from './GeneratorRecommendedRankSection';

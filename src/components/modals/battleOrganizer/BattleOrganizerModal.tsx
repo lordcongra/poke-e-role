@@ -7,12 +7,12 @@ import { BattlefieldSection } from './BattlefieldSection';
 import { BattleRoundNav } from './BattleRoundNav';
 import { CombatantsTable } from './CombatantsTable';
 import { BattleOrganizerPullModal } from './BattleOrganizerPullModal';
+import { BattleOrganizerTooltipModal } from './BattleOrganizerTooltipModal';
 import {
-    BattleOrganizerTooltipModal,
     getAbilityTooltipInfo,
     getItemTooltipInfo,
     type BattleOrganizerTooltipInfo
-} from './BattleOrganizerTooltipModal';
+} from './battleOrganizerTooltipUtils';
 import { SceneSwapPromptModal } from './SceneSwapPromptModal';
 import { useSceneSwapDetection } from './useSceneSwapDetection';
 import { BattleOrganizerAdvisoryBanner } from './BattleOrganizerAdvisoryBanner';

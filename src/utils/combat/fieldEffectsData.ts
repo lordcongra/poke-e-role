@@ -1,7 +1,6 @@
 import { WEATHER_CONDITIONS_DATA } from '../../data/gm/gmStatusData';
 import { useCharacterStore } from '../../store/useCharacterStore';
-import { FieldEffectIcon, type FieldEffectIconKey } from './FieldEffectIcon';
-export { FieldEffectIcon, type FieldEffectIconKey };
+import type { FieldEffectIconKey } from './FieldEffectIcon';
 
 export interface FieldEffectInfo {
     id: string;

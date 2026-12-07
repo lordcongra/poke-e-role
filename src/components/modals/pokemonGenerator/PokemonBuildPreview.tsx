@@ -7,6 +7,7 @@ import { TYPE_COLORS } from '../../../data/constants';
 import type { PokedexLookupItem } from '../../../utils/generators/pokemonFilterUtils';
 import { GeneratorPreviewStatSpinner } from './GeneratorPreviewStatSpinner';
 import { GeneratorPreviewMoveRow } from './GeneratorPreviewMoveRow';
+import { getPokemonBaseStat, getPokemonTypes } from './generatorDrawerUtils';
 import './GeneratorPreviewModal.css';
 
 export interface PokemonBuildPreviewProps {
@@ -19,58 +20,6 @@ export interface PokemonBuildPreviewProps {
     onOpenTooltip: (info: { title: string; desc: string }) => void;
     onUpdateMove?: (moveIndex: number, updates: Partial<TempMove>) => void;
     actionSlot?: React.ReactNode;
-}
-
-export function getPokemonBaseStat(
-    build: { baseStats?: Record<string, number>; pokemonData?: Record<string, unknown> },
-    statKey: string,
-    fallback: number = 2
-): number {
-    const lowerKey = statKey.toLowerCase();
-    if (build.baseStats && build.baseStats[lowerKey] !== undefined) {
-        return Number(build.baseStats[lowerKey]);
-    }
-    const pd = build.pokemonData as Record<string, unknown> | undefined;
-    const baseStats = pd?.BaseStats as Record<string, unknown> | undefined;
-    if (baseStats) {
-        const fullKeyMap: Record<string, string> = {
-            str: 'Strength',
-            dex: 'Dexterity',
-            vit: 'Vitality',
-            spe: 'Special',
-            ins: 'Insight'
-        };
-        const mappedName = fullKeyMap[lowerKey];
-        if (mappedName && baseStats[mappedName] !== undefined) {
-            return Number(baseStats[mappedName]);
-        }
-        if (baseStats[statKey.toUpperCase()] !== undefined) {
-            return Number(baseStats[statKey.toUpperCase()]);
-        }
-    }
-    return fallback;
-}
-
-export function getPokemonTypes(
-    speciesName: string,
-    build: TempBuild,
-    metadata?: Record<string, unknown>,
-    lookupList?: PokedexLookupItem[]
-): string[] {
-    const pd = build.pokemonData as Record<string, unknown> | undefined;
-    const t1 = String(pd?.Type1 || pd?.type1 || metadata?.type1 || '').trim();
-    const t2 = String(pd?.Type2 || pd?.type2 || metadata?.type2 || '').trim();
-    const types = [t1, t2].filter((t) => t && t.toLowerCase() !== 'none' && t.toLowerCase() !== 'undefined');
-    if (types.length > 0) return types;
-    if (lookupList && lookupList.length > 0) {
-        const lookup = lookupList.find((p) => p.name.toLowerCase() === speciesName.toLowerCase());
-        if (lookup) {
-            return [lookup.type1, lookup.type2].filter(
-                (t) => t && t.toLowerCase() !== 'none' && t.toLowerCase() !== 'undefined'
-            );
-        }
-    }
-    return [];
 }
 
 export const PokemonBuildPreview: React.FC<PokemonBuildPreviewProps> = ({

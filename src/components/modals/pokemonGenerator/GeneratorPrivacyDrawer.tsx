@@ -2,6 +2,7 @@ import { Lock } from 'lucide-react';
 import type { GeneratorConfig } from '../../../store/storeTypes';
 import { TooltipIcon } from '../../ui/TooltipIcon';
 import { GeneratorDrawer } from './GeneratorDrawer';
+import { getPrivacyDrawerSummary } from './generatorDrawerUtils';
 
 export interface GeneratorPrivacyDrawerProps {
     isOpen: boolean;
@@ -16,21 +17,6 @@ const PRIVACY_ITEMS = [
     { key: 'privateRolls', label: 'Private Rolls' },
     { key: 'privateGmTrackers', label: 'GM-Only UI Trackers' }
 ] as const;
-
-export function getPrivacyDrawerSummary(config: GeneratorConfig): { text: string; isActive: boolean } {
-    if (!config.privacyDefaults) {
-        return { text: 'Standard Visibility', isActive: false };
-    }
-    const activeItems: string[] = [];
-    if (config.privateNpcLock) activeItems.push('NPC Lock');
-    if (config.privateRolls) activeItems.push('Private Rolls');
-    if (config.privateGmTrackers) activeItems.push('GM Trackers');
-
-    return {
-        text: activeItems.length > 0 ? activeItems.join(' • ') : 'Private Active',
-        isActive: true
-    };
-}
 
 export function GeneratorPrivacyDrawer({
     isOpen,

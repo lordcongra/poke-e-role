@@ -11,8 +11,6 @@ import {
 import './ItemTargetPromptModal.css';
 import './ItemStatChoiceModal.css';
 
-export { getCustomStatWhitelist, getStatChoiceScope };
-
 interface ItemStatChoiceModalProps {
     item: InventoryItem;
     onSelectStat: (stat: string) => void;

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Edit2, Copy, Trash2, Clock, AlertTriangle, EyeOff } from 'lucide-react';
 import type { CustomFieldEffect } from '../../store/storeTypes';
-import { HomebrewFieldEffectModal, renderCustomFieldIcon } from './HomebrewFieldEffectModal';
+import { HomebrewFieldEffectModal } from './HomebrewFieldEffectModal';
+import { CustomFieldIcon } from './CustomFieldIcon';
 import { parseTagPills } from './homebrewFieldEffectUtils';
 import './HomebrewFieldEffect.css';
 
@@ -35,7 +36,7 @@ export function HomebrewFieldEffectCard({ effect, canEdit, onRemove, onDuplicate
             <div className="hb-fe-card__header">
                 <div className="hb-fe-card__badge-row">
                     <div className="hb-fe-card__icon-box" style={{ backgroundColor: effect.color || '#3B82F6' }}>
-                        {renderCustomFieldIcon(effect.icon, 16)}
+                        <CustomFieldIcon iconKey={effect.icon} size={16} />
                     </div>
 
                     <div className="hb-fe-card__title-box">

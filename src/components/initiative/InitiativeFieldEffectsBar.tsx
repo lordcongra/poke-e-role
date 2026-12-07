@@ -3,12 +3,8 @@ import { createPortal } from 'react-dom';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { isStandaloneMode } from '../../utils/sync/storageAdapter';
 import { useCharacterStore } from '../../store/useCharacterStore';
-import {
-    getFieldEffectInfo,
-    FieldEffectIcon,
-    getAllActiveFieldEffects,
-    type FieldEffectInfo
-} from '../../utils/combat/fieldEffectsData';
+import { getFieldEffectInfo, getAllActiveFieldEffects, type FieldEffectInfo } from '@/utils/combat/fieldEffectsData';
+import { FieldEffectIcon } from '@/utils/combat/FieldEffectIcon';
 import { InitiativeFieldEffectsModal } from './InitiativeFieldEffectsModal';
 import './InitiativeFieldEffectsBar.css';
 
