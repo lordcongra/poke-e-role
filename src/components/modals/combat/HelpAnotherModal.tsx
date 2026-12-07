@@ -61,7 +61,7 @@ export const HelpAnotherModal: React.FC<HelpAnotherModalProps> = ({ onClose }) =
             .filter((m) => isStandaloneMode || role === 'GM' || !m.gmOnly)
             .map((m) => m.name);
         return Array.from(new Set([...ALL_MOVES, ...customNames])).sort();
-    }, [roomCustomMoves, isStandaloneMode, role]);
+    }, [roomCustomMoves, role]);
 
     const handleSelectMoveName = async (name: string) => {
         setSearchTerm(name);

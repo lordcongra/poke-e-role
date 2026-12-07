@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import OBR, { type Image } from '@owlbear-rodeo/sdk';
 import { isStandaloneMode, storageAdapter } from '../../../utils/sync/storageAdapter';
 import { useCharacterStore } from '../../../store/useCharacterStore';
@@ -31,6 +31,9 @@ export interface UseBattleOrganizerTokenImportProps {
 }
 
 export function useBattleOrganizerTokenImport({ state, updateState }: UseBattleOrganizerTokenImportProps) {
+    const stateRef = useRef(state);
+    stateRef.current = state;
+
     const pullFromInitiative = useCallback(
         async (options?: { resetTrackers?: boolean; mergeOnly?: boolean }) => {
             const shouldReset = options?.resetTrackers !== false;
@@ -38,8 +41,9 @@ export function useBattleOrganizerTokenImport({ state, updateState }: UseBattleO
 
             try {
                 let existingRoundCombatants: CombatantRowData[] = [];
-                if (state?.rounds && typeof state.activeRoundIndex === 'number') {
-                    existingRoundCombatants = state.rounds[state.activeRoundIndex]?.combatants || [];
+                const currentState = stateRef.current;
+                if (currentState?.rounds && typeof currentState.activeRoundIndex === 'number') {
+                    existingRoundCombatants = currentState.rounds[currentState.activeRoundIndex]?.combatants || [];
                 }
                 if (existingRoundCombatants.length === 0) {
                     try {

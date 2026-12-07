@@ -780,7 +780,7 @@ export function useBattleOrganizerTokenWatch({
             window.removeEventListener('pkr-standalone-init-update', handleLocalChange);
             unsubStore();
         };
-    }, [refreshTokenStats, updateState]);
+    }, [refreshTokenStats, updateState, pendingTokenSyncRef]);
 
     return {
         refreshTokenStats

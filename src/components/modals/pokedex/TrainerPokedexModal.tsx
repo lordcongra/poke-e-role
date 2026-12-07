@@ -23,14 +23,16 @@ export interface TrainerPokedexModalProps {
 }
 
 export function TrainerPokedexModal({ onClose, initialPokemonName }: TrainerPokedexModalProps) {
-    const pokedex = useCharacterStore((state) => state.identity.pokedex) || {};
+    const rawPokedex = useCharacterStore((state) => state.identity.pokedex);
+    const pokedex = useMemo(() => rawPokedex || {}, [rawPokedex]);
     const addPokedexEntry = useCharacterStore((state) => state.addPokedexEntry);
     const removePokedexEntry = useCharacterStore((state) => state.removePokedexEntry);
     const togglePokedexSeen = useCharacterStore((state) => state.togglePokedexSeen);
     const togglePokedexCaught = useCharacterStore((state) => state.togglePokedexCaught);
     const togglePokedexShiny = useCharacterStore((state) => state.togglePokedexShiny);
     const setPokedexBall = useCharacterStore((state) => state.setPokedexBall);
-    const roomCustomTypes = useCharacterStore((state) => state.roomCustomTypes) || [];
+    const rawRoomCustomTypes = useCharacterStore((state) => state.roomCustomTypes);
+    const roomCustomTypes = useMemo(() => rawRoomCustomTypes || [], [rawRoomCustomTypes]);
     const role = useCharacterStore((state) => state.role);
 
     const [statusFilter, setStatusFilter] = useState<PokedexStatusFilter>('all');

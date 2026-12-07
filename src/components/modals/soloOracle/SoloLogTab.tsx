@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Trash2, AlertTriangle, Plus, Folder, Clock, Check, X } from 'lucide-react';
 import {
     getSoloLogs,
@@ -30,7 +30,7 @@ export function SoloLogTab({ activeCampaign, campaigns, onSelectCampaign, onCamp
     const [isCreatingCampaign, setIsCreatingCampaign] = useState<boolean>(false);
     const [newCampaignName, setNewCampaignName] = useState<string>('');
 
-    const fetchLogs = async () => {
+    const fetchLogs = useCallback(async () => {
         setLoading(true);
         try {
             const list = await getSoloLogs(activeCampaign);
@@ -40,11 +40,11 @@ export function SoloLogTab({ activeCampaign, campaigns, onSelectCampaign, onCamp
         } finally {
             setLoading(false);
         }
-    };
+    }, [activeCampaign]);
 
     useEffect(() => {
         fetchLogs();
-    }, [activeCampaign]);
+    }, [fetchLogs]);
 
     const handleDeleteSingle = async (id: string) => {
         await deleteSoloLog(id);

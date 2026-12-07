@@ -129,8 +129,10 @@ export const PcStorageModal: React.FC<PcStorageModalProps> = ({ onClose }) => {
         onClose();
     };
     const partySlots = activeRoster ? activeRoster.party : campaign?.teamParty || Array(6).fill(null);
-    const trainerBoxes =
-        activeRoster?.boxes && activeRoster.boxes.length > 0 ? activeRoster.boxes : campaign?.boxes || [];
+    const trainerBoxes = useMemo(
+        () => (activeRoster?.boxes && activeRoster.boxes.length > 0 ? activeRoster.boxes : campaign?.boxes || []),
+        [activeRoster?.boxes, campaign?.boxes]
+    );
     const currentBox = trainerBoxes[activeBoxIndex] || trainerBoxes[0] || createDefaultBox(0);
 
     React.useEffect(() => {

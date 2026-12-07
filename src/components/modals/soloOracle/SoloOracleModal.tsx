@@ -45,11 +45,14 @@ export function SoloOracleModal({ onClose }: SoloOracleModalProps) {
             .then((list) => {
                 if (list && list.length > 0) {
                     setCampaigns(list);
-                    if (!list.includes(activeCampaign)) {
-                        const fallback = list[0];
-                        setActiveCampaign(fallback);
-                        setStoredActiveCampaign(fallback);
-                    }
+                    setActiveCampaign((prev) => {
+                        if (!list.includes(prev)) {
+                            const fallback = list[0];
+                            setStoredActiveCampaign(fallback);
+                            return fallback;
+                        }
+                        return prev;
+                    });
                 }
             })
             .catch((e) => console.warn('[SoloOracleModal] Failed to load campaigns:', e));

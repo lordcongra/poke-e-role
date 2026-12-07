@@ -11,21 +11,24 @@ import { buildTrainerSummary } from '@/utils/pc/pcTrainerOps';
 export function usePcTrainerSummary(trainer: TrainerRoster | undefined, isPmdMode: boolean): PcPokemonSummary | null {
     const [localMeta, setLocalMeta] = useState<Record<string, unknown> | null>(null);
 
+    const trainerId = trainer?.id;
+    const savedTokenId = trainer?.savedTokenItem?.id;
+
     useEffect(() => {
-        if (!isStandaloneMode || isPmdMode || !trainer) {
+        if (!isStandaloneMode || isPmdMode || !trainerId) {
             setLocalMeta(null);
             return;
         }
         let cancelled = false;
         (async () => {
             try {
-                const byId = await idbGetCharacter(trainer.id);
+                const byId = await idbGetCharacter(trainerId);
                 if (!cancelled && byId?.metadata) {
                     setLocalMeta(byId.metadata);
                     return;
                 }
-                if (trainer.savedTokenItem?.id) {
-                    const byTok = await idbGetCharacter(trainer.savedTokenItem.id);
+                if (savedTokenId) {
+                    const byTok = await idbGetCharacter(savedTokenId);
                     if (!cancelled && byTok?.metadata) {
                         setLocalMeta(byTok.metadata);
                         return;
@@ -39,7 +42,7 @@ export function usePcTrainerSummary(trainer: TrainerRoster | undefined, isPmdMod
         return () => {
             cancelled = true;
         };
-    }, [trainer?.id, trainer?.savedTokenItem?.id, isPmdMode]);
+    }, [trainerId, savedTokenId, isPmdMode]);
 
     return useMemo(
         () => (!isPmdMode && trainer ? buildTrainerSummary(trainer, localMeta) : null),

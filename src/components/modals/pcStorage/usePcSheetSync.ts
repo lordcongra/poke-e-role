@@ -219,6 +219,8 @@ export function usePcSheetSync({
 
     // Save previous character state and theme on mount, restore on unmount
     useEffect(() => {
+        const initialMapTokenId = initialMapTokenIdRef.current;
+        const initialEntityId = initialEntityIdRef.current;
         isUnmountingRef.current = false;
         isHydratingRef.current = false;
         isDirtyRef.current = false;
@@ -281,17 +283,17 @@ export function usePcSheetSync({
                 prevMeta: prevMetaRef.current,
                 prevTheme: prevThemeRef.current,
                 currentSummary: currentSummaryRef.current,
-                initialMapTokenId: initialMapTokenIdRef.current,
-                initialEntityId: initialEntityIdRef.current,
+                initialMapTokenId,
+                initialEntityId,
                 mode: modeRef.current,
                 roomCustomTypes: roomCustomTypesRef.current
             });
         };
-    }, []);
+    }, [syncNow]);
 
     // Load Pokémon metadata whenever currentSummary changes & listen for store changes
     useEffect(() => {
-        const activeEntity = currentSummary;
+        const activeEntity = currentSummaryRef.current;
         isHydratingRef.current = true;
         isDirtyRef.current = false;
         setLoading(true);
@@ -332,7 +334,7 @@ export function usePcSheetSync({
                             rank: activeEntity.fullMetadata?.rank ?? activeEntity.rank,
                             species: activeEntity.fullMetadata?.species ?? activeEntity.species
                         },
-                        mode
+                        modeRef.current
                     )
                 });
             } catch (e) {
@@ -468,14 +470,7 @@ export function usePcSheetSync({
         const storeState = useCharacterStore.getState();
         const colors = resolvePcSheetThemeColors(currentSummary, mode, storeState, roomCustomTypes);
         applyDynamicThemeColors(colors.primary, colors.secondary);
-    }, [
-        currentSummary.entityId,
-        currentSummary.type1,
-        currentSummary.type2,
-        currentSummary.fullMetadata,
-        mode,
-        roomCustomTypes
-    ]);
+    }, [currentSummary, mode, roomCustomTypes]);
 
     return {
         loading,

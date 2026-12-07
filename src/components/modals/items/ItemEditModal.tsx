@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useCharacterStore } from '../../../store/useCharacterStore';
 import { imageManager, autoCropTransparency } from '../../../utils/graphics/imageManager';
 import { lookupItemDetails } from '../../../utils/common/itemLookupUtils';
@@ -56,19 +56,23 @@ export function ItemEditModal({ itemId, onClose }: ItemEditModalProps) {
     const effectiveImageUrl =
         item?.imageUrl && item.imageUrl !== 'none' ? item.imageUrl : item?.imageUrl !== 'none' ? knownArt : undefined;
 
+    const currentItemId = item?.id;
+    const currentItemImageUrl = item?.imageUrl;
+    const currentItemName = item?.name;
+
     // Automatically adopt known artwork if item has no image and art is discovered
     useEffect(() => {
-        if (item && !item.imageUrl && item.imageUrl !== 'none' && knownArt) {
-            updateInventoryItem(item.id, 'imageUrl', knownArt);
+        if (currentItemId && !currentItemImageUrl && currentItemImageUrl !== 'none' && knownArt) {
+            updateInventoryItem(currentItemId, 'imageUrl', knownArt);
         }
-    }, [item?.id, item?.imageUrl, knownArt, updateInventoryItem]);
+    }, [currentItemId, currentItemImageUrl, knownArt, updateInventoryItem]);
 
     // Keep localName synced if item updates externally
     useEffect(() => {
-        if (item?.name !== undefined && item.name !== localName) {
-            setLocalName(item.name);
+        if (currentItemName !== undefined) {
+            setLocalName((prev) => (currentItemName !== prev ? currentItemName : prev));
         }
-    }, [item?.name]);
+    }, [currentItemName]);
 
     // Resolve Image Blob / URL
     useEffect(() => {
@@ -96,14 +100,14 @@ export function ItemEditModal({ itemId, onClose }: ItemEditModalProps) {
         };
     }, [effectiveImageUrl]);
 
-    const handleSafeClose = () => {
-        const value = (localName || item?.name || '').trim();
-        const currentImg = item?.imageUrl;
+    const handleSafeClose = useCallback(() => {
+        const value = (localName || currentItemName || '').trim();
+        const currentImg = currentItemImageUrl;
         if (value && currentImg && currentImg !== 'none') {
             setItemArt(value, currentImg);
         }
         onClose();
-    };
+    }, [localName, currentItemName, currentItemImageUrl, onClose]);
 
     // Handle Escape Key to close
     useEffect(() => {

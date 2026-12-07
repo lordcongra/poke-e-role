@@ -144,12 +144,13 @@ export function useBattleOrganizerSync({
     );
 
     useEffect(() => {
+        const tokenSyncTimers = tokenSyncTimersRef.current;
         return () => {
             if (saveTimerRef.current) {
                 clearTimeout(saveTimerRef.current);
             }
-            tokenSyncTimersRef.current.forEach((t) => clearTimeout(t));
-            tokenSyncTimersRef.current.clear();
+            tokenSyncTimers.forEach((t) => clearTimeout(t));
+            tokenSyncTimers.clear();
         };
     }, [saveTimerRef, tokenSyncTimersRef]);
 

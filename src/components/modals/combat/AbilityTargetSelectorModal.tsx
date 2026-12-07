@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import OBR from '@owlbear-rodeo/sdk';
 import { Users, AlertTriangle, Check, RotateCcw, XCircle, Archive } from 'lucide-react';
 import { useCharacterStore } from '../../../store/useCharacterStore';
@@ -142,20 +142,23 @@ export const AbilityTargetSelectorModal: React.FC<AbilityTargetSelectorModalProp
         }
     }, [isOpen, sourceIsPlayer, stance, sourceId, sourceTokenId, abilityName]);
 
-    const isCandidateImmune = (candidate: CombatantRowData): boolean => {
-        if (isNeutralizingGas) {
-            const candId = candidate.tokenId || candidate.entityId || candidate.id || candidate.name;
-            return isTargetCombatantActiveNeutralizingGas(candId, candidates);
-        }
-        if (isRuinAbility) {
-            const candAb = (candidate.ability || '')
-                .replace(/\s*\(HA\)$/i, '')
-                .trim()
-                .toLowerCase();
-            return RUIN_ABILITIES.has(candAb);
-        }
-        return false;
-    };
+    const isCandidateImmune = useCallback(
+        (candidate: CombatantRowData): boolean => {
+            if (isNeutralizingGas) {
+                const candId = candidate.tokenId || candidate.entityId || candidate.id || candidate.name;
+                return isTargetCombatantActiveNeutralizingGas(candId, candidates);
+            }
+            if (isRuinAbility) {
+                const candAb = (candidate.ability || '')
+                    .replace(/\s*\(HA\)$/i, '')
+                    .trim()
+                    .toLowerCase();
+                return RUIN_ABILITIES.has(candAb);
+            }
+            return false;
+        },
+        [isNeutralizingGas, isRuinAbility, candidates]
+    );
 
     const rawTargetIds = sourceCombatant ? sourceCombatant.abilityTargetIds : charIdentity.abilityTargetIds;
 
@@ -171,7 +174,7 @@ export const AbilityTargetSelectorModal: React.FC<AbilityTargetSelectorModalProp
             .filter((c) => !isCombatantInPc(c, pcData) && !isCandidateImmune(c))
             .slice(0, maxTargets)
             .map((c) => c.tokenId || c.entityId || c.name || c.id);
-    }, [rawTargetIds, candidates, maxTargets, pcData, isNeutralizingGas]);
+    }, [rawTargetIds, candidates, maxTargets, pcData, isCandidateImmune]);
 
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [initialized, setInitialized] = useState(false);
@@ -263,7 +266,8 @@ export const AbilityTargetSelectorModal: React.FC<AbilityTargetSelectorModalProp
         sourceId,
         sourceName,
         setIdentity,
-        onSaveTargets
+        onSaveTargets,
+        isCandidateImmune
     ]);
 
     if (!isOpen || stance === 'none') return null;

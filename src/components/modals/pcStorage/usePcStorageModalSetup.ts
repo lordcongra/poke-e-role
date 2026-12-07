@@ -8,7 +8,7 @@ import { setCachedObrPlayerId } from '../../../utils/pc/pcCampaignTrainerOps';
 import { isStandaloneMode } from '../../../utils/sync/storageAdapter';
 
 export function usePcStorageModalSetup(
-    pcData: PcStorageData,
+    _pcData: PcStorageData,
     activeTokenId: string | null | undefined,
     role?: 'PLAYER' | 'GM'
 ) {
@@ -49,7 +49,7 @@ export function usePcStorageModalSetup(
         if (role && role !== currentRole) {
             setCurrentRole(role);
         }
-    }, [role]);
+    }, [role, currentRole]);
 
     // Lock page scrolling & cache player ID / role
     useEffect(() => {
@@ -66,7 +66,8 @@ export function usePcStorageModalSetup(
                     setMyPlayerId(id);
                     setCachedObrPlayerId(id);
                     setCurrentRole(playerRole);
-                    if (role !== playerRole) {
+                    const storeRole = useCharacterStore.getState().role;
+                    if (storeRole !== playerRole) {
                         useCharacterStore
                             .getState()
                             .setTokenData(useCharacterStore.getState().tokenId || '', playerRole);
@@ -114,10 +115,11 @@ export function usePcStorageModalSetup(
         if (!isInitialized) return;
         let cancelled = false;
         (async () => {
-            const sanitized = sanitizePcData(pcData);
+            const currentPcData = useCharacterStore.getState().pcData;
+            const sanitized = sanitizePcData(currentPcData);
             const { updated, hasChanges } = await refreshSummariesFromLocalStorage(sanitized.pokemonSummaries || {});
             if (cancelled) return;
-            if (hasChanges || JSON.stringify(sanitized) !== JSON.stringify(pcData)) {
+            if (hasChanges || JSON.stringify(sanitized) !== JSON.stringify(currentPcData)) {
                 const nextData = { ...sanitized, pokemonSummaries: updated };
                 useCharacterStore.setState({ pcData: nextData });
                 savePcStorage(nextData).catch(console.warn);

@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import OBR from '@owlbear-rodeo/sdk';
 import { useCharacterStore } from '../../../store/useCharacterStore';
 import type {
@@ -98,24 +98,28 @@ export function usePcModalHandlers(params: UsePcModalHandlersParams) {
     const isActiveSheetTrainer = isTrainerLinkedToActiveSheet(trainer, activeTokenId, identity);
     const [isTrainerOnMap, setIsTrainerOnMap] = useState(false);
 
-    const saveTrainerProfile = (nextTrainer: TrainerRoster) => {
-        const currentPcData = useCharacterStore.getState().pcData;
-        const targetCampId = campaign?.id || currentPcData.activeCampaignId;
-        const currentCamp = currentPcData.campaigns[targetCampId];
-        if (!currentCamp) return;
-        const nextData = {
-            ...currentPcData,
-            campaigns: {
-                ...currentPcData.campaigns,
-                [targetCampId]: {
-                    ...currentCamp,
-                    trainers: { ...currentCamp.trainers, [nextTrainer.id]: nextTrainer }
+    const campaignId = campaign?.id;
+    const saveTrainerProfile = useCallback(
+        (nextTrainer: TrainerRoster) => {
+            const currentPcData = useCharacterStore.getState().pcData;
+            const targetCampId = campaignId || currentPcData.activeCampaignId;
+            const currentCamp = currentPcData.campaigns[targetCampId];
+            if (!currentCamp) return;
+            const nextData = {
+                ...currentPcData,
+                campaigns: {
+                    ...currentPcData.campaigns,
+                    [targetCampId]: {
+                        ...currentCamp,
+                        trainers: { ...currentCamp.trainers, [nextTrainer.id]: nextTrainer }
+                    }
                 }
-            }
-        };
-        useCharacterStore.setState({ pcData: nextData });
-        savePcStorage(nextData).catch(console.warn);
-    };
+            };
+            useCharacterStore.setState({ pcData: nextData });
+            savePcStorage(nextData).catch(console.warn);
+        },
+        [campaignId]
+    );
 
     // Detect if the trainer token is currently placed on the active battle scene
     useEffect(() => {
@@ -134,18 +138,18 @@ export function usePcModalHandlers(params: UsePcModalHandlersParams) {
                 unsub();
             };
         }
-    }, [trainer?.id, trainer?.name, trainer?.mapTokenId]);
+    }, [trainer]);
 
     // Auto-sync trainer avatar and theme override ONLY if actively linked to current sheet
     const lastSyncedTrainerRef = useRef<string>('');
+    const prevTrainerTheme = (trainer?.fullMetadata?.['theme-primary-override'] as string) || '';
     useEffect(() => {
         if (!trainer || !campaign || !isActiveSheetTrainer || !canLinkActiveTrainer) return;
         const currentAvatar = identity.tokenImageUrl || undefined;
         const currentTheme = identity.themePrimaryOverride || '';
-        const prevTheme = (trainer.fullMetadata?.['theme-primary-override'] as string) || '';
 
         const avatarChanged = Boolean(currentAvatar && trainer.avatarUrl !== currentAvatar);
-        const themeChanged = prevTheme !== currentTheme;
+        const themeChanged = prevTrainerTheme !== currentTheme;
 
         const syncKey = `${trainer.id}_${currentAvatar || ''}_${currentTheme}`;
         if (lastSyncedTrainerRef.current === syncKey) return;
@@ -163,14 +167,14 @@ export function usePcModalHandlers(params: UsePcModalHandlersParams) {
             saveTrainerProfile(nextTrainer);
         }
     }, [
-        isTrainerLinked,
+        trainer,
+        campaign,
+        isActiveSheetTrainer,
         canLinkActiveTrainer,
-        trainer?.id,
-        trainer?.avatarUrl,
-        (trainer?.fullMetadata?.['theme-primary-override'] as string) || '',
-        campaign?.id,
+        prevTrainerTheme,
         identity.tokenImageUrl,
-        identity.themePrimaryOverride
+        identity.themePrimaryOverride,
+        saveTrainerProfile
     ]);
 
     const handleLinkActiveTrainer = async () => {

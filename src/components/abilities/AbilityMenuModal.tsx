@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Zap, Tag, XCircle, Power, Shield, RotateCcw, Check, Sparkles } from 'lucide-react';
 import { useCharacterStore } from '../../store/useCharacterStore';
 import { getKnownAbility, getAbilityBenefitSummary, getMaxBoost } from '../../data/abilities/knownAbilities';
@@ -48,7 +48,10 @@ export function AbilityMenuModal({ isOpen, onClose, onOpenTagBuilder }: AbilityM
     const isHalfHp = (hpCurr || 0) <= Math.floor(Math.max(1, hpMax || 1) / 2);
 
     // Native species abilities list
-    const nativeList = availableAbilities.length > 0 ? availableAbilities : currentAbility ? [currentAbility] : [];
+    const nativeList = useMemo(
+        () => (availableAbilities.length > 0 ? availableAbilities : currentAbility ? [currentAbility] : []),
+        [availableAbilities, currentAbility]
+    );
 
     // Current ability is an override if native abilities exist and current does not match any
     const isOverride = Boolean(
@@ -121,7 +124,7 @@ export function AbilityMenuModal({ isOpen, onClose, onOpenTagBuilder }: AbilityM
         return () => {
             isMounted = false;
         };
-    }, [isOpen, nativeList.join(','), currentAbility, rank, roomCustomAbilities]);
+    }, [isOpen, nativeList, currentAbility, rank, roomCustomAbilities]);
 
     if (!isOpen) return null;
 

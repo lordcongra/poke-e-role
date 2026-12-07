@@ -13,12 +13,14 @@ import { BookOpen, Plus } from 'lucide-react';
 import './TrainerPokedex.css';
 
 export function TrainerPokedex() {
-    const pokedex = useCharacterStore((state) => state.identity.pokedex) || {};
+    const rawPokedex = useCharacterStore((state) => state.identity.pokedex);
+    const pokedex = useMemo(() => rawPokedex || {}, [rawPokedex]);
     const removePokedexEntry = useCharacterStore((state) => state.removePokedexEntry);
     const togglePokedexSeen = useCharacterStore((state) => state.togglePokedexSeen);
     const togglePokedexCaught = useCharacterStore((state) => state.togglePokedexCaught);
     const setPokedexBall = useCharacterStore((state) => state.setPokedexBall);
-    const roomCustomTypes = useCharacterStore((state) => state.roomCustomTypes) || [];
+    const rawRoomCustomTypes = useCharacterStore((state) => state.roomCustomTypes);
+    const roomCustomTypes = useMemo(() => rawRoomCustomTypes || [], [rawRoomCustomTypes]);
 
     const [lookupData, setLookupData] = useState<PokemonLookupEntry[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);

@@ -56,15 +56,16 @@ export const PcImportModal: React.FC<PcImportModalProps> = ({
         (activeCampaign?.activeTrainerId ? activeCampaign.trainers[activeCampaign.activeTrainerId] : undefined) ||
         Object.values(activeCampaign?.trainers || {})[0];
 
-    const defaultDestination = effectiveTrainer ? `trainer:${effectiveTrainer.id}` : 'new-trainer';
+    const effectiveTrainerId = effectiveTrainer?.id;
+    const defaultDestination = effectiveTrainerId ? `trainer:${effectiveTrainerId}` : 'new-trainer';
     const [destination, setDestination] = useState<string>(defaultDestination);
     const [duplicateMode, setDuplicateMode] = useState<PcImportDuplicateMode>('duplicate-fresh');
 
     useEffect(() => {
-        if (effectiveTrainer && isOpen) {
-            setDestination(`trainer:${effectiveTrainer.id}`);
+        if (effectiveTrainerId && isOpen) {
+            setDestination(`trainer:${effectiveTrainerId}`);
         }
-    }, [isOpen, effectiveTrainer?.id]);
+    }, [isOpen, effectiveTrainerId]);
 
     if (!isOpen) return null;
 

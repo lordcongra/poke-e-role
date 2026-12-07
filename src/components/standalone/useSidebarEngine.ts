@@ -90,7 +90,7 @@ export function useSidebarEngine() {
             updateInitTags();
         };
         const handleBackupRestored = () => {
-            legacyNesting.resetLegacyCheck();
+            resetLegacyCheck();
             loadData();
         };
         window.addEventListener('pkr-local-data-changed', handleDataChange);

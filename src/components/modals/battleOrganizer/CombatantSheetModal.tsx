@@ -72,6 +72,10 @@ export function CombatantSheetModal({
     const lastModifiedRef = useRef<number>(0);
     const isDirtyRef = useRef(false);
     const isHydratingRef = useRef(false);
+    const combatantRef = useRef(combatant);
+    combatantRef.current = combatant;
+    const isInPcRef = useRef(isInPc);
+    isInPcRef.current = isInPc;
 
     useEffect(() => {
         setIsPcSheetActive(true);
@@ -107,13 +111,14 @@ export function CombatantSheetModal({
             const prevTheme = initialThemeRef.current;
             const currentRole = (useCharacterStore.getState().role as 'PLAYER' | 'GM') || 'PLAYER';
 
-            const isSameEntity = Boolean(combatant.tokenId && prevId && prevId === combatant.tokenId);
+            const latestTokenId = combatantRef.current.tokenId;
+            const isSameEntity = Boolean(latestTokenId && prevId && prevId === latestTokenId);
 
             if (isSameEntity) {
                 // Same entity was already selected before opening modal: keep active edits in place, do NOT clobber with stale prevMeta
-                setActiveTokenId(combatant.tokenId!);
+                setActiveTokenId(latestTokenId!);
                 const s = useCharacterStore.getState();
-                s.setTokenData(combatant.tokenId!, currentRole);
+                s.setTokenData(latestTokenId!, currentRole);
             } else if (prevId) {
                 // A different token was selected prior to opening modal: restore it
                 hydrateActiveSheet({ targetId: prevId, saveIfNewer: false }).catch(() => {
@@ -173,7 +178,8 @@ export function CombatantSheetModal({
     useEffect(() => {
         let isMounted = true;
         const loadCharacter = async () => {
-            if (isInPc) {
+            const currentCombatant = combatantRef.current;
+            if (isInPcRef.current) {
                 setLoading(false);
                 return;
             }
@@ -181,7 +187,7 @@ export function CombatantSheetModal({
             setNoTokenLinked(false);
             isHydratingRef.current = true;
             try {
-                const resolved = await resolveCombatantLiveToken(combatant);
+                const resolved = await resolveCombatantLiveToken(currentCombatant);
                 if (resolved.tokenItem && isMounted) {
                     const item = resolved.tokenItem;
                     const meta = (item.metadata['pokerole-extension/stats'] ||
@@ -200,13 +206,15 @@ export function CombatantSheetModal({
 
                     const store = useCharacterStore.getState();
                     const imgItem = item as Image;
-                    const tokenImgUrl = imgItem.image?.url || combatant.image || extractTokenImage(meta);
+                    const tokenImgUrl = imgItem.image?.url || currentCombatant.image || extractTokenImage(meta);
                     if (tokenImgUrl) {
                         store.setIdentity('tokenImageUrl', tokenImgUrl);
                     }
                     store.setIdentity(
                         'isPlayerSide',
-                        combatant.isPlayerSide !== undefined ? combatant.isPlayerSide : !combatant.isNPC
+                        currentCombatant.isPlayerSide !== undefined
+                            ? currentCombatant.isPlayerSide
+                            : !currentCombatant.isNPC
                     );
                     setNoTokenLinked(false);
                 } else if (isMounted) {
@@ -228,7 +236,7 @@ export function CombatantSheetModal({
         if (OBR.isAvailable && !isStandaloneMode) {
             unsubScene = OBR.scene.items.onChange(async (items) => {
                 if (!isMounted || isHydratingRef.current || hasPendingUpdates()) return;
-                const tId = combatant.tokenId;
+                const tId = combatantRef.current.tokenId;
                 if (!tId) return;
                 const matched = items.find((i) => i.id === tId);
                 if (!matched) return;
