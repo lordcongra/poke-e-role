@@ -22,6 +22,7 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
         ignoredPain: 0,
         firstHitAcc: false,
         firstHitDmg: false,
+        megaCharges: 10,
         bankedAccDice: {},
         boostLevels: {},
         activeCombatBoost: null
@@ -111,6 +112,7 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
             else if (field === 'ignoredPain') obrKey = 'ignored-pain-mod';
             else if (field === 'firstHitAcc') obrKey = 'first-hit-acc-active';
             else if (field === 'firstHitDmg') obrKey = 'first-hit-dmg-active';
+            else if (field === 'megaCharges') obrKey = 'mega-charges';
             else if (field === 'bankedAccDice') obrKey = 'banked-acc-dice';
             else if (field === 'boostLevels') obrKey = 'boost-levels';
             else if (field === 'activeCombatBoost') obrKey = 'active-combat-boost';
@@ -262,6 +264,7 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
                 'ignored-pain-mod': 0,
                 'first-hit-acc-active': false,
                 'first-hit-dmg-active': false,
+                'mega-charges': 10,
                 'banked-acc-dice': '{}',
                 'boost-levels': '{}',
                 'active-combat-boost': '',
@@ -354,6 +357,7 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
                     ignoredPain: 0,
                     firstHitAcc: false,
                     firstHitDmg: false,
+                    megaCharges: 10,
                     bankedAccDice: {},
                     boostLevels: {},
                     activeCombatBoost: null

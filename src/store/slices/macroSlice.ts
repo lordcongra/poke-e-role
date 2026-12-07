@@ -130,7 +130,14 @@ export const createMacroSlice: StateCreator<CharacterState, [['zustand/devtools'
             return { identity: newIdentity, stats: newStats, health: newHealth, will: newWill, skills: newSkills };
         }),
 
-    toggleTransformation: (targetTransformation, affinity = '', autoMaxMoves = false, teraBlastConfig, customFormId) =>
+    toggleTransformation: (
+        targetTransformation,
+        affinity = '',
+        autoMaxMoves = false,
+        teraBlastConfig,
+        customFormId,
+        spendMegaCharge = false
+    ) =>
         set((state) => {
             const isCurrentlyTransformed = state.identity.activeTransformation !== 'None';
             const isReverting =
@@ -226,6 +233,11 @@ export const createMacroSlice: StateCreator<CharacterState, [['zustand/devtools'
             syncHealthAndWill(state, draft.stats, draft.identity, draft.health, draft.will, updatesToSave, true);
 
             if (!isReverting && targetTransformation === 'Mega') {
+                if (spendMegaCharge && (draft.trackers.megaCharges ?? 10) > 0) {
+                    draft.trackers.megaCharges = Math.max(0, (draft.trackers.megaCharges ?? 10) - 1);
+                    updatesToSave['mega-charges'] = draft.trackers.megaCharges;
+                }
+
                 draft.statuses = [{ id: crypto.randomUUID(), name: 'Healthy', customName: '', rounds: 0 }];
                 updatesToSave['status-list'] = JSON.stringify(draft.statuses);
 

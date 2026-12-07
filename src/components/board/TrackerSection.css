@@ -4,6 +4,14 @@
     padding: 8px 10px;
 }
 
+.tracker-section__mega-charges {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+}
+
 .tracker-section__horizontal-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;

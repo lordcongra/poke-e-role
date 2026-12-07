@@ -174,6 +174,7 @@ export interface Trackers {
     ignoredPain: number;
     firstHitAcc: boolean;
     firstHitDmg: boolean;
+    megaCharges: number;
     bankedAccDice: Record<string, number>;
     boostLevels?: Record<string, number>;
     activeCombatBoost?: ActiveCombatBoost | null;

@@ -146,6 +146,7 @@ export function createTestCharacterState(overrides: DeepPartial<CharacterState> 
             ignoredPain: 0,
             firstHitAcc: false,
             firstHitDmg: false,
+            megaCharges: 10,
             bankedAccDice: {},
             boostLevels: {}
         },
