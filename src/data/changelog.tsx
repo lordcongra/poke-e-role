@@ -169,6 +169,11 @@ export const CHANGELOG_DATA: ChangelogEntry[] = [
                     <strong>Tera Boost</strong> (+2 Dice) on subsequent attacks.
                 </li>
                 <li>
+                    <strong>GM Screen Gimmick Reference:</strong> Added a breakdown of the updated mechanics for Mega
+                    Evolution, Dynamax/Gigantamax, Terastallization, and Z-Moves to the <strong>GM Screen</strong>—check
+                    there anytime if you need a refresher on the new rules!
+                </li>
+                <li>
                     <strong>Transformation & Background Math Fixes:</strong> Fixed an issue where Tera Burst could be
                     consumed on an attack the target is immune to, fixed Dynamax/Gigantamax Max Move power
                     calculations for variable-power moves, and resolved edge-case damage math bugs.
