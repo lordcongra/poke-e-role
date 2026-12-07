@@ -7,6 +7,7 @@ import { GmStatusCards } from '../gmCards/GmStatusCards';
 import { GmReferenceCards } from '../gmCards/GmReferenceCards';
 import { GmHomebrewCards } from '../gmCards/GmHomebrewCards';
 import { GmRangersCards } from '../gmCards/GmRangersCards';
+import { GmGimmicksCards } from '../gmCards/GmGimmicksCards';
 import {
     broadcastWill,
     broadcastCombatFlowStep,
@@ -200,6 +201,17 @@ export function GmScreenCardContent({ itemId }: GmScreenCardContentProps) {
                 onBroadcastPartnerBond={broadcastPartnerBond}
             />
         );
+    }
+
+    const gimmickIds = [
+        'gimmick-dynamax-gigamax',
+        'gimmick-max-moves',
+        'gimmick-mega-evolution',
+        'gimmick-terastallization',
+        'gimmick-z-moves'
+    ];
+    if (gimmickIds.includes(itemId)) {
+        return <GmGimmicksCards itemId={itemId} />;
     }
 
     return null;

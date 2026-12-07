@@ -12,6 +12,7 @@
  * - gmMoveClarificationsData: Encore, Fling, Powers, Natural Gift, Snatch, Substitute, Narrative moves
  * - gmHomebrewData: PMD creation, bag weight, food, weapons, switcher moves
  * - gmRangersData: Pokémon Rangers supplement
+ * - gmGimmicksData: Dynamax & Gigamax, Max Moves, Mega-Evolution, Terastallization, Z-Moves
  * - gmMoveTagsData: All 20 official corebook move tags & mechanics
  * - gmCheatItems: Searchable GM_CHEAT_ITEMS dataset & interfaces
  */
@@ -26,4 +27,5 @@ export * from './gm/gmMoveClarificationsData';
 export * from './gm/gmMoveTagsData';
 export * from './gm/gmHomebrewData';
 export * from './gm/gmRangersData';
+export * from './gm/gmGimmicksData';
 export * from './gm/gmCheatItems';

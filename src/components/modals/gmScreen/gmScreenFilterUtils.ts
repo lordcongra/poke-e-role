@@ -126,6 +126,7 @@ export function getCheatItemTabCounts(items: GmCheatItem[]): Record<string, numb
         maneuvers: 0,
         environment: 0,
         progression: 0,
+        gimmicks: 0,
         lookup: 0,
         homebrew: 0
     };
