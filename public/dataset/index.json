@@ -6238,13 +6238,13 @@
             "name": "Piercing Drill",
             "path": "/dataset/abilities/Piercing Drill.json"
         },
-        "premium grade": {
-            "name": "Premium Grade",
-            "path": "/dataset/abilities/Premium Grade.json"
-        },
         "soul-heart": {
             "name": "Soul-Heart",
             "path": "/dataset/abilities/Soul-Heart.json"
+        },
+        "special order": {
+            "name": "Special Order",
+            "path": "/dataset/abilities/Special Order.json"
         },
         "spicy spray": {
             "name": "Spicy Spray",
