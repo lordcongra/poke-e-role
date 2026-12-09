@@ -447,6 +447,7 @@ export interface CharacterIdentity {
     abilityTags?: string;
     abilityTargetIds?: string[];
     availableAbilities: string[];
+    preEvoAbilities?: string[];
     previousNativeAbility?: string;
     mode: string;
     age: string;
@@ -664,8 +665,19 @@ export interface MacroSlice {
         customFormId?: string,
         spendMegaCharge?: boolean
     ) => void;
-    applySpeciesData: (data: Record<string, unknown>, wipeData?: boolean, updateStats?: boolean) => void;
-    refreshSpeciesData: (data: Record<string, unknown>, shouldSave?: boolean) => void;
+    applySpeciesData: (
+        data: Record<string, unknown>,
+        wipeData?: boolean,
+        updateStats?: boolean,
+        overrideAbilities?: string[],
+        preEvoAbilities?: string[]
+    ) => void;
+    refreshSpeciesData: (
+        data: Record<string, unknown>,
+        shouldSave?: boolean,
+        overrideAbilities?: string[],
+        preEvoAbilities?: string[]
+    ) => void;
 }
 
 export interface SyncSlice {

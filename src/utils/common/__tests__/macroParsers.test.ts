@@ -6,11 +6,19 @@ import {
     getBase,
     getLimit,
     extractAbilities,
+    extractAbilitiesWithPreEvos,
     convertApiPokemonToCustom
 } from '../macroHelpers';
+import { fetchPokemonData } from '../../api/api';
 import type { PokemonApiResponse } from '../../api/apiTypes';
 
 vi.mock('../../api', () => ({
+    getCanonicalMoveName: vi.fn((name: string) => name),
+    fetchPokemonData: vi.fn(async () => null),
+    fetchMoveData: vi.fn(async () => null)
+}));
+
+vi.mock('../../api/api', () => ({
     getCanonicalMoveName: vi.fn((name: string) => name),
     fetchPokemonData: vi.fn(async () => null),
     fetchMoveData: vi.fn(async () => null)
@@ -240,6 +248,87 @@ describe('macroParsers', () => {
             expect(custom.Ability1).toBe('Cursed Body');
             expect(custom.Ability2).toBe('Levitate');
             expect(custom.HiddenAbility).toBe('Shadow Tag');
+        });
+    });
+
+    describe('extractAbilitiesWithPreEvos', () => {
+        it('returns only native abilities and empty preEvoAbilities for single-stage Pokemon', async () => {
+            const tauros = {
+                Name: 'Tauros',
+                Ability1: 'Intimidate',
+                Ability2: 'Anger Point',
+                HiddenAbility: 'Sheer Force'
+            };
+            const res = await extractAbilitiesWithPreEvos(tauros);
+            expect(res.abilities).toEqual(['Intimidate', 'Anger Point', 'Sheer Force (HA)']);
+            expect(res.preEvoAbilities).toEqual([]);
+        });
+
+        it('appends unique pre-evolution abilities in order without duplicating native ones', async () => {
+            const pichu = { Name: 'Pichu', Ability1: 'Static', HiddenAbility: 'Lightning Rod' };
+            const pikachu = {
+                Name: 'Pikachu',
+                Ability1: 'Static',
+                HiddenAbility: 'Lightning Rod',
+                Evolutions: [{ From: 'Pichu' }]
+            };
+            const raichu = {
+                Name: 'Raichu',
+                Ability1: 'Static',
+                Ability2: 'Surge Surfer',
+                HiddenAbility: 'Lightning Rod',
+                Evolutions: [{ From: 'Pikachu' }]
+            };
+            vi.mocked(fetchPokemonData).mockImplementation(async (name: string) => {
+                if (name === 'Pikachu') return pikachu as unknown as PokemonApiResponse;
+                if (name === 'Pichu') return pichu as unknown as PokemonApiResponse;
+                return null;
+            });
+
+            const res = await extractAbilitiesWithPreEvos(raichu);
+            expect(res.abilities).toEqual(['Static', 'Surge Surfer', 'Lightning Rod (HA)']);
+            expect(res.preEvoAbilities).toEqual([]);
+
+            // Now test a case where pre-evo has a unique ability (e.g. Eevee's Run Away -> Espeon)
+            const eevee = {
+                Name: 'Eevee',
+                Ability1: 'Run Away',
+                Ability2: 'Adaptability',
+                HiddenAbility: 'Anticipation'
+            };
+            const espeon = {
+                Name: 'Espeon',
+                Ability1: 'Synchronize',
+                HiddenAbility: 'Magic Bounce',
+                Evolutions: [{ From: 'Eevee' }]
+            };
+            vi.mocked(fetchPokemonData).mockImplementation(async (name: string) =>
+                name === 'Eevee' ? (eevee as unknown as PokemonApiResponse) : null
+            );
+
+            const espeonRes = await extractAbilitiesWithPreEvos(espeon);
+            expect(espeonRes.abilities).toEqual([
+                'Synchronize',
+                'Magic Bounce (HA)',
+                'Run Away',
+                'Adaptability',
+                'Anticipation'
+            ]);
+            expect(espeonRes.preEvoAbilities).toEqual(['Run Away', 'Adaptability', 'Anticipation']);
+        });
+
+        it('prevents infinite loops when malformed Evolutions data forms a cycle', async () => {
+            const monA = { Name: 'MonA', Ability1: 'AbilityA', Evolutions: [{ From: 'MonB' }] };
+            const monB = { Name: 'MonB', Ability1: 'AbilityB', Evolutions: [{ From: 'MonA' }] };
+            vi.mocked(fetchPokemonData).mockImplementation(async (name: string) => {
+                if (name === 'MonB') return monB as unknown as PokemonApiResponse;
+                if (name === 'MonA') return monA as unknown as PokemonApiResponse;
+                return null;
+            });
+
+            const res = await extractAbilitiesWithPreEvos(monA);
+            expect(res.abilities).toEqual(['AbilityA', 'AbilityB']);
+            expect(res.preEvoAbilities).toEqual(['AbilityB']);
         });
     });
 });

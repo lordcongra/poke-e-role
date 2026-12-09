@@ -149,7 +149,7 @@ export function GeneratorPreviewModal({
                                 null
                             );
 
-                            const metadata = buildTokenMetadataFromBuild(
+                            const metadata = await buildTokenMetadataFromBuild(
                                 b,
                                 providedNickname,
                                 `${import.meta.env.BASE_URL || '/'}pokeball-token.svg`
@@ -260,7 +260,7 @@ export function GeneratorPreviewModal({
                         const sheetNickname =
                             count > 1 ? (sheetName ? `${sheetName} ${idx + 1}` : '') : sheetName?.trim() || '';
 
-                        const metadata = buildTokenMetadataFromBuild(b, sheetNickname, selectedUrl, config);
+                        const metadata = await buildTokenMetadataFromBuild(b, sheetNickname, selectedUrl, config);
                         builtMetas.push(metadata);
 
                         const tokenItem = buildImage(imageContent, grid)

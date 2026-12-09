@@ -210,6 +210,12 @@ export const CHANGELOG_DATA: ChangelogEntry[] = [
                     is still actively being updated with corebook errata, so it will take some time before all moves
                     and abilities are completely up to date.
                 </li>
+                <li>
+                    <strong>Pre-Evolution Abilities (3.0 Corebook):</strong> Updated Abilities to match the new 3.0
+                    corebook rules—higher-tier evolutions can now access the abilities of their lower-tier evolutions.
+                    This remains at Storyteller discretion, so even though a Slaking technically has access to{' '}
+                    <em>Vital Spirit</em> from Vigoroth now, it may still be too lazy to use it anyway.
+                </li>
             </ul>
         ]
     },

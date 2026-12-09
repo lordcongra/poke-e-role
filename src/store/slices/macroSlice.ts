@@ -281,7 +281,7 @@ export const createMacroSlice: StateCreator<CharacterState, [['zustand/devtools'
             return draft;
         }),
 
-    applySpeciesData: (data, wipeData = true, updateStats = true) => {
+    applySpeciesData: (data, wipeData = true, updateStats = true, overrideAbilities, preEvoAbilities) => {
         set((state) => {
             if (!data || (!data.Name && !data.Moves)) return state;
 
@@ -289,7 +289,9 @@ export const createMacroSlice: StateCreator<CharacterState, [['zustand/devtools'
                 state,
                 data as Record<string, unknown>,
                 wipeData,
-                updateStats
+                updateStats,
+                overrideAbilities,
+                preEvoAbilities
             );
 
             try {
@@ -322,13 +324,19 @@ export const createMacroSlice: StateCreator<CharacterState, [['zustand/devtools'
         }
     },
 
-    refreshSpeciesData: (data, shouldSave = true) =>
+    refreshSpeciesData: (data, shouldSave = true, overrideAbilities, preEvoAbilities) =>
         set((state) => {
             if (!data || (!data.Name && !data.Moves)) return state;
 
             const dataRecord = data as Record<string, unknown>;
 
-            const abilities = extractAbilities(dataRecord);
+            const abilities = overrideAbilities ?? extractAbilities(dataRecord);
+            const resolvedPreEvoAbilities =
+                preEvoAbilities !== undefined
+                    ? preEvoAbilities
+                    : overrideAbilities !== undefined
+                      ? []
+                      : state.identity.preEvoAbilities || [];
             const learnsetArray = parseLearnset(dataRecord.Moves);
 
             let newAbility = state.identity.ability;
@@ -392,6 +400,7 @@ export const createMacroSlice: StateCreator<CharacterState, [['zustand/devtools'
             const newIdentity = {
                 ...state.identity,
                 availableAbilities: abilities,
+                preEvoAbilities: resolvedPreEvoAbilities,
                 ability: newAbility,
                 learnset: learnsetArray,
                 type1: newType1,
@@ -412,6 +421,7 @@ export const createMacroSlice: StateCreator<CharacterState, [['zustand/devtools'
             const updatesToSave: Record<string, unknown> = {
                 ability: newAbility,
                 'ability-list': abilities.join(','),
+                'pre-evo-ability-list': resolvedPreEvoAbilities.join(','),
                 type1: newType1,
                 type2: newType2,
                 'str-limit': newStats[CombatStat.STR].limit,

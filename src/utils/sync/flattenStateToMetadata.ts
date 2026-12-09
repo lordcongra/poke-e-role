@@ -57,6 +57,7 @@ export function flattenStateToMetadata(state: CharacterState): Record<string, st
             flatMetadata['ability-target-ids'] = id.abilityTargetIds?.join(',') || '';
             if (id.availableAbilities && id.availableAbilities.length > 0)
                 flatMetadata['ability-list'] = id.availableAbilities.join(',');
+            flatMetadata['pre-evo-ability-list'] = id.preEvoAbilities?.join(',') || '';
             if (id.previousNativeAbility !== undefined && id.previousNativeAbility !== '')
                 flatMetadata['previous-native-ability'] = id.previousNativeAbility;
             if (id.type1 !== undefined && id.type1 !== '') flatMetadata['type1'] = id.type1;

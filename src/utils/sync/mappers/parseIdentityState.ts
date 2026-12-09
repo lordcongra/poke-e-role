@@ -115,6 +115,13 @@ export function parseIdentity(
 ) {
     const abilityListStr = String(meta['ability-list'] || '');
     const loadedAbilities = abilityListStr ? abilityListStr.split(',') : [];
+    const preEvoAbilityListStr = String(meta['pre-evo-ability-list'] || '');
+    const loadedPreEvoAbilities = preEvoAbilityListStr
+        ? preEvoAbilityListStr
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+        : [];
 
     const rawRank =
         (meta['rank'] as Rank) ||
@@ -246,6 +253,7 @@ export function parseIdentity(
                 : [];
         })(),
         availableAbilities: loadedAbilities,
+        preEvoAbilities: loadedPreEvoAbilities,
         previousNativeAbility: String(meta['previous-native-ability'] || ''),
         mode: String(meta['mode'] || 'Pokémon'),
         age: String(meta['age'] || ''),

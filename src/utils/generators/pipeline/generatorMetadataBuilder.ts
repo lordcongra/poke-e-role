@@ -1,10 +1,10 @@
 import type { TempBuild, CharacterState } from '@/store/storeTypes';
 import { useCharacterStore } from '@/store/useCharacterStore';
 import { CombatStat, SocialStat, Skill } from '@/types/enums';
-import { getBase, getLimit, extractAbilities } from '@/utils/common/macroHelpers';
+import { getBase, getLimit, extractAbilitiesWithPreEvos } from '@/utils/common/macroHelpers';
 import { calculateMaxHp, calculateMaxWill } from '@/utils/combat/combatMath';
 
-export function buildTokenMetadataFromBuild(
+export async function buildTokenMetadataFromBuild(
     build: TempBuild,
     nickname: string,
     imageUrl: string,
@@ -14,7 +14,7 @@ export function buildTokenMetadataFromBuild(
         privateRolls?: boolean;
         privateGmTrackers?: boolean;
     }
-): Record<string, unknown> {
+): Promise<Record<string, unknown>> {
     const pd = (build.pokemonData || {}) as Record<string, unknown>;
     const rank = build.rank || 'Starter';
 
@@ -46,7 +46,7 @@ export function buildTokenMetadataFromBuild(
     const hpMax = calculateMaxHp(fakeState);
     const willMax = calculateMaxWill(fakeState);
 
-    const abilities = extractAbilities(pd);
+    const { abilities, preEvoAbilities } = await extractAbilitiesWithPreEvos(pd);
     const abilityName = String(pd.Ability1 || pd.ability1 || (abilities.length > 0 ? abilities[0] : '') || '');
 
     const metadata: Record<string, unknown> = {
@@ -62,6 +62,7 @@ export function buildTokenMetadataFromBuild(
                   : '',
         ability: abilityName,
         'ability-list': abilities.join(','),
+        'pre-evo-ability-list': preEvoAbilities.join(','),
         nature: build.nature || '-- Select --',
         gender: build.gender !== undefined ? build.gender : 'Genderless',
         age: '',

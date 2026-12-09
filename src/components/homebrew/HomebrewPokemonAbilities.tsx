@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useCharacterStore } from '../../store/useCharacterStore';
 import type { CustomPokemon } from '../../store/storeTypes';
 import { Plus, X } from 'lucide-react';
+import { TooltipIcon } from '../ui/TooltipIcon';
 import './HomebrewPokemonCard.css';
 import './HomebrewFormCard.css';
 
@@ -18,6 +19,7 @@ export function HomebrewPokemonAbilities({ pokemon, canEdit }: HomebrewPokemonAb
     const [localHiddenAbility, setLocalHiddenAbility] = useState(pokemon.HiddenAbility);
     const [localEventAbilities, setLocalEventAbilities] = useState(pokemon.EventAbilities);
     const [newExtraAbility, setNewExtraAbility] = useState('');
+    const [showPreEvoTooltip, setShowPreEvoTooltip] = useState(false);
 
     useEffect(() => {
         setLocalAbility1(pokemon.Ability1);
@@ -105,6 +107,30 @@ export function HomebrewPokemonAbilities({ pokemon, canEdit }: HomebrewPokemonAb
                     className="homebrew-pokemon-card__ability-input text-label"
                 />
             </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '8px' }}>
+                <span className="text-label" style={{ fontSize: '0.82rem', fontWeight: 600 }}>
+                    Pre-Evolution / Extra Abilities
+                </span>
+                <TooltipIcon onClick={() => setShowPreEvoTooltip((prev) => !prev)} />
+            </div>
+
+            {showPreEvoTooltip && (
+                <div
+                    className="text-subtext"
+                    style={{
+                        fontSize: '0.78rem',
+                        padding: '6px 8px',
+                        marginTop: '4px',
+                        borderRadius: '4px',
+                        background: 'var(--panel-alt, rgba(0, 0, 0, 0.2))',
+                        border: '1px solid var(--border-color, rgba(255, 255, 255, 0.1))'
+                    }}
+                >
+                    Pokérole 3.0 Corebook Errata: Evolved Pokémon can use abilities from their pre-evolutions (one-way:
+                    pre-evolutions do not get evolved abilities). Add inherited pre-evolution or extra abilities here.
+                </div>
+            )}
 
             {pokemon.ExtraAbilities && pokemon.ExtraAbilities.length > 0 && (
                 <div

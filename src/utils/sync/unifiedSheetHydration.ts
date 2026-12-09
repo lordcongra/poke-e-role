@@ -6,6 +6,7 @@ import { extractEntityId, renderTokenGraphicsForMeta } from '../../hooks/owlbear
 import { resolveCharacterThemeColors, applyDynamicThemeColors } from '../common/colorUtils';
 import { harvestTokensItemArt, setItemArt } from '../graphics/itemArtCatalog';
 import { fetchPokemonData } from '../api/api';
+import { extractAbilitiesWithPreEvos } from '../common/macroHelpers';
 import { extractTokenImage } from '../combat/initiativeHelpers';
 import { parseCombatPoolsFromMeta } from '@/utils/sync/tokenMetaUtils';
 
@@ -212,6 +213,8 @@ export async function hydrateActiveSheet(params: HydrateSheetParams): Promise<Hy
         if (summaryMeta?.['ability']) finalMeta['ability'] = summaryMeta['ability'];
         if (summaryMeta?.['ability-tags']) finalMeta['ability-tags'] = summaryMeta['ability-tags'];
         if (summaryMeta?.['ability-list']) finalMeta['ability-list'] = summaryMeta['ability-list'];
+        if (summaryMeta?.['pre-evo-ability-list'] !== undefined)
+            finalMeta['pre-evo-ability-list'] = summaryMeta['pre-evo-ability-list'];
         if (summaryMeta?.['dex-id']) finalMeta['dex-id'] = summaryMeta['dex-id'];
         if (summaryMeta?.['dex-category']) finalMeta['dex-category'] = summaryMeta['dex-category'];
         if (summaryMeta?.['dex-description']) finalMeta['dex-description'] = summaryMeta['dex-description'];
@@ -366,9 +369,15 @@ export async function hydrateActiveSheet(params: HydrateSheetParams): Promise<Hy
         const isTrainer = isTrainerSheetMeta(finalMeta, useCharacterStore.getState().identity.mode);
         if (speciesName && !isTrainer) {
             fetchPokemonData(speciesName)
-                .then((data) => {
+                .then(async (data) => {
                     if (data && useCharacterStore.getState().tokenId === targetId) {
-                        useCharacterStore.getState().refreshSpeciesData(data as Record<string, unknown>, false);
+                        const dataRecord = data as Record<string, unknown>;
+                        const { abilities, preEvoAbilities } = await extractAbilitiesWithPreEvos(dataRecord);
+                        if (useCharacterStore.getState().tokenId === targetId) {
+                            useCharacterStore
+                                .getState()
+                                .refreshSpeciesData(dataRecord, false, abilities, preEvoAbilities);
+                        }
                     }
                 })
                 .catch((e) => console.warn('[SheetHydrator] Failed to fetch species data on load:', e));

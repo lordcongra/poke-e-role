@@ -4,11 +4,15 @@ import { useCharacterStore } from '../../store/useCharacterStore';
 import { getKnownAbility, getAbilityBenefitSummary, getMaxBoost } from '../../data/abilities/knownAbilities';
 import { fetchAbilityData } from '../../utils/api/api';
 import { TagPillList } from '../ui/TagPillList';
+import { TooltipIcon } from '../ui/TooltipIcon';
 import { extractTagsFromText } from '../modals/items/tagBuilder/tagBuilderLogic';
 import { PressureDrainModal } from '../modals/combat/PressureDrainModal';
 import { CuriousMedicineModal } from '../modals/combat/CuriousMedicineModal';
 import { AbilityTypeResetSection } from './AbilityTypeResetSection';
 import './AbilityMenuModal.css';
+
+const PRE_EVO_ERRATA_TOOLTIP =
+    "Inherited from a pre-evolution. This was added as a balance change in the newest errata version of the Pokérole 3.0 Corebook (pre-evolution abilities are available to evolved forms, but not vice versa). Storyteller's discretion applies on whether a Pokémon can use it or if it makes sense (e.g. a Slaking may simply be too lazy to access Vital Spirit from Vigoroth, even if theoretically it could).";
 
 interface AbilityMenuModalProps {
     isOpen: boolean;
@@ -27,6 +31,7 @@ interface AbilityDetail {
 export function AbilityMenuModal({ isOpen, onClose, onOpenTagBuilder }: AbilityMenuModalProps) {
     const currentAbility = useCharacterStore((state) => state.identity.ability || '');
     const availableAbilities = useCharacterStore((state) => state.identity.availableAbilities || []);
+    const preEvoAbilities = useCharacterStore((state) => state.identity.preEvoAbilities || []);
     const previousNativeAbility = useCharacterStore((state) => state.identity.previousNativeAbility || '');
     const abilityActive = useCharacterStore((state) => state.identity.abilityActive ?? true);
     const abilityBoostActive = useCharacterStore((state) => state.identity.abilityBoostActive ?? false);
@@ -44,6 +49,7 @@ export function AbilityMenuModal({ isOpen, onClose, onOpenTagBuilder }: AbilityM
     const [overrideInput, setOverrideInput] = useState('');
     const [isPressureModalOpen, setIsPressureModalOpen] = useState(false);
     const [isCuriousMedicineModalOpen, setIsCuriousMedicineModalOpen] = useState(false);
+    const [expandedPreEvoTip, setExpandedPreEvoTip] = useState<string | null>(null);
 
     const isHalfHp = (hpCurr || 0) <= Math.floor(Math.max(1, hpMax || 1) / 2);
 
@@ -417,8 +423,17 @@ export function AbilityMenuModal({ isOpen, onClose, onOpenTagBuilder }: AbilityM
                         }
                         const displayedTags = isBattleActive ? safeAbilityTags || known?.tags : known?.tags;
 
+                        const isPreEvo = preEvoAbilities.some(
+                            (p) =>
+                                p
+                                    .replace(/\s*\(HA\)$/i, '')
+                                    .trim()
+                                    .toLowerCase() === clean.toLowerCase()
+                        );
                         let slotLabel = `Ability ${idx + 1}`;
-                        if (abName.includes('(HA)') || idx === 2) {
+                        if (isPreEvo) {
+                            slotLabel = 'Pre-Evo';
+                        } else if (abName.includes('(HA)')) {
                             slotLabel = 'Hidden Ability';
                         }
 
@@ -430,7 +445,26 @@ export function AbilityMenuModal({ isOpen, onClose, onOpenTagBuilder }: AbilityM
                                 <div className="ability-modal__card-header">
                                     <div className="ability-modal__card-title-group">
                                         <span className="ability-modal__card-title">{abName}</span>
-                                        <span className="ability-modal__slot-badge">{slotLabel}</span>
+                                        <span
+                                            className="ability-modal__slot-badge"
+                                            title={isPreEvo ? PRE_EVO_ERRATA_TOOLTIP : undefined}
+                                        >
+                                            {slotLabel}
+                                        </span>
+                                        {isPreEvo && (
+                                            <span
+                                                title={PRE_EVO_ERRATA_TOOLTIP}
+                                                style={{ display: 'inline-flex', alignItems: 'center' }}
+                                            >
+                                                <TooltipIcon
+                                                    onClick={() =>
+                                                        setExpandedPreEvoTip((prev) =>
+                                                            prev === abName ? null : abName
+                                                        )
+                                                    }
+                                                />
+                                            </span>
+                                        )}
                                         {isBattleActive && (
                                             <span className="ability-modal__active-badge">
                                                 <Check size={11} /> Battle Active
@@ -477,6 +511,21 @@ export function AbilityMenuModal({ isOpen, onClose, onOpenTagBuilder }: AbilityM
                                         </button>
                                     )}
                                 </div>
+
+                                {isPreEvo && expandedPreEvoTip === abName && (
+                                    <div
+                                        className="text-subtext"
+                                        style={{
+                                            fontSize: '0.78rem',
+                                            padding: '6px 8px',
+                                            borderRadius: '4px',
+                                            background: 'var(--panel-bg, rgba(0, 0, 0, 0.2))',
+                                            border: '1px solid var(--border-color, rgba(255, 255, 255, 0.1))'
+                                        }}
+                                    >
+                                        {PRE_EVO_ERRATA_TOOLTIP}
+                                    </div>
+                                )}
 
                                 {/* Active Benefit Note */}
                                 {isBattleActive && activeBenefit && abilityActive && (

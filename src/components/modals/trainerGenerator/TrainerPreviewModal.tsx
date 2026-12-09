@@ -218,29 +218,30 @@ export function TrainerPreviewModal({
         });
     };
 
-    const updateActiveMemberMove = (moveIndex: number, updates: Partial<TempMove>) => {
+    const updateActiveMemberMove = async (moveIndex: number, updates: Partial<TempMove>) => {
         if (typeof activeTab !== 'number') return;
+        const current = teamMembers[activeTab];
+        if (!current || !current.build.moves[moveIndex]) return;
+        const updatedMoves = current.build.moves.map((m, i) => (i === moveIndex ? { ...m, ...updates } : m));
+        const updatedBuild = { ...current.build, moves: updatedMoves };
+        const tokenImgUrl = String(
+            current.metadata['token-image-url'] || `${import.meta.env.BASE_URL || '/'}pokeball-token.svg`
+        );
+        const freshMeta = await buildTokenMetadataFromBuild(
+            updatedBuild,
+            String(current.metadata.nickname || ''),
+            tokenImgUrl
+        );
+        freshMeta['age'] = '';
+        if (current.metadata['loyalty-curr'] !== undefined) {
+            freshMeta['loyalty-curr'] = current.metadata['loyalty-curr'];
+            freshMeta['happiness-curr'] = current.metadata['happiness-curr'];
+        }
+        if (current.metadata['token-image-url']) freshMeta['token-image-url'] = current.metadata['token-image-url'];
         setTeamMembers((prev) => {
             const next = [...prev];
-            const current = next[activeTab];
-            if (!current || !current.build.moves[moveIndex]) return prev;
-            const updatedMoves = current.build.moves.map((m, i) => (i === moveIndex ? { ...m, ...updates } : m));
-            const updatedBuild = { ...current.build, moves: updatedMoves };
-            const tokenImgUrl = String(
-                current.metadata['token-image-url'] || `${import.meta.env.BASE_URL || '/'}pokeball-token.svg`
-            );
-            const freshMeta = buildTokenMetadataFromBuild(
-                updatedBuild,
-                String(current.metadata.nickname || ''),
-                tokenImgUrl
-            );
-            freshMeta['age'] = '';
-            if (current.metadata['loyalty-curr'] !== undefined) {
-                freshMeta['loyalty-curr'] = current.metadata['loyalty-curr'];
-                freshMeta['happiness-curr'] = current.metadata['happiness-curr'];
-            }
-            if (current.metadata['token-image-url']) freshMeta['token-image-url'] = current.metadata['token-image-url'];
-            next[activeTab] = { ...current, build: updatedBuild, metadata: freshMeta };
+            if (!next[activeTab]) return prev;
+            next[activeTab] = { ...next[activeTab], build: updatedBuild, metadata: freshMeta };
             return next;
         });
     };
@@ -288,23 +289,27 @@ export function TrainerPreviewModal({
                 updatedTrainerMetadata[`${s}-base`] = val;
             });
 
-            const updatedTeamMembers = teamMembers.map((member) => {
-                const freshMeta = buildTokenMetadataFromBuild(
-                    member.build,
-                    '',
-                    String(member.metadata['token-image-url'] || `${import.meta.env.BASE_URL || '/'}pokeball-token.svg`)
-                );
-                freshMeta['age'] = '';
-                if (member.metadata['loyalty-curr'] !== undefined) {
-                    freshMeta['loyalty-curr'] = member.metadata['loyalty-curr'];
-                    freshMeta['happiness-curr'] = member.metadata['happiness-curr'];
-                }
-                return {
-                    species: member.species,
-                    build: member.build,
-                    metadata: freshMeta
-                };
-            });
+            const updatedTeamMembers = await Promise.all(
+                teamMembers.map(async (member) => {
+                    const freshMeta = await buildTokenMetadataFromBuild(
+                        member.build,
+                        '',
+                        String(
+                            member.metadata['token-image-url'] || `${import.meta.env.BASE_URL || '/'}pokeball-token.svg`
+                        )
+                    );
+                    freshMeta['age'] = '';
+                    if (member.metadata['loyalty-curr'] !== undefined) {
+                        freshMeta['loyalty-curr'] = member.metadata['loyalty-curr'];
+                        freshMeta['happiness-curr'] = member.metadata['happiness-curr'];
+                    }
+                    return {
+                        species: member.species,
+                        build: member.build,
+                        metadata: freshMeta
+                    };
+                })
+            );
 
             const finalResult: GeneratedTrainerResult = {
                 trainerName: trainerName.trim() || 'Trainer',

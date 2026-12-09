@@ -6,6 +6,9 @@ import { TagBuilderModal } from '../modals/items/TagBuilderModal';
 import { ArrowLeftRight, RotateCcw, Check, Tag } from 'lucide-react';
 import './AbilityCombobox.css';
 
+const PRE_EVO_ERRATA_TOOLTIP =
+    "Inherited from a pre-evolution. This was added as a balance change in the newest errata version of the Pokérole 3.0 Corebook (pre-evolution abilities are available to evolved forms, but not vice versa). Storyteller's discretion applies on whether a Pokémon can use it or if it makes sense (e.g. a Slaking may simply be too lazy to access Vital Spirit from Vigoroth, even if theoretically it could).";
+
 interface AbilityComboboxProps {
     onOpenAbilityModal: () => void;
 }
@@ -13,6 +16,7 @@ interface AbilityComboboxProps {
 export function AbilityCombobox({ onOpenAbilityModal }: AbilityComboboxProps) {
     const ability = useCharacterStore((state) => state.identity.ability || '');
     const availableAbilities = useCharacterStore((state) => state.identity.availableAbilities || []);
+    const preEvoAbilities = useCharacterStore((state) => state.identity.preEvoAbilities || []);
     const previousNativeAbility = useCharacterStore((state) => state.identity.previousNativeAbility || '');
     const setIdentity = useCharacterStore((state) => state.setIdentity);
     const role = useCharacterStore((state) => state.role);
@@ -136,8 +140,20 @@ export function AbilityCombobox({ onOpenAbilityModal }: AbilityComboboxProps) {
                                         <div className="ability-dropdown-menu__header">Species Abilities</div>
                                         {matchingNative.map((ab, idx) => {
                                             const isCurrent = ability.toLowerCase().trim() === ab.toLowerCase().trim();
+                                            const cleanAb = ab
+                                                .replace(/\s*\(HA\)$/i, '')
+                                                .trim()
+                                                .toLowerCase();
+                                            const isPreEvo = preEvoAbilities.some(
+                                                (p) =>
+                                                    p
+                                                        .replace(/\s*\(HA\)$/i, '')
+                                                        .trim()
+                                                        .toLowerCase() === cleanAb
+                                            );
                                             let slotLabel = `Slot ${idx + 1}`;
-                                            if (ab.includes('(HA)') || idx === 2) slotLabel = 'HA';
+                                            if (isPreEvo) slotLabel = 'Pre-Evo';
+                                            else if (ab.includes('(HA)')) slotLabel = 'HA';
                                             return (
                                                 <div
                                                     key={ab}
@@ -150,7 +166,10 @@ export function AbilityCombobox({ onOpenAbilityModal }: AbilityComboboxProps) {
                                                 >
                                                     <span>{ab}</span>
                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                                                        <span className="ability-dropdown-menu__badge">
+                                                        <span
+                                                            className="ability-dropdown-menu__badge"
+                                                            title={isPreEvo ? PRE_EVO_ERRATA_TOOLTIP : undefined}
+                                                        >
                                                             {slotLabel}
                                                         </span>
                                                         {isCurrent && (

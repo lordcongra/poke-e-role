@@ -3,6 +3,7 @@ import { useCharacterStore } from '@/store/useCharacterStore';
 import { setActiveTokenId } from '@/utils/sync/obr';
 import { hydrateActiveSheet, isTrainerSheetMeta } from '@/utils/sync/unifiedSheetHydration';
 import { fetchPokemonData } from '@/utils/api/api';
+import { extractAbilitiesWithPreEvos } from '@/utils/common/macroHelpers';
 import { setItemArt } from '@/utils/graphics/itemArtCatalog';
 import { storageAdapter } from '@/utils/sync/storageAdapter';
 import type { TreeItem } from './sidebarTypes';
@@ -81,7 +82,11 @@ export function useSidebarNavigation() {
         if (meta['species'] && !isTrainerSheetMeta(meta, store.identity.mode)) {
             try {
                 const data = await fetchPokemonData(String(meta['species']));
-                if (data) store.refreshSpeciesData(data as Record<string, unknown>, false);
+                if (data) {
+                    const dataRecord = data as Record<string, unknown>;
+                    const { abilities, preEvoAbilities } = await extractAbilitiesWithPreEvos(dataRecord);
+                    store.refreshSpeciesData(dataRecord, false, abilities, preEvoAbilities);
+                }
             } catch {
                 // Ignore fetch errors
             }

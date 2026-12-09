@@ -40,11 +40,14 @@ export function executeSpeciesChange(
     state: CharacterState,
     data: Record<string, unknown>,
     wipeData: boolean,
-    updateStats: boolean
+    updateStats: boolean,
+    overrideAbilities?: string[],
+    preEvoAbilities?: string[]
 ): SpeciesChangeResult {
     const updatesToSave: Record<string, unknown> = {};
 
-    const abilities = extractAbilities(data);
+    const abilities = overrideAbilities ?? extractAbilities(data);
+    const resolvedPreEvoAbilities = preEvoAbilities ?? [];
     const learnsetArray = parseLearnset(data.Moves);
     const defaultAbility = abilities.length > 0 ? abilities[0] : '';
     const cleanDefAbility = defaultAbility.replace(/\s*\(HA\)$/i, '').trim();
@@ -104,6 +107,7 @@ export function executeSpeciesChange(
             type1: newType1,
             type2: newType2,
             availableAbilities: abilities,
+            preEvoAbilities: resolvedPreEvoAbilities,
             ability: defaultAbility,
             abilityActive: known?.autoActive ?? true,
             abilityBoostActive: false,
@@ -150,6 +154,7 @@ export function executeSpeciesChange(
         updatesToSave['ability-target-ids'] = '';
         updatesToSave['ability-tags'] = newIdentity.abilityTags;
         updatesToSave['ability-list'] = abilities.join(',');
+        updatesToSave['pre-evo-ability-list'] = resolvedPreEvoAbilities.join(',');
         updatesToSave['dex-id'] = newIdentity.dexId;
         updatesToSave['dex-category'] = newIdentity.dexCategory;
         updatesToSave['height'] = newIdentity.height;
@@ -329,6 +334,7 @@ export function executeSpeciesChange(
         type1: newType1,
         type2: newType2,
         availableAbilities: abilities,
+        preEvoAbilities: resolvedPreEvoAbilities,
         ability: finalAbility,
         abilityActive: finalKnown ? (finalKnown.autoActive ?? true) : (known?.autoActive ?? true),
         abilityBoostActive: false,
@@ -372,6 +378,7 @@ export function executeSpeciesChange(
     updatesToSave['ability-target-ids'] = '';
     updatesToSave['ability-tags'] = newIdentity.abilityTags;
     updatesToSave['ability-list'] = abilities.join(',');
+    updatesToSave['pre-evo-ability-list'] = resolvedPreEvoAbilities.join(',');
     updatesToSave['dex-id'] = newIdentity.dexId;
     updatesToSave['dex-category'] = newIdentity.dexCategory;
     updatesToSave['height'] = newIdentity.height;

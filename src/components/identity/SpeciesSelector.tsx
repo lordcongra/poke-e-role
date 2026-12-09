@@ -2,6 +2,7 @@ import { useState } from 'react';
 import OBR from '@owlbear-rodeo/sdk';
 import { useCharacterStore } from '../../store/useCharacterStore';
 import { fetchPokemonData } from '../../utils/api/api';
+import { extractAbilitiesWithPreEvos } from '../../utils/common/macroHelpers';
 import { SpeciesChangeModal } from '../modals/species/SpeciesChangeModal';
 import { BookOpen, Loader2 } from 'lucide-react';
 
@@ -17,6 +18,9 @@ export function SpeciesSelector({ uniqueSpecies, onOpenPokedex }: SpeciesSelecto
 
     const [isFetching, setIsFetching] = useState(false);
     const [pendingSpeciesData, setPendingSpeciesData] = useState<Record<string, unknown> | null>(null);
+    const [pendingAbilitiesPromise, setPendingAbilitiesPromise] = useState<Promise<
+        { abilities: string[]; preEvoAbilities: string[] } | undefined
+    > | null>(null);
 
     const handleFetch = async () => {
         if (identityStore.mode !== 'Pokémon') return;
@@ -32,7 +36,9 @@ export function SpeciesSelector({ uniqueSpecies, onOpenPokedex }: SpeciesSelecto
         try {
             const data = await fetchPokemonData(speciesName);
             if (data) {
-                setPendingSpeciesData(data as Record<string, unknown>);
+                const dataRecord = data as Record<string, unknown>;
+                setPendingAbilitiesPromise(extractAbilitiesWithPreEvos(dataRecord).catch(() => undefined));
+                setPendingSpeciesData(dataRecord);
             } else {
                 if (OBR.isAvailable) {
                     OBR.notification.show(`Species "${speciesName}" not found.`, 'WARNING');
@@ -97,7 +103,11 @@ export function SpeciesSelector({ uniqueSpecies, onOpenPokedex }: SpeciesSelecto
             {pendingSpeciesData && (
                 <SpeciesChangeModal
                     pendingSpeciesData={pendingSpeciesData}
-                    onClose={() => setPendingSpeciesData(null)}
+                    abilitiesPromise={pendingAbilitiesPromise}
+                    onClose={() => {
+                        setPendingSpeciesData(null);
+                        setPendingAbilitiesPromise(null);
+                    }}
                 />
             )}
         </>

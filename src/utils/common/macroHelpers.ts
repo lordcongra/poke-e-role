@@ -3,7 +3,7 @@ import { CombatStat, SocialStat, Skill } from '../../types/enums';
 import { parseCombatTags, getAbilityText, calculateMaxHp, calculateMaxWill } from '../combat/combatUtils';
 import { MAX_MOVES_DATA } from '../../data/maxMoves';
 import type { PokemonApiResponse } from '../api/apiTypes';
-import { getCanonicalMoveName } from '../api/api';
+import { getCanonicalMoveName, fetchPokemonData } from '../api/api';
 import { MYTHICAL_POKEMON_NAMES, ULTRA_BEAST_NAMES, PARADOX_POKEMON_NAMES } from '../generators/pokemonFilterUtils';
 
 export const parseHeight = (dataHeight: unknown): string => {
@@ -98,6 +98,66 @@ export const extractAbilities = (data: Record<string, unknown>): string[] => {
         });
     }
     return abilities;
+};
+
+const normalizeAbilityKey = (ability: string): string =>
+    ability
+        .replace(/\s*\(HA\)$/i, '')
+        .trim()
+        .toLowerCase();
+
+/**
+ * Extracts abilities for a Pokémon species and walks its `Evolutions` (`From`) chain
+ * backwards to inherit any unique pre-evolution abilities (Pokérole 3.0 errata).
+ */
+export const extractAbilitiesWithPreEvos = async (
+    data: Record<string, unknown>
+): Promise<{ abilities: string[]; preEvoAbilities: string[] }> => {
+    const nativeAbilities = extractAbilities(data);
+    const seen = new Set<string>(nativeAbilities.map(normalizeAbilityKey).filter(Boolean));
+    const abilities = [...nativeAbilities];
+    const preEvoAbilities: string[] = [];
+
+    const visited = new Set<string>();
+    const rootName = String(data.Name || '')
+        .trim()
+        .toLowerCase();
+    if (rootName) visited.add(rootName);
+
+    let currentSpeciesData = data;
+    let guardCounter = 0;
+
+    while (Array.isArray(currentSpeciesData.Evolutions) && guardCounter < 5) {
+        guardCounter++;
+        const fromEvo = (currentSpeciesData.Evolutions as Record<string, unknown>[]).find(
+            (e) => e && typeof e === 'object' && e.From
+        );
+        if (!fromEvo) break;
+
+        const fromName = String(fromEvo.From).trim();
+        const fromKey = fromName.toLowerCase();
+        if (!fromName || visited.has(fromKey)) break;
+        visited.add(fromKey);
+
+        const fromData = await fetchPokemonData(fromName);
+        if (!fromData) break;
+
+        const fromRecord = fromData as Record<string, unknown>;
+        const fromAbilities = extractAbilities(fromRecord);
+        for (const ab of fromAbilities) {
+            const cleanName = ab.replace(/\s*\(HA\)$/i, '').trim();
+            const norm = cleanName.toLowerCase();
+            if (norm && !seen.has(norm)) {
+                seen.add(norm);
+                abilities.push(cleanName);
+                preEvoAbilities.push(cleanName);
+            }
+        }
+
+        currentSpeciesData = fromRecord;
+    }
+
+    return { abilities, preEvoAbilities };
 };
 
 export const convertApiPokemonToCustom = (data: PokemonApiResponse): Omit<CustomPokemon, 'id'> => {

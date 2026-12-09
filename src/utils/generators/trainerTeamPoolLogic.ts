@@ -285,7 +285,7 @@ export async function generateSingleTeamMember(
     const pokeBuild = await generateBuild(pokeGenConfig, pokemonState);
     if (!pokeBuild) return null;
 
-    const pokeMeta = buildTokenMetadataFromBuild(
+    const pokeMeta = await buildTokenMetadataFromBuild(
         pokeBuild,
         '',
         `${import.meta.env.BASE_URL || '/'}pokeball-token.svg`,

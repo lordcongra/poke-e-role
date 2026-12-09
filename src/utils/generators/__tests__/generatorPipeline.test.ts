@@ -92,8 +92,8 @@ describe('Generator Pipeline Modules', () => {
             happiness: 2
         };
 
-        it('constructs flat token metadata properly', () => {
-            const metadata = buildTokenMetadataFromBuild(mockBuild, 'Sparky', 'https://example.com/sparky.png');
+        it('constructs flat token metadata properly', async () => {
+            const metadata = await buildTokenMetadataFromBuild(mockBuild, 'Sparky', 'https://example.com/sparky.png');
 
             expect(metadata.nickname).toBe('Sparky');
             expect(metadata.species).toBe('Pikachu');
@@ -129,8 +129,8 @@ describe('Generator Pipeline Modules', () => {
             expect(parsedMoves[0].acc2).toBe('channel');
         });
 
-        it('applies privacy settings when requested', () => {
-            const metadata = buildTokenMetadataFromBuild(mockBuild, 'Sparky', '', {
+        it('applies privacy settings when requested', async () => {
+            const metadata = await buildTokenMetadataFromBuild(mockBuild, 'Sparky', '', {
                 privacyDefaults: true,
                 privateNpcLock: true,
                 privateRolls: true,

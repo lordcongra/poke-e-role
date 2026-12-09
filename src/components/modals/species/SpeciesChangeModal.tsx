@@ -4,11 +4,18 @@ import './SpeciesChangeModal.css';
 
 interface SpeciesChangeModalProps {
     pendingSpeciesData: Record<string, unknown>;
+    abilitiesPromise?: Promise<{ abilities: string[]; preEvoAbilities: string[] } | undefined> | null;
     onClose: () => void;
 }
 
-export function SpeciesChangeModal({ pendingSpeciesData, onClose }: SpeciesChangeModalProps) {
+export function SpeciesChangeModal({ pendingSpeciesData, abilitiesPromise, onClose }: SpeciesChangeModalProps) {
     const applySpeciesData = useCharacterStore((state) => state.applySpeciesData);
+
+    const handleChoice = async (wipeData: boolean, updateStats: boolean) => {
+        const resolved = abilitiesPromise ? await abilitiesPromise : undefined;
+        applySpeciesData(pendingSpeciesData, wipeData, updateStats, resolved?.abilities, resolved?.preEvoAbilities);
+        onClose();
+    };
 
     return (
         <div className="species-change__overlay">
@@ -25,8 +32,7 @@ export function SpeciesChangeModal({ pendingSpeciesData, onClose }: SpeciesChang
                         type="button"
                         onClick={() => {
                             // Evolution/Mega: Keeps skills/moves (wipeData=false), but updates stats & limits (updateStats=true)
-                            applySpeciesData(pendingSpeciesData, false, true);
-                            onClose();
+                            void handleChoice(false, true);
                         }}
                         className="action-button action-button--secondary species-change__btn-evolve"
                     >
@@ -42,8 +48,7 @@ export function SpeciesChangeModal({ pendingSpeciesData, onClose }: SpeciesChang
                         type="button"
                         onClick={() => {
                             // Type Shift: Keeps skills/moves (wipeData=false), AND keeps custom stats/limits (updateStats=false)
-                            applySpeciesData(pendingSpeciesData, false, false);
-                            onClose();
+                            void handleChoice(false, false);
                         }}
                         className="action-button action-button--theme species-change__btn-form"
                     >
@@ -59,8 +64,7 @@ export function SpeciesChangeModal({ pendingSpeciesData, onClose }: SpeciesChang
                         type="button"
                         onClick={() => {
                             // Brand New: Wipes skills/moves (wipeData=true), and applies new stats (updateStats=true)
-                            applySpeciesData(pendingSpeciesData, true, true);
-                            onClose();
+                            void handleChoice(true, true);
                         }}
                         className="action-button action-button--red species-change__btn-new"
                     >

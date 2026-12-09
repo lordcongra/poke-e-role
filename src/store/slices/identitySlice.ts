@@ -46,6 +46,7 @@ export const createIdentitySlice: StateCreator<CharacterState, [['zustand/devtoo
         abilityChoiceIndex: 0,
         abilityTags: '',
         availableAbilities: [],
+        preEvoAbilities: [],
         previousNativeAbility: '',
         mode: 'Pokémon',
         age: '',
