@@ -2,7 +2,8 @@
  * Pokerole GM Screen - Full Searchable Cheat Items Dataset
  */
 import {
-    DIFFICULTY_TABLE
+    DIFFICULTY_TABLE,
+    SUCCESSIVE_ACTIONS_GUIDE
 } from './gmCombatData';
 import {
     STATUS_EFFECTS_DATA,
@@ -649,6 +650,29 @@ ${MOVE_TAGS_DATA.map(
 5. **Who Can React:** Limited to the User of the Main Action and those being targeted (Allies may only react with Support Moves/Maneuvers like Cover an Ally, Helping Hand, or Shield Moves).
 6. **No Unprovoked Reactions:** A Pokémon cannot react without a direct reason or trigger.
 7. **Voluntary Usage:** Moves with Reaction badges may still be used normally on the Pokémon's own turn as standard actions.`
+    },
+    {
+        id: 'successive-actions-guide',
+        title: 'Successive Actions & Multi-Hit Timing',
+        category: 'rules',
+        categoryLabel: 'Combat & Rules',
+        badge: 'Visual Guide',
+        summary:
+            'Visual diagram of Double (2x), Triple (3x), and Successive (5x) turn compression, per-hit reactions/ally intercepts (Evade, Follow Me, Cover), and 0-action aftermath.',
+        keywords: [
+            'successive actions',
+            'double action',
+            'triple action',
+            'fury swipes',
+            'multi-hit',
+            'reaction',
+            'follow me',
+            'cover',
+            'turn compression',
+            'aftermath'
+        ],
+        broadcastText: SUCCESSIVE_ACTIONS_GUIDE.broadcastText,
+        discordMarkdown: SUCCESSIVE_ACTIONS_GUIDE.discordMarkdown
     },
     {
         id: 'pain-penalties',

@@ -13,6 +13,7 @@ import { GmAttributeBenchmarkCard } from './GmAttributeBenchmarkCard';
 import { GmMoveClarificationsCard } from './GmMoveClarificationsCard';
 import { GmMoveTagsCard } from './GmMoveTagsCard';
 import { GmReactionRulesCard } from './GmReactionRulesCard';
+import { GmSuccessiveActionsCard } from '@/components/modals/gmCards/GmSuccessiveActionsCard';
 
 interface GmCombatCardsProps {
     itemId: string;
@@ -446,6 +447,9 @@ export const GmCombatCards: React.FC<GmCombatCardsProps> = ({
                     onBroadcastReactionCoreRules={onBroadcastReactionCoreRules}
                 />
             );
+
+        case 'successive-actions-guide':
+            return <GmSuccessiveActionsCard />;
 
         case 'pain-penalties':
             return (

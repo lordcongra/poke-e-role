@@ -102,6 +102,7 @@ export function GmScreenCardContent({ itemId }: GmScreenCardContentProps) {
         'move-tags-reference',
         'holding-back-attack',
         'reactions-late-reactions',
+        'successive-actions-guide',
         'pain-penalties',
         'lethal-damage'
     ];

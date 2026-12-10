@@ -260,3 +260,49 @@ export const REACTION_CORE_RULES = [
         desc: 'You are never obligated to use a Move or Maneuver as a Reaction or Late Reaction. Any move labeled with a Reaction or Late Reaction badge may still be used normally on the Pokémon\'s own turn as a standard action.'
     }
 ];
+
+// 6. SUCCESSIVE ACTIONS & MULTI-HIT TIMING
+export interface SuccessiveActionsGuideData {
+    title: string;
+    subtitle: string;
+    summaryRules: string[];
+    broadcastText: string;
+    discordMarkdown: string;
+}
+
+export const SUCCESSIVE_ACTIONS_GUIDE: SuccessiveActionsGuideData = {
+    title: 'Successive Actions & Multi-Hit Timing',
+    subtitle: 'Turn Compression, Voluntary Progression, Ally Support & Aftermath',
+    summaryRules: [
+        'Double Action (2x), Triple Action (3x), or Successive Actions (up to 5x) compress multiple attacks into one turn against the same target.',
+        'One-at-a-Time Voluntary Progression: You do not declare the hit count upfront; after each hit resolves, decide whether to stop or continue (max 5 actions/round).',
+        'Standard Multiple Action difficulty scaling applies to each consecutive hit (1st: 1, 2nd: 2, 3rd: 3, 4th: 4, 5th: 5 successes).',
+        'Each individual hit can trigger Reactions (max 1 reaction per Pokémon per turn): the Foe may Evade, or Allies may intercept via Follow Me or Cover an Ally.',
+        'Aftermath: Spending all 5 actions in one turn leaves 0 Actions Left for the rest of the round—the Player cannot Evade, Clash, or React while opponents take their turns.'
+    ],
+    broadcastText:
+        'Successive Actions & Multi-Hit Timing:\n' +
+        '• Turn Compression: Double (2x), Triple (3x), or Successive (up to 5x) compress multiple attacks into ONE turn against a single target.\n' +
+        '• Voluntary Progression: Decide hit-by-hit whether to keep attacking (max 5 actions/round). Multiple Action difficulty scales per hit (1 -> 2 -> 3 -> 4 -> 5 successes).\n' +
+        '• Reactions & Ally Support: Each hit is resolved individually. Foe can React (max 1/turn, e.g. Evade), and Allies can React (e.g. Follow Me, Cover an Ally) to intercept specific hits.\n' +
+        '• Round Aftermath: Spending all 5 actions leaves 0 Actions Left—the Player cannot Evade, Clash, or React during the Foe’s remaining turns.',
+    discordMarkdown: `## ⚡ **Successive Actions & Multi-Hit Timing**
+> *Rapid multi-strike moves (Double 2x, Triple 3x, Successive up to 5x) compress a Pokémon's entire round of attacks into a single turn against one target.*
+
+### 1️⃣ **Turn Compression & Voluntary Progression**
+• **Normal Round:** \`[Player] ➔ [Foe] ➔ [Player] ➔ [Foe]\`
+• **Successive Turn:** \`[Player's Turn: Hit 1 ➔ Hit 2 ➔ Hit 3 ➔ Hit 4 ➔ Hit 5]\`
+• **One-at-a-Time Choice:** You do **not** declare the number of hits upfront. Roll Accuracy & Damage for Hit 1, then choose to stop or keep going (up to the move's limit or **5 Actions/Round** max).
+• **Difficulty Scaling:** Each hit counts as your next Action this round (**1st:** 1, **2nd:** 2, **3rd:** 3, **4th:** 4, **5th:** 5 successes).
+
+### 2️⃣ **Reactions & Ally Support (Per-Hit)**
+• Because each hit resolves individually, opponents and allies can react to specific hits (**max 1 Reaction per Pokémon per turn**):
+  - **Foe Reaction:** Evade a dangerous hit (e.g., dodging a Crit on Hit 2).
+  - **Ally 1 Reaction:** *Follow Me* redirects Hit 3 onto the ally.
+  - **Ally 2 Reaction:** *Cover an Ally* intercepts Hit 4.
+  - **Result:** Hits 1 & 5 still land on the original target.
+
+### 3️⃣ **Round Aftermath (0 Actions Left)**
+• \`[Player: Over / 0 Actions Left]\` ➔ \`[Foe's Turn] ×5\`
+• Spending all 5 actions in one burst leaves the Player **unable to Evade, Clash, or React** for the rest of the round.`
+};
