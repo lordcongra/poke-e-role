@@ -8707,6 +8707,12 @@
                     "weight": 50
                 },
                 {
+                    "name": "Grassy Glide",
+                    "type": "Grass",
+                    "path": "/dataset/moves/basic/power_2/Grassy Glide.json",
+                    "weight": 50
+                },
+                {
                     "name": "Gust",
                     "type": "Flying",
                     "path": "/dataset/moves/basic/power_2/Gust.json",
@@ -9735,12 +9741,6 @@
                     "weight": 20
                 },
                 {
-                    "name": "Grassy Glide",
-                    "type": "Grass",
-                    "path": "/dataset/moves/basic/power_3/Grassy Glide.json",
-                    "weight": 20
-                },
-                {
                     "name": "Grav Apple",
                     "type": "Grass",
                     "path": "/dataset/moves/basic/power_3/Grav Apple.json",
@@ -9760,7 +9760,7 @@
                 },
                 {
                     "name": "Hidden Power",
-                    "type": "Varies",
+                    "type": "Normal",
                     "path": "/dataset/moves/basic/power_3/Hidden Power.json",
                     "weight": 20
                 },
@@ -9774,12 +9774,6 @@
                     "name": "Hydro Steam",
                     "type": "Water",
                     "path": "/dataset/moves/basic/power_3/Hydro Steam.json",
-                    "weight": 20
-                },
-                {
-                    "name": "Hyper Drill",
-                    "type": "Normal",
-                    "path": "/dataset/moves/basic/power_3/Hyper Drill.json",
                     "weight": 20
                 },
                 {
@@ -9930,12 +9924,6 @@
                     "name": "Muddy Water",
                     "type": "Water",
                     "path": "/dataset/moves/basic/power_3/Muddy Water.json",
-                    "weight": 20
-                },
-                {
-                    "name": "Multi-Attack",
-                    "type": "Normal",
-                    "path": "/dataset/moves/basic/power_3/Multi-Attack.json",
                     "weight": 20
                 },
                 {
@@ -10603,6 +10591,12 @@
                     "weight": 5
                 },
                 {
+                    "name": "Hyper Drill",
+                    "type": "Normal",
+                    "path": "/dataset/moves/highPower/power_4/Hyper Drill.json",
+                    "weight": 5
+                },
+                {
                     "name": "Hyperspace Fury",
                     "type": "Dark",
                     "path": "/dataset/moves/highPower/power_4/Hyperspace Fury.json",
@@ -10914,6 +10908,12 @@
                     "name": "Meteor Beam",
                     "type": "Rock",
                     "path": "/dataset/moves/highPower/power_5/Meteor Beam.json",
+                    "weight": 5
+                },
+                {
+                    "name": "Multi-Attack",
+                    "type": "Normal",
+                    "path": "/dataset/moves/highPower/power_5/Multi-Attack.json",
                     "weight": 5
                 },
                 {
