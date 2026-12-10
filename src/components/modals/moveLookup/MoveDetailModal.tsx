@@ -27,6 +27,7 @@ import {
     formatAccuracy,
     formatDamage,
     formatAttributeName,
+    formatMovePowerBadge,
     buildMoveDiscordMarkdown,
     buildMoveBroadcast,
     learnMoveToStore
@@ -208,7 +209,7 @@ export function MoveDetailModal({ moveName, onClose }: MoveDetailModalProps) {
     // Derived formatting
     const typeColor = move ? allTypeColors[move.type] || 'var(--primary)' : 'var(--primary)';
     const accStr = move ? formatAccuracy(move.accuracy1, move.accuracy2) : 'None';
-    const dmgStr = move ? formatDamage(move.damage1, move.damage2, move.power) : '-';
+    const dmgStr = move ? formatDamage(move.damage1, move.damage2, move.power, move.category) : '-';
 
     const activeAttributes = move?.attributes
         ? Object.entries(move.attributes)
@@ -218,13 +219,7 @@ export function MoveDetailModal({ moveName, onClose }: MoveDetailModalProps) {
               )
         : [];
 
-    const powerBadgeLabel = move
-        ? move.category === 'Status' || String(move.power) === '0'
-            ? 'Support'
-            : String(move.power).toLowerCase().includes('var')
-              ? 'Variable'
-              : `Power ${move.power}`
-        : '';
+    const powerBadgeLabel = move ? formatMovePowerBadge(move.power, move.category) : '';
 
     return (
         <div className="move-detail-modal__overlay" onClick={onClose} role="dialog" aria-modal="true">

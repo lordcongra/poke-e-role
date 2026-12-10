@@ -9,6 +9,7 @@ import { TagPillList } from '../../ui/TagPillList';
 import { extractMoveTags } from '../items/tagBuilder/tagBuilderLogic';
 import { broadcastInfo } from '../../../utils/combat/diceRoller';
 import { isCopyMove } from '../../../utils/combat/copyMoveUtils';
+import { formatMovePowerBadge, isVariableMovePower } from './moveLookupUtils';
 import './MoveEditModal.css';
 
 interface MoveEditModalProps {
@@ -54,12 +55,7 @@ export function MoveEditModal({ moveId, onClose }: MoveEditModalProps) {
         setTimeout(() => setIsBroadcasted(false), 2000);
     };
 
-    const powerBadgeLabel =
-        move.category === 'Status' || String(move.power) === '0'
-            ? 'Support'
-            : String(move.power).toLowerCase().includes('var')
-              ? 'Variable'
-              : `Power ${move.power}`;
+    const powerBadgeLabel = formatMovePowerBadge(move.power, move.category);
 
     const isCopyAcc =
         isCopyMove(move) &&
@@ -75,8 +71,9 @@ export function MoveEditModal({ moveId, onClose }: MoveEditModalProps) {
             : acc1Label === 'NONE'
               ? acc2Label
               : `${acc1Label} + ${acc2Label}`;
+    const powerDisplay = isVariableMovePower(move.power, move.category) ? 'Variable' : move.power;
     const dmgStr =
-        move.category === 'Status' ? '-' : `${move.dmg1 ? move.dmg1.toUpperCase() + ' + ' : ''}${move.power}`;
+        move.category === 'Status' ? '-' : `${move.dmg1 ? move.dmg1.toUpperCase() + ' + ' : ''}${powerDisplay}`;
     const modalContent = (
         <div
             className="move-edit-modal__overlay"

@@ -329,7 +329,12 @@ export const createMovesSlice: StateCreator<CharacterState, [['zustand/devtools'
                         acc1: isResolvedDualScale ? m.acc1 : acc1Opts[0] || 'none',
                         acc2: isResolvedDualScale ? m.acc2 : acc2Opts[0] || 'none',
                         dmg1: isResolvedDualScale ? m.dmg1 : dmg1Opts[0] === 'none' ? '' : dmg1Opts[0] || '',
-                        power: data.Power !== undefined && data.Power !== '' ? Number(data.Power) : m.power,
+                        power:
+                            data.Power !== undefined && data.Power !== ''
+                                ? Number.isFinite(Number(data.Power))
+                                    ? Number(data.Power)
+                                    : 0
+                                : m.power,
                         desc: finalDesc,
                         marker: m.marker || '',
                         dualScaleSelected: isResolvedDualScale,

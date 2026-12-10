@@ -14,14 +14,49 @@ export function formatAttributeName(rawKey: string): string {
 }
 
 /**
+ * Determine whether a move's power is variable (e.g., "X", "Variable", "Varies", NaN, or 0 for non-Status moves).
+ */
+export function isVariableMovePower(power: number | string | undefined, category?: string): boolean {
+    if (category === 'Status') return false;
+    if (power === undefined) return false;
+
+    if (typeof power === 'number') {
+        return !Number.isFinite(power) || power === 0;
+    }
+
+    const trimmed = power.trim().toLowerCase();
+    if (trimmed === '' || trimmed === 'support') return false;
+    if (trimmed === 'x' || trimmed === 'varies' || trimmed.includes('var')) return true;
+
+    const numeric = Number(trimmed);
+    return !Number.isFinite(numeric) || numeric === 0;
+}
+
+/**
+ * Format the power badge label for a move ("Support", "Variable", or "Power N").
+ */
+export function formatMovePowerBadge(power: number | string | undefined, category?: string): string {
+    const normalized = String(power ?? '')
+        .trim()
+        .toLowerCase();
+    if (category === 'Status' || normalized === 'support') {
+        return 'Support';
+    }
+    if (isVariableMovePower(power, category)) {
+        return 'Variable';
+    }
+    return `Power ${power}`;
+}
+
+/**
  * Check if a move matches the active power filter selection.
  */
 export function matchesPowerFilter(power: number | string, category: string, selectedPowers: string[]): boolean {
     if (selectedPowers.length === 0) return true;
 
-    const powerStr = String(power).toLowerCase();
+    const powerStr = String(power).trim().toLowerCase();
     const isStatus = category === 'Status' || powerStr === 'support';
-    const isVariable = powerStr.includes('var') || (power === 0 && category !== 'Status');
+    const isVariable = isVariableMovePower(power, category);
 
     if (selectedPowers.includes('support') && isStatus) {
         return true;
@@ -69,10 +104,16 @@ export function formatAccuracy(acc1?: string, acc2?: string): string {
 /**
  * Format Damage string from Damage1, Damage2, and Power.
  */
-export function formatDamage(dmg1?: string, dmg2?: string, power?: number | string): string {
+export function formatDamage(dmg1?: string, dmg2?: string, power?: number | string, category?: string): string {
     const s1 = formatStatName(dmg1);
     const s2 = formatStatName(dmg2);
-    const hasPower = power !== undefined && power !== 0 && String(power).trim() !== '' && String(power).trim() !== '0';
+    const isVariable = isVariableMovePower(power, category);
+    const hasPower =
+        !isVariable &&
+        power !== undefined &&
+        power !== 0 &&
+        String(power).trim() !== '' &&
+        String(power).trim() !== '0';
 
     let statPart = '';
     if (s1 && s2 && s2 !== 'None') {
@@ -99,7 +140,11 @@ export function formatDamage(dmg1?: string, dmg2?: string, power?: number | stri
         statPart = s2;
     }
 
-    if (!statPart) return hasPower ? `+${power}` : '-';
+    if (!statPart) {
+        if (isVariable) return 'Variable';
+        return hasPower ? `+${power}` : '-';
+    }
+    if (isVariable) return `${statPart} + Variable`;
     return hasPower ? `${statPart} + ${power}` : statPart;
 }
 
@@ -108,12 +153,15 @@ export function formatDamage(dmg1?: string, dmg2?: string, power?: number | stri
  */
 export function buildMoveDiscordMarkdown(move: MoveLookupEntry): string {
     const accStr = formatAccuracy(move.accuracy1, move.accuracy2);
-    const dmgStr = formatDamage(move.damage1, move.damage2, move.power);
+    const dmgStr = formatDamage(move.damage1, move.damage2, move.power, move.category);
 
     const powerLabel =
-        move.category === 'Status' || String(move.power) === '0'
+        move.category === 'Status' ||
+        String(move.power ?? '')
+            .trim()
+            .toLowerCase() === 'support'
             ? 'Support'
-            : String(move.power).toLowerCase().includes('var')
+            : isVariableMovePower(move.power, move.category)
               ? 'Variable'
               : String(move.power);
 
@@ -150,7 +198,13 @@ export function buildMoveDiscordMarkdown(move: MoveLookupEntry): string {
  */
 export function buildMoveBroadcast(move: MoveLookupEntry): { title: string; desc: string } {
     const accStr = formatAccuracy(move.accuracy1, move.accuracy2);
-    const dmgStr = formatDamage(move.damage1, move.damage2, move.power);
+    const dmgStr = formatDamage(move.damage1, move.damage2, move.power, move.category);
+    const powerText =
+        move.category === 'Status'
+            ? 'Support'
+            : isVariableMovePower(move.power, move.category)
+              ? 'Variable'
+              : String(move.power);
 
     const activeAttrs = move.attributes
         ? Object.entries(move.attributes)
@@ -163,7 +217,7 @@ export function buildMoveBroadcast(move: MoveLookupEntry): { title: string; desc
 
     return {
         title: `${move.name} (${move.type} / ${move.category})`,
-        desc: `Power: ${move.power} | Acc: ${accStr} | Dmg: ${dmgStr} | Target: ${move.target || 'None'}${attrSnippet}\n${move.effect || move.description || ''}`
+        desc: `Power: ${powerText} | Acc: ${accStr} | Dmg: ${dmgStr} | Target: ${move.target || 'None'}${attrSnippet}\n${move.effect || move.description || ''}`
     };
 }
 

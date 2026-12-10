@@ -14,7 +14,7 @@ import {
     Loader2
 } from 'lucide-react';
 import type { MoveLookupCardProps } from './moveLookupTypes';
-import { formatAccuracy, formatDamage, formatAttributeName } from './moveLookupUtils';
+import { formatAccuracy, formatDamage, formatAttributeName, formatMovePowerBadge } from './moveLookupUtils';
 
 export function MoveLookupCard({
     move: m,
@@ -42,7 +42,7 @@ export function MoveLookupCard({
     };
 
     const accStr = formatAccuracy(m.accuracy1, m.accuracy2);
-    const dmgStr = formatDamage(m.damage1, m.damage2, m.power);
+    const dmgStr = formatDamage(m.damage1, m.damage2, m.power, m.category);
 
     // Extract active attributes
     const activeAttributes = m.attributes
@@ -53,12 +53,7 @@ export function MoveLookupCard({
               )
         : [];
 
-    const powerBadgeLabel =
-        m.category === 'Status' || String(m.power) === '0'
-            ? 'Support'
-            : String(m.power).toLowerCase().includes('var')
-              ? 'Variable'
-              : `Power ${m.power}`;
+    const powerBadgeLabel = formatMovePowerBadge(m.power, m.category);
 
     return (
         <div
