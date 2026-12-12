@@ -257,6 +257,16 @@ export function GeneratorModal({ onClose }: { onClose: () => void }) {
     }
 
     const showPrivacySection = isStandaloneMode || role === 'GM';
+    const isMissingCriteria =
+        !activeConfig.randomizeSpecies &&
+        !currentSpecies.trim() &&
+        !activeConfig.selectedBiome &&
+        !(
+            activeConfig.typeSpecialtyMode &&
+            activeConfig.typeSpecialtyMode !== 'any' &&
+            (activeConfig.typeSpecialtyMode !== 'manual' ||
+                (activeConfig.manualTypes && activeConfig.manualTypes.length > 0))
+        );
 
     return (
         <div className="generator-modal__overlay">
@@ -348,17 +358,11 @@ export function GeneratorModal({ onClose }: { onClose: () => void }) {
                     <button
                         type="button"
                         onClick={handleGenerate}
-                        disabled={
-                            isGenerating ||
-                            (!activeConfig.randomizeSpecies &&
-                                !currentSpecies.trim() &&
-                                !activeConfig.selectedBiome &&
-                                !(
-                                    activeConfig.typeSpecialtyMode &&
-                                    activeConfig.typeSpecialtyMode !== 'any' &&
-                                    (activeConfig.typeSpecialtyMode !== 'manual' ||
-                                        (activeConfig.manualTypes && activeConfig.manualTypes.length > 0))
-                                ))
+                        disabled={isGenerating || isMissingCriteria}
+                        title={
+                            isMissingCriteria
+                                ? 'Select a Species or enable Randomize / Biome / Type Drafting to generate'
+                                : undefined
                         }
                         className={`action-button ${isStandaloneMode && destination === 'new' ? 'action-button--theme' : 'action-button--red'} generator-modal__btn`}
                     >

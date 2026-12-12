@@ -326,8 +326,13 @@ body {
     justify-content: center;
     gap: 6px;
 }
-.action-button:hover {
+.action-button:hover:not(:disabled) {
     filter: brightness(1.15);
+}
+.action-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    filter: none;
 }
 
 .action-button--theme,
@@ -351,7 +356,7 @@ body {
 .action-button--red {
     background: var(--semantic-danger);
 }
-.action-button--red:hover {
+.action-button--red:hover:not(:disabled) {
     background: var(--semantic-danger-hover);
 }
 
