@@ -7,7 +7,7 @@
     "Accuracy1": "Dexterity",
     "Accuracy2": "Brawl",
     "Target": "Foe",
-    "Effect": "Single Target. Roll 1 Chance Die to inflict 1st Degree Burn on the Target.",
+    "Effect": "Single Target. Roll 1 Chance Die to inflict a 1st Degree Burn on the Target.",
     "Description": "The user surrounds themselves with fire, then curls into a ball and runs over the target in a fiery spin.",
     "_id": "flame-wheel",
     "Attributes": {},

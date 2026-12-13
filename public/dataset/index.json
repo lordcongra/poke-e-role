@@ -10983,12 +10983,6 @@
                     "weight": 5
                 },
                 {
-                    "name": "Skull Bash",
-                    "type": "Normal",
-                    "path": "/dataset/moves/highPower/power_5/Skull Bash.json",
-                    "weight": 5
-                },
-                {
                     "name": "Steel Roller",
                     "type": "Steel",
                     "path": "/dataset/moves/highPower/power_5/Steel Roller.json",
@@ -11276,6 +11270,12 @@
                     "name": "Shell Trap",
                     "type": "Fire",
                     "path": "/dataset/moves/highPower/power_6/Shell Trap.json",
+                    "weight": 5
+                },
+                {
+                    "name": "Skull Bash",
+                    "type": "Normal",
+                    "path": "/dataset/moves/highPower/power_6/Skull Bash.json",
                     "weight": 5
                 },
                 {

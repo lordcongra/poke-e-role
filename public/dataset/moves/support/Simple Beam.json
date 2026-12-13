@@ -7,8 +7,8 @@
     "Accuracy1": "Insight",
     "Accuracy2": "Channel",
     "Target": "Foe",
-    "Effect": "Single Target. Change the Target's Ability to \"Simple\". Whole Scene Duration. This effect does not end by switching out the affected Pokemon.",
-    "Description": "A weak mental beam that doesn’t hurt or confuse the target but it does change their view of life as they start to take a simpler approach to things.",
+    "Effect": "Single Target. Change the Target's Ability to \"Simple\". Whole Scene Duration. This effect does not end by switching out the affected Pokémon.",
+    "Description": "A weak mental beam that doesn't hurt or confuse the target but it does change their view of life as they start to take a simpler approach to things.",
     "_id": "simple-beam",
     "Attributes": {
         "Duration": "wholeScene",

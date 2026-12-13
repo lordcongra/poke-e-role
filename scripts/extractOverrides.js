@@ -121,6 +121,15 @@ export function extractOverrides() {
                         const existingOverrideData = JSON.parse(fs.readFileSync(destPath, 'utf-8'));
                         if (isDeepEqual(localData, existingOverrideData)) {
                             isNewOrChanged = false;
+                        } else {
+                            const localMtime = fs.statSync(localFilePath).mtimeMs;
+                            const overrideMtime = fs.statSync(destPath).mtimeMs;
+                            if (overrideMtime > localMtime) {
+                                isNewOrChanged = false;
+                                console.log(
+                                    `  ⏭️ Kept newer override [${cat.name}]: ${fileName} (override is newer than dataset)`
+                                );
+                            }
                         }
                     } catch {
                         isNewOrChanged = true;

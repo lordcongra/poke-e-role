@@ -7,8 +7,8 @@
     "Accuracy1": "Insight",
     "Accuracy2": "Channel",
     "Target": "Foe",
-    "Effect": "Single Target. Never Miss. Reset all Increased or Reduced Attributes on the Foe.",
-    "Description": "The user shoots a blast of venomous pins that inject venom into the foe, this venom is especially potent against those already compromised.",
+    "Effect": "Single Target. Never Miss. Reset all Increased or Reduced Attributes/Traits on the Foe.",
+    "Description": "Sterilizing gas is directed at the target to eliminate all bacteria and impurities from it. Even with its beneficial effects, it shouldn't be inhaled directly.",
     "_id": "clear-smog",
     "Attributes": {
         "NeverMiss": true
