@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Loader2, Sparkles, X } from 'lucide-react';
 import type { PokemonLookupEntry, MoveLookupEntry, PokemonApiResponse } from '@/utils/api/apiTypes';
 import type { CustomPokemon } from '@/store/storeTypes';
@@ -53,44 +53,55 @@ export function LookupCompareGrid(props: LookupCompareGridProps) {
         Record<string, { effect?: string; description?: string }>
     >({});
     const [loadingAbilities, setLoadingAbilities] = useState<Record<string, boolean>>({});
+    const isMountedRef = useRef(true);
+    const inFlightPokemonRef = useRef<Set<string>>(new Set());
+    const inFlightAbilityRef = useRef<Set<string>>(new Set());
+
+    useEffect(() => {
+        isMountedRef.current = true;
+        return () => {
+            isMountedRef.current = false;
+        };
+    }, []);
 
     // Auto-fetch missing Pokémon fullData when comparing Pokémon
     useEffect(() => {
         if (props.mode !== 'pokemon') return;
-        let isMounted = true;
 
         props.items.forEach((p) => {
-            if (props.fullDataCache[p.name] || localPokemonCache[p.name] || loadingPokemon[p.name]) {
+            if (props.fullDataCache[p.name] || localPokemonCache[p.name] || inFlightPokemonRef.current.has(p.name)) {
                 return;
             }
+            inFlightPokemonRef.current.add(p.name);
             setLoadingPokemon((prev) => ({ ...prev, [p.name]: true }));
             fetchPokemonData(p.name)
                 .then((data) => {
-                    if (!isMounted || !data) return;
+                    if (!isMountedRef.current || !data) return;
                     setLocalPokemonCache((prev) => ({ ...prev, [p.name]: data }));
                 })
                 .catch((err) => {
                     console.warn(`[LookupCompareGrid] Failed to fetch Pokémon data for ${p.name}:`, err);
                 })
                 .finally(() => {
-                    if (isMounted) {
+                    inFlightPokemonRef.current.delete(p.name);
+                    if (isMountedRef.current) {
                         setLoadingPokemon((prev) => ({ ...prev, [p.name]: false }));
                     }
                 });
         });
-
-        return () => {
-            isMounted = false;
-        };
-    }, [props, localPokemonCache, loadingPokemon]);
+    }, [props, localPokemonCache]);
 
     // Auto-fetch missing Ability details when comparing Abilities
     useEffect(() => {
         if (props.mode !== 'abilities') return;
-        let isMounted = true;
 
         props.items.forEach((ab) => {
-            if (ab.effect || ab.description || localAbilityDetails[ab.name] || loadingAbilities[ab.name]) {
+            if (
+                ab.effect ||
+                ab.description ||
+                localAbilityDetails[ab.name] ||
+                inFlightAbilityRef.current.has(ab.name)
+            ) {
                 return;
             }
             const clean = ab.name.trim().toLowerCase();
@@ -103,10 +114,11 @@ export function LookupCompareGrid(props: LookupCompareGridProps) {
                 return;
             }
 
+            inFlightAbilityRef.current.add(ab.name);
             setLoadingAbilities((prev) => ({ ...prev, [ab.name]: true }));
             fetchAbilityData(ab.name)
                 .then((data) => {
-                    if (!isMounted) return;
+                    if (!isMountedRef.current) return;
                     const safeData = data as Record<string, unknown> | null;
                     setLocalAbilityDetails((prev) => ({
                         ...prev,
@@ -120,16 +132,13 @@ export function LookupCompareGrid(props: LookupCompareGridProps) {
                     console.warn(`[LookupCompareGrid] Failed to fetch ability details for ${ab.name}:`, err);
                 })
                 .finally(() => {
-                    if (isMounted) {
+                    inFlightAbilityRef.current.delete(ab.name);
+                    if (isMountedRef.current) {
                         setLoadingAbilities((prev) => ({ ...prev, [ab.name]: false }));
                     }
                 });
         });
-
-        return () => {
-            isMounted = false;
-        };
-    }, [props, roomCustomAbilities, localAbilityDetails, loadingAbilities]);
+    }, [props, roomCustomAbilities, localAbilityDetails]);
 
     if (props.mode === 'pokemon') {
         return (
