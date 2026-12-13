@@ -7,7 +7,7 @@
     "Accuracy1": "Insight",
     "Accuracy2": "Channel",
     "Target": "Self",
-    "Effect": "Target Self. Increase by 1 the User's Special and Sp. Defense.",
+    "Effect": "Target Self. Increase by 1 the User's Strength and Sp. Defense.",
     "Description": "Through meditation the Pokémon brings forward their mind’s strength into their body.",
     "_id": "meditate",
     "Attributes": {},

@@ -7,8 +7,8 @@
     "Accuracy1": "Insight",
     "Accuracy2": "Channel",
     "Target": "Foe",
-    "Effect": "Single Target. Switch the User's Dexterity with the Target's.",
-    "Description": "This move allows the user to release its power. If the user has any boosts, the damage is increased.",
+    "Effect": "Single Target. Switch the User's Dexterity with the Target's. Whole Scene Duration.",
+    "Description": "With their psychic power, the User makes the Foe perceive events as if they were happening at fast speed or in slow motion, depending on the User's own speed.",
     "_id": "speed-swap",
     "Attributes": {},
     "AddedEffects": {

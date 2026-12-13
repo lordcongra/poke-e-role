@@ -7,7 +7,7 @@
     "Accuracy1": "Will",
     "Accuracy2": "Channel",
     "Target": "Self",
-    "Effect": "Target Self. Increase by 2 the User's lowest Attribute/Trait. If an Attribute/Trait Score is 6 or More, this effect fails. Different Attributes/Traits may be increased this way.",
+    "Effect": "Target Self. Increase by 2 the User's lowest Attribute/Trait. If an Attribute/Trait Score is 6 or more, this effect fails. Different Attributes/Traits may be increased this way.",
     "Description": "The power is inside you. You can feel it in your heart, you can see it in your mind. Believe in yourself and take it!",
     "_id": "mystical-power",
     "Attributes": {},
