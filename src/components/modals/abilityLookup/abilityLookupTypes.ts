@@ -22,6 +22,8 @@ export interface AbilityLookupCardProps {
     pokemonHolders: AbilityPokemonHolder[];
     copiedDiscord: boolean;
     copiedLink: boolean;
+    isPinned?: boolean;
+    onTogglePin?: (ability: AbilityItem) => void;
     onToggleExpand: (abilityName: string) => void;
     onCopyDiscord: (ability: AbilityItem) => void;
     onCopyCardLink: (abilityName: string) => void;
@@ -47,4 +49,9 @@ export interface AbilityLookupTabProps {
     initialAbilityName?: string;
     onSelectPokemon?: (pokemonName: string) => void;
     onFilterPokemonByAbility?: (abilityName: string) => void;
+    pinnedAbilities?: AbilityItem[];
+    isPinnedAbility?: (name: string) => boolean;
+    onTogglePinAbility?: (ability: AbilityItem) => void;
+    onRemovePinAbility?: (name: string) => void;
+    onClearPinsAbilities?: () => void;
 }

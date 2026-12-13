@@ -23,6 +23,8 @@ export interface MoveLookupCardProps {
     learnedBy: LearnedByPokemon[];
     copiedDiscord: boolean;
     copiedLink: boolean;
+    isPinned?: boolean;
+    onTogglePin?: (move: MoveLookupEntry) => void;
     onToggleExpand: (name: string) => void;
     onCopyDiscord: (move: MoveLookupEntry) => void;
     onCopyCardLink: (name: string) => void;

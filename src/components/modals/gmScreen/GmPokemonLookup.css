@@ -923,3 +923,207 @@
     font-size: 0.72rem;
     opacity: 0.8;
 }
+
+/* ==========================================================================
+   Pin & Compare Tray + Grid
+   ========================================================================== */
+
+.gm-lookup-pinned {
+    background: var(--panel-bg);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.gm-lookup-pinned .sheet-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--panel-alt);
+    border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.gm-lookup-pinned .panel-content-wrapper {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gm-lookup-pinned__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.gm-lookup-pinned__count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.gm-lookup-pinned__header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gm-lookup-pinned__mode-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.gm-lookup-pinned__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.gm-lookup-pinned__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+    color: var(--text-main);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.gm-lookup-pinned__pill-name {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gm-lookup-pinned__pill-remove {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border-radius: 50%;
+    transition:
+        color 0.15s ease,
+        background 0.15s ease;
+}
+
+.gm-lookup-pinned__pill-remove:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.gm-lookup-pinned__body {
+    width: 100%;
+    min-width: 0;
+}
+
+/* --- Side-by-Side Compare Grid --- */
+.gm-lookup-compare__scroll {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.gm-lookup-compare__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(240px, 1fr);
+    gap: 12px;
+    align-items: stretch;
+}
+
+.gm-lookup-compare__col {
+    background: var(--bg);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.gm-lookup-compare__col-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.gm-lookup-compare__col-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.gm-lookup-compare__col-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+    overflow-wrap: break-word;
+}
+
+.gm-lookup-compare__row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border-color, rgba(255, 255, 255, 0.08));
+}
+
+.gm-lookup-compare__row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.gm-lookup-compare__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.gm-lookup-compare__stat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.gm-lookup-compare__stat-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+.gm-lookup-compare__prose {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}

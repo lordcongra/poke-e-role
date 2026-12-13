@@ -1,4 +1,17 @@
-import { Check, Copy, Link2, Megaphone, ChevronDown, ChevronUp, Sparkles, Zap, Loader2, FileDown } from 'lucide-react';
+import {
+    Check,
+    Copy,
+    Link2,
+    Megaphone,
+    ChevronDown,
+    ChevronUp,
+    Sparkles,
+    Zap,
+    Loader2,
+    FileDown,
+    Pin,
+    PinOff
+} from 'lucide-react';
 import type { PokemonLookupEntry, PokemonApiResponse } from '../../../utils/api/apiTypes';
 import type { CustomPokemon } from '../../../store/storeTypes';
 import { groupMovesByRank, getPokemonStatLimits } from './pokemonLookupUtils';
@@ -15,6 +28,8 @@ export interface PokemonLookupCardProps {
     appliedAbility: string;
     appliedMove: string;
     moveRank: string;
+    isPinned?: boolean;
+    onTogglePin?: (pokemon: PokemonLookupEntry) => void;
     trainerControls?: React.ReactNode;
     onToggleExpand: (name: string) => void;
     onCopyDiscord: (pokemon: PokemonLookupEntry) => void;
@@ -37,6 +52,8 @@ export function PokemonLookupCard({
     appliedAbility,
     appliedMove,
     moveRank,
+    isPinned = false,
+    onTogglePin,
     trainerControls,
     onToggleExpand,
     onCopyDiscord,
@@ -86,6 +103,18 @@ export function PokemonLookupCard({
 
                 <div className="gm-pokemon-lookup__card-actions">
                     {trainerControls}
+                    {onTogglePin && (
+                        <button
+                            type="button"
+                            className={`action-button ${isPinned ? 'action-button--theme' : 'action-button--dark'}`}
+                            onClick={() => onTogglePin(p)}
+                            aria-pressed={isPinned}
+                            aria-label={isPinned ? `Unpin ${p.name}` : `Pin ${p.name}`}
+                            title={isPinned ? `Unpin ${p.name} from Compare Tray` : `Pin ${p.name} to Compare Tray`}
+                        >
+                            {isPinned ? <PinOff size={14} /> : <Pin size={14} />}
+                        </button>
+                    )}
                     <button
                         type="button"
                         className="action-button action-button--dark"

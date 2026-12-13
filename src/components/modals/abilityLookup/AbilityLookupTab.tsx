@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { Loader2, AlertCircle, Search } from 'lucide-react';
+import { LookupPinnedTray, type CompareViewMode } from '@/components/modals/gmScreen/LookupPinnedTray';
+import { LookupCompareGrid } from '@/components/modals/gmScreen/LookupCompareGrid';
 import { useAbilityLookup } from './useAbilityLookup';
 import { AbilityLookupFilterPanel } from './AbilityLookupFilterPanel';
 import { AbilityLookupCard } from './AbilityLookupCard';
@@ -8,8 +11,14 @@ import './AbilityLookup.css';
 export function AbilityLookupTab({
     initialAbilityName,
     onSelectPokemon,
-    onFilterPokemonByAbility
+    onFilterPokemonByAbility,
+    pinnedAbilities = [],
+    isPinnedAbility,
+    onTogglePinAbility,
+    onRemovePinAbility,
+    onClearPinsAbilities
 }: AbilityLookupTabProps) {
+    const [pinnedViewMode, setPinnedViewMode] = useState<CompareViewMode>('stacked');
     const {
         abilitiesData,
         filteredAbilities,
@@ -77,6 +86,50 @@ export function AbilityLookupTab({
                 onCopyLookupLink={handleCopyLookupLink}
             />
 
+            {pinnedAbilities.length > 0 && onRemovePinAbility && onClearPinsAbilities && (
+                <LookupPinnedTray
+                    title="Pinned Abilities"
+                    pinnedNames={pinnedAbilities.map((a) => a.name)}
+                    viewMode={pinnedViewMode}
+                    onChangeViewMode={setPinnedViewMode}
+                    onRemovePin={onRemovePinAbility}
+                    onClearAll={onClearPinsAbilities}
+                >
+                    {pinnedViewMode === 'compare' ? (
+                        <LookupCompareGrid
+                            mode="abilities"
+                            items={pinnedAbilities}
+                            pokemonHoldersMap={pokemonHoldersMap}
+                            onRemovePin={onRemovePinAbility}
+                        />
+                    ) : (
+                        <div className="gm-pokemon-lookup__results-list">
+                            {pinnedAbilities.map((ability) => {
+                                const holders = pokemonHoldersMap[ability.name.toLowerCase()] || [];
+                                return (
+                                    <AbilityLookupCard
+                                        key={`pinned-ability-${ability.name}`}
+                                        ability={ability}
+                                        isExpanded={expandedAbility === ability.name}
+                                        pokemonHolders={holders}
+                                        copiedDiscord={copiedDiscordName === ability.name}
+                                        copiedLink={copiedCardLink === ability.name}
+                                        isPinned={true}
+                                        onTogglePin={onTogglePinAbility}
+                                        onToggleExpand={handleToggleExpand}
+                                        onCopyDiscord={handleCopyDiscord}
+                                        onCopyCardLink={handleCopyCardLink}
+                                        onBroadcast={handleBroadcast}
+                                        onSelectPokemon={onSelectPokemon}
+                                        onFilterPokemonByAbility={onFilterPokemonByAbility}
+                                    />
+                                );
+                            })}
+                        </div>
+                    )}
+                </LookupPinnedTray>
+            )}
+
             {/* Results Meta Header */}
             {hasActiveFilters && (
                 <div className="gm-pokemon-lookup__results-meta">
@@ -115,6 +168,8 @@ export function AbilityLookupTab({
                                 pokemonHolders={holders}
                                 copiedDiscord={copiedDiscordName === ability.name}
                                 copiedLink={copiedCardLink === ability.name}
+                                isPinned={isPinnedAbility ? isPinnedAbility(ability.name) : false}
+                                onTogglePin={onTogglePinAbility}
                                 onToggleExpand={handleToggleExpand}
                                 onCopyDiscord={handleCopyDiscord}
                                 onCopyCardLink={handleCopyCardLink}

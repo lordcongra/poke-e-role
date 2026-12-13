@@ -3,6 +3,7 @@ import { BookOpen, Swords, Sparkles } from 'lucide-react';
 import { PokemonLookupTab } from '../pokemonLookup/PokemonLookupTab';
 import { MoveLookupTab } from '../moveLookup/MoveLookupTab';
 import { AbilityLookupTab } from '../abilityLookup/AbilityLookupTab';
+import { useLookupPins } from './useLookupPins';
 import './GmPokemonLookup.css';
 
 export function GmPokemonLookup() {
@@ -12,6 +13,7 @@ export function GmPokemonLookup() {
     const [selectedMoveName, setSelectedMoveName] = useState<string | undefined>(undefined);
     const [selectedAbilityFilter, setSelectedAbilityFilter] = useState<string | undefined>(undefined);
     const [selectedAbilityName, setSelectedAbilityName] = useState<string | undefined>(undefined);
+    const pins = useLookupPins();
 
     // Read initial deep link query parameters
     useEffect(() => {
@@ -115,6 +117,11 @@ export function GmPokemonLookup() {
                     initialAbilityFilter={selectedAbilityFilter}
                     onSelectMove={handleSelectMoveFromPokemon}
                     onSelectAbility={handleSelectAbilityFromPokemon}
+                    pinnedPokemon={pins.pinnedPokemon}
+                    isPinnedPokemon={pins.isPinnedPokemon}
+                    onTogglePinPokemon={pins.togglePinPokemon}
+                    onRemovePinPokemon={pins.removePinPokemon}
+                    onClearPinsPokemon={pins.clearPinsPokemon}
                 />
             )}
             {activeSubTab === 'moves' && (
@@ -122,6 +129,11 @@ export function GmPokemonLookup() {
                     initialMoveName={selectedMoveName}
                     onSelectPokemon={handleSelectPokemonFromMove}
                     onFilterPokemonByMove={handleFilterPokemonByMove}
+                    pinnedMoves={pins.pinnedMoves}
+                    isPinnedMove={pins.isPinnedMove}
+                    onTogglePinMove={pins.togglePinMove}
+                    onRemovePinMove={pins.removePinMove}
+                    onClearPinsMoves={pins.clearPinsMoves}
                 />
             )}
             {activeSubTab === 'abilities' && (
@@ -129,6 +141,11 @@ export function GmPokemonLookup() {
                     initialAbilityName={selectedAbilityName}
                     onSelectPokemon={handleSelectPokemonFromAbility}
                     onFilterPokemonByAbility={handleFilterPokemonByAbility}
+                    pinnedAbilities={pins.pinnedAbilities}
+                    isPinnedAbility={pins.isPinnedAbility}
+                    onTogglePinAbility={pins.togglePinAbility}
+                    onRemovePinAbility={pins.removePinAbility}
+                    onClearPinsAbilities={pins.clearPinsAbilities}
                 />
             )}
         </div>

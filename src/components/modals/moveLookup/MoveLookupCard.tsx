@@ -11,7 +11,9 @@ import {
     Swords,
     BookOpen,
     Tag,
-    Loader2
+    Loader2,
+    Pin,
+    PinOff
 } from 'lucide-react';
 import type { MoveLookupCardProps } from './moveLookupTypes';
 import { formatAccuracy, formatDamage, formatAttributeName, formatMovePowerBadge } from './moveLookupUtils';
@@ -23,6 +25,8 @@ export function MoveLookupCard({
     learnedBy,
     copiedDiscord,
     copiedLink,
+    isPinned = false,
+    onTogglePin,
     onToggleExpand,
     onCopyDiscord,
     onCopyCardLink,
@@ -79,6 +83,18 @@ export function MoveLookupCard({
                 </div>
 
                 <div className="gm-pokemon-lookup__card-actions">
+                    {onTogglePin && (
+                        <button
+                            type="button"
+                            className={`action-button ${isPinned ? 'action-button--theme' : 'action-button--dark'}`}
+                            onClick={() => onTogglePin(m)}
+                            aria-pressed={isPinned}
+                            aria-label={isPinned ? `Unpin ${m.name}` : `Pin ${m.name}`}
+                            title={isPinned ? `Unpin ${m.name} from Compare Tray` : `Pin ${m.name} to Compare Tray`}
+                        >
+                            {isPinned ? <PinOff size={14} /> : <Pin size={14} />}
+                        </button>
+                    )}
                     <button
                         type="button"
                         className="action-button action-button--dark"

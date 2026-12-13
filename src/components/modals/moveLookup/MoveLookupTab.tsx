@@ -1,5 +1,8 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Loader2, AlertCircle, Search } from 'lucide-react';
+import type { MoveLookupEntry } from '@/utils/api/apiTypes';
+import { LookupPinnedTray, type CompareViewMode } from '@/components/modals/gmScreen/LookupPinnedTray';
+import { LookupCompareGrid } from '@/components/modals/gmScreen/LookupCompareGrid';
 import { useCharacterStore } from '../../../store/useCharacterStore';
 import { TYPE_COLORS, POKEMON_TYPES } from '../../../data/constants';
 import { isStandaloneMode } from '../../../utils/sync/storageAdapter';
@@ -11,9 +14,24 @@ interface MoveLookupTabProps {
     initialMoveName?: string;
     onSelectPokemon?: (pokemonName: string) => void;
     onFilterPokemonByMove?: (moveName: string) => void;
+    pinnedMoves?: MoveLookupEntry[];
+    isPinnedMove?: (name: string) => boolean;
+    onTogglePinMove?: (move: MoveLookupEntry) => void;
+    onRemovePinMove?: (name: string) => void;
+    onClearPinsMoves?: () => void;
 }
 
-export function MoveLookupTab({ initialMoveName, onSelectPokemon, onFilterPokemonByMove }: MoveLookupTabProps) {
+export function MoveLookupTab({
+    initialMoveName,
+    onSelectPokemon,
+    onFilterPokemonByMove,
+    pinnedMoves = [],
+    isPinnedMove,
+    onTogglePinMove,
+    onRemovePinMove,
+    onClearPinsMoves
+}: MoveLookupTabProps) {
+    const [pinnedViewMode, setPinnedViewMode] = useState<CompareViewMode>('stacked');
     const roomCustomTypes = useCharacterStore((state) => state.roomCustomTypes);
     const role = useCharacterStore((state) => state.role);
 
@@ -114,6 +132,53 @@ export function MoveLookupTab({ initialMoveName, onSelectPokemon, onFilterPokemo
                 onCopyLookupLink={handleCopyLookupLink}
             />
 
+            {pinnedMoves.length > 0 && onRemovePinMove && onClearPinsMoves && (
+                <LookupPinnedTray
+                    title="Pinned Moves"
+                    pinnedNames={pinnedMoves.map((m) => m.name)}
+                    viewMode={pinnedViewMode}
+                    onChangeViewMode={setPinnedViewMode}
+                    onRemovePin={onRemovePinMove}
+                    onClearAll={onClearPinsMoves}
+                >
+                    {pinnedViewMode === 'compare' ? (
+                        <LookupCompareGrid
+                            mode="moves"
+                            items={pinnedMoves}
+                            allTypeColors={allTypeColors}
+                            onRemovePin={onRemovePinMove}
+                        />
+                    ) : (
+                        <div className="gm-pokemon-lookup__results-list">
+                            {pinnedMoves.map((move) => {
+                                const learned = movesLearnedByMap[move.name.toLowerCase()] || [];
+                                return (
+                                    <MoveLookupCard
+                                        key={`pinned-move-${move.name}`}
+                                        move={move}
+                                        isExpanded={expandedMove === move.name}
+                                        allTypeColors={allTypeColors}
+                                        learnedBy={learned}
+                                        copiedDiscord={copiedDiscordName === move.name}
+                                        copiedLink={copiedCardLink === move.name}
+                                        isPinned={true}
+                                        onTogglePin={onTogglePinMove}
+                                        onToggleExpand={handleToggleExpand}
+                                        onCopyDiscord={handleCopyDiscord}
+                                        onCopyCardLink={handleCopyCardLink}
+                                        onBroadcast={handleBroadcast}
+                                        onSelectPokemon={onSelectPokemon}
+                                        onFilterPokemonByMove={onFilterPokemonByMove}
+                                        isLoadingLearnedBy={isLoadingLearnedBy}
+                                        onLoadLearnedBy={loadLearnedByData}
+                                    />
+                                );
+                            })}
+                        </div>
+                    )}
+                </LookupPinnedTray>
+            )}
+
             {/* Results Meta Header */}
             {hasActiveFilters && (
                 <div className="gm-pokemon-lookup__results-meta">
@@ -154,6 +219,8 @@ export function MoveLookupTab({ initialMoveName, onSelectPokemon, onFilterPokemo
                                 learnedBy={learned}
                                 copiedDiscord={copiedDiscordName === move.name}
                                 copiedLink={copiedCardLink === move.name}
+                                isPinned={isPinnedMove ? isPinnedMove(move.name) : false}
+                                onTogglePin={onTogglePinMove}
                                 onToggleExpand={handleToggleExpand}
                                 onCopyDiscord={handleCopyDiscord}
                                 onCopyCardLink={handleCopyCardLink}

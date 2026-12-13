@@ -1,5 +1,17 @@
 import { useState, useEffect } from 'react';
-import { Check, Copy, Link2, Megaphone, ChevronDown, ChevronUp, Search, BookOpen, Loader2 } from 'lucide-react';
+import {
+    Check,
+    Copy,
+    Link2,
+    Megaphone,
+    ChevronDown,
+    ChevronUp,
+    Search,
+    BookOpen,
+    Loader2,
+    Pin,
+    PinOff
+} from 'lucide-react';
 import { useCharacterStore } from '../../../store/useCharacterStore';
 import { fetchAbilityData } from '../../../utils/api/api';
 import type { AbilityLookupCardProps, AbilityItem } from './abilityLookupTypes';
@@ -10,6 +22,8 @@ export function AbilityLookupCard({
     pokemonHolders,
     copiedDiscord,
     copiedLink,
+    isPinned = false,
+    onTogglePin,
     onToggleExpand,
     onCopyDiscord,
     onCopyCardLink,
@@ -81,6 +95,22 @@ export function AbilityLookupCard({
                 </div>
 
                 <div className="gm-pokemon-lookup__card-actions">
+                    {onTogglePin && (
+                        <button
+                            type="button"
+                            className={`action-button ${isPinned ? 'action-button--theme' : 'action-button--dark'}`}
+                            onClick={() => onTogglePin(activeAbilityItem)}
+                            aria-pressed={isPinned}
+                            aria-label={isPinned ? `Unpin ${ability.name}` : `Pin ${ability.name}`}
+                            title={
+                                isPinned
+                                    ? `Unpin ${ability.name} from Compare Tray`
+                                    : `Pin ${ability.name} to Compare Tray`
+                            }
+                        >
+                            {isPinned ? <PinOff size={14} /> : <Pin size={14} />}
+                        </button>
+                    )}
                     <button
                         type="button"
                         className="action-button action-button--dark"
