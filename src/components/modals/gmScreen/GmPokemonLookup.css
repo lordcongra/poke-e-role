@@ -1127,3 +1127,100 @@
     line-height: 1.4;
     overflow-wrap: break-word;
 }
+
+.gm-lookup-compare__pokemon-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.gm-lookup-compare__learnset-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    border-radius: 6px;
+}
+
+.gm-lookup-compare__rank-select {
+    background: var(--bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.15));
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 0.78rem;
+}
+
+.gm-lookup-compare__rank-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.gm-lookup-compare__search-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 1 1 160px;
+    min-width: 140px;
+    max-width: 240px;
+}
+
+.gm-lookup-compare__search-icon {
+    position: absolute;
+    left: 8px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.gm-lookup-compare__search-input {
+    width: 100%;
+    background: var(--bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.15));
+    border-radius: 4px;
+    padding: 5px 24px 5px 26px;
+    font-size: 0.78rem;
+}
+
+.gm-lookup-compare__search-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.gm-lookup-compare__search-clear {
+    position: absolute;
+    right: 6px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+}
+
+.gm-lookup-compare__search-clear:hover {
+    color: var(--text-main);
+}
+
+.gm-lookup-compare__learnset-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.gm-lookup-compare__learnset-scroll {
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-top: 4px;
+}
+
+.gm-lookup-compare__rank-group {
+    padding: 6px 8px;
+}

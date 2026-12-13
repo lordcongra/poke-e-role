@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Search, Loader2, AlertCircle, XCircle } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { Search, Loader2, AlertCircle, XCircle, ChevronsDownUp, ChevronsUpDown } from 'lucide-react';
 import type { PokemonLookupEntry } from '@/utils/api/apiTypes';
 import { LookupPinnedTray, type CompareViewMode } from '@/components/modals/gmScreen/LookupPinnedTray';
 import { LookupCompareGrid } from '@/components/modals/gmScreen/LookupCompareGrid';
@@ -36,6 +36,7 @@ export function PokemonLookupTab({
     onClearPinsPokemon
 }: PokemonLookupTabProps) {
     const [pinnedViewMode, setPinnedViewMode] = useState<CompareViewMode>('stacked');
+    const [expandedPinned, setExpandedPinned] = useState<Record<string, boolean>>({});
     const roomCustomTypes = useCharacterStore((state) => state.roomCustomTypes);
     const role = useCharacterStore((state) => state.role);
 
@@ -54,7 +55,8 @@ export function PokemonLookupTab({
         setDisplayLimit,
         expandedPokemon,
         fullDataCache,
-        loadingDetails,
+        loadingDetailsMap,
+        ensureFullData,
         copiedName,
         copiedLookupLink,
         copiedCardLink,
@@ -99,6 +101,37 @@ export function PokemonLookupTab({
         handleCopyCardLink,
         handleOpenTooltip
     } = usePokemonLookup(initialPokemonName, initialMoveFilter, initialAbilityFilter);
+
+    const handleTogglePinnedExpand = useCallback(
+        (pokemonName: string) => {
+            setExpandedPinned((prev) => {
+                const nextExpanded = !prev[pokemonName];
+                if (nextExpanded) {
+                    void ensureFullData(pokemonName);
+                }
+                return { ...prev, [pokemonName]: nextExpanded };
+            });
+        },
+        [ensureFullData]
+    );
+
+    const allPinnedExpanded = useMemo(
+        () => pinnedPokemon.length > 0 && pinnedPokemon.every((p) => Boolean(expandedPinned[p.name])),
+        [pinnedPokemon, expandedPinned]
+    );
+
+    const handleToggleAllPinned = useCallback(() => {
+        if (allPinnedExpanded) {
+            setExpandedPinned({});
+            return;
+        }
+        const next: Record<string, boolean> = {};
+        pinnedPokemon.forEach((p) => {
+            next[p.name] = true;
+            void ensureFullData(p.name);
+        });
+        setExpandedPinned(next);
+    }, [allPinnedExpanded, pinnedPokemon, ensureFullData]);
 
     if (isLoading) {
         return (
@@ -170,6 +203,19 @@ export function PokemonLookupTab({
                     onChangeViewMode={setPinnedViewMode}
                     onRemovePin={onRemovePinPokemon}
                     onClearAll={onClearPinsPokemon}
+                    headerExtra={
+                        pinnedViewMode === 'stacked' ? (
+                            <button
+                                type="button"
+                                className="action-button action-button--dark"
+                                onClick={handleToggleAllPinned}
+                                title={allPinnedExpanded ? 'Collapse all pinned Pokémon' : 'Expand all pinned Pokémon'}
+                            >
+                                {allPinnedExpanded ? <ChevronsDownUp size={14} /> : <ChevronsUpDown size={14} />}
+                                {allPinnedExpanded ? 'Collapse All' : 'Expand All'}
+                            </button>
+                        ) : undefined
+                    }
                 >
                     {pinnedViewMode === 'compare' ? (
                         <LookupCompareGrid
@@ -178,6 +224,7 @@ export function PokemonLookupTab({
                             allTypeColors={allTypeColors}
                             fullDataCache={fullDataCache}
                             onRemovePin={onRemovePinPokemon}
+                            onSelectMove={onSelectMove}
                         />
                     ) : (
                         <div className="gm-pokemon-lookup__results-list">
@@ -185,9 +232,9 @@ export function PokemonLookupTab({
                                 <PokemonLookupCard
                                     key={`pinned-poke-${p.name}`}
                                     pokemon={p}
-                                    isExpanded={expandedPokemon === p.name}
+                                    isExpanded={Boolean(expandedPinned[p.name])}
                                     fullData={fullDataCache[p.name]}
-                                    isLoadingFull={loadingDetails === p.name}
+                                    isLoadingFull={Boolean(loadingDetailsMap[p.name])}
                                     copiedName={copiedName}
                                     copiedCardLink={copiedCardLink}
                                     allTypeColors={allTypeColors}
@@ -196,7 +243,7 @@ export function PokemonLookupTab({
                                     moveRank={moveRank}
                                     isPinned={true}
                                     onTogglePin={onTogglePinPokemon}
-                                    onToggleExpand={handleToggleExpand}
+                                    onToggleExpand={handleTogglePinnedExpand}
                                     onCopyDiscord={handleCopyDiscord}
                                     onDownloadMarkdown={handleDownloadMarkdown}
                                     onCopyCardLink={handleCopyCardLink}
@@ -246,7 +293,7 @@ export function PokemonLookupTab({
                             pokemon={p}
                             isExpanded={expandedPokemon === p.name}
                             fullData={fullDataCache[p.name]}
-                            isLoadingFull={loadingDetails === p.name}
+                            isLoadingFull={Boolean(loadingDetailsMap[p.name])}
                             copiedName={copiedName}
                             copiedCardLink={copiedCardLink}
                             allTypeColors={allTypeColors}

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Loader2, Sparkles, X } from 'lucide-react';
+import { Loader2, X } from 'lucide-react';
 import type { PokemonLookupEntry, MoveLookupEntry, PokemonApiResponse } from '@/utils/api/apiTypes';
 import type { CustomPokemon } from '@/store/storeTypes';
 import type { AbilityItem, AbilityPokemonHolder } from '@/components/modals/abilityLookup/abilityLookupTypes';
 import { fetchPokemonData, fetchAbilityData } from '@/utils/api/api';
 import { useCharacterStore } from '@/store/useCharacterStore';
-import { getPokemonStatLimits } from '@/components/modals/pokemonLookup/pokemonLookupUtils';
+import { LookupComparePokemon } from '@/components/modals/gmScreen/LookupComparePokemon';
 import {
     formatAccuracy,
     formatDamage,
@@ -20,6 +20,7 @@ export type LookupCompareGridProps =
           allTypeColors: Record<string, string>;
           fullDataCache: Record<string, PokemonApiResponse | CustomPokemon>;
           onRemovePin: (name: string) => void;
+          onSelectMove?: (moveName: string) => void;
       }
     | {
           mode: 'moves';
@@ -33,17 +34,6 @@ export type LookupCompareGridProps =
           pokemonHoldersMap: Record<string, AbilityPokemonHolder[]>;
           onRemovePin: (name: string) => void;
       };
-
-const POKEMON_STAT_ROWS: {
-    key: 'Strength' | 'Dexterity' | 'Vitality' | 'Special' | 'Insight';
-    limitKey: 'maxStrength' | 'maxDexterity' | 'maxVitality' | 'maxSpecial' | 'maxInsight';
-}[] = [
-    { key: 'Strength', limitKey: 'maxStrength' },
-    { key: 'Dexterity', limitKey: 'maxDexterity' },
-    { key: 'Vitality', limitKey: 'maxVitality' },
-    { key: 'Special', limitKey: 'maxSpecial' },
-    { key: 'Insight', limitKey: 'maxInsight' }
-];
 
 export function LookupCompareGrid(props: LookupCompareGridProps) {
     const roomCustomAbilities = useCharacterStore((s) => s.roomCustomAbilities || []);
@@ -142,108 +132,15 @@ export function LookupCompareGrid(props: LookupCompareGridProps) {
 
     if (props.mode === 'pokemon') {
         return (
-            <div className="gm-lookup-compare__scroll">
-                <div className="gm-lookup-compare__grid">
-                    {props.items.map((p) => {
-                        const fullData = props.fullDataCache[p.name] ?? localPokemonCache[p.name];
-                        const isLoading = Boolean(loadingPokemon[p.name]) && !fullData;
-                        const limits = fullData ? getPokemonStatLimits(fullData) : null;
-
-                        return (
-                            <div key={`compare-poke-${p.name}`} className="gm-lookup-compare__col">
-                                <div className="gm-lookup-compare__col-header">
-                                    <div className="gm-lookup-compare__col-title-wrap">
-                                        <span className="gm-pokemon-lookup__card-dex-id">#{p.dexId}</span>
-                                        <span className="gm-lookup-compare__col-title">{p.name}</span>
-                                        {p.isCustom && <span className="gm-pokemon-lookup__custom-tag">Homebrew</span>}
-                                    </div>
-                                    <button
-                                        type="button"
-                                        className="gm-pokemon-lookup__icon-btn"
-                                        onClick={() => props.onRemovePin(p.name)}
-                                        aria-label={`Unpin ${p.name}`}
-                                        title={`Unpin ${p.name}`}
-                                    >
-                                        <X size={14} />
-                                    </button>
-                                </div>
-
-                                <div className="gm-lookup-compare__row">
-                                    <span className="text-label">Types</span>
-                                    <div className="gm-pokemon-lookup__card-types">
-                                        <span
-                                            className="gm-pokemon-lookup__type-badge"
-                                            style={{ backgroundColor: props.allTypeColors[p.type1] || '#888' }}
-                                        >
-                                            {p.type1}
-                                        </span>
-                                        {p.type2 && (
-                                            <span
-                                                className="gm-pokemon-lookup__type-badge"
-                                                style={{ backgroundColor: props.allTypeColors[p.type2] || '#888' }}
-                                            >
-                                                {p.type2}
-                                            </span>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="gm-lookup-compare__row">
-                                    <span className="text-label">Abilities</span>
-                                    <div className="gm-lookup-compare__badges">
-                                        {p.ability1 && (
-                                            <span className="gm-pokemon-lookup__ability-badge">{p.ability1}</span>
-                                        )}
-                                        {p.ability2 && (
-                                            <span className="gm-pokemon-lookup__ability-badge">{p.ability2}</span>
-                                        )}
-                                        {p.hiddenAbility && (
-                                            <span className="gm-pokemon-lookup__ability-badge gm-pokemon-lookup__ability-badge--hidden">
-                                                <Sparkles size={11} /> {p.hiddenAbility}{' '}
-                                                <span className="gm-pokemon-lookup__ha-tag">HA</span>
-                                            </span>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="gm-lookup-compare__row">
-                                    <span className="text-label">Base HP &amp; Stats</span>
-                                    {isLoading ? (
-                                        <span className="text-subtext flex-layout--row-center" style={{ gap: 6 }}>
-                                            <Loader2 size={13} className="animate-spin" /> Loading stats...
-                                        </span>
-                                    ) : fullData && limits ? (
-                                        <div className="gm-lookup-compare__stat-list">
-                                            <div className="gm-lookup-compare__stat-line">
-                                                <span className="text-subtext">Base HP</span>
-                                                <span className="text-value-highlight">{fullData.BaseHP || 0}</span>
-                                            </div>
-                                            {POKEMON_STAT_ROWS.map(({ key, limitKey }) => (
-                                                <div key={key} className="gm-lookup-compare__stat-line">
-                                                    <span className="text-subtext">{key}</span>
-                                                    <span className="text-value-highlight">
-                                                        {fullData[key] || 0}{' '}
-                                                        <span className="gm-pokemon-lookup__stat-limit">
-                                                            / {limits[limitKey]}
-                                                        </span>
-                                                    </span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    ) : (
-                                        <span className="text-subtext">Stats unavailable</span>
-                                    )}
-                                </div>
-
-                                <div className="gm-lookup-compare__row">
-                                    <span className="text-label">Learnset</span>
-                                    <span className="text-value-highlight">{p.moves.length} Moves</span>
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
+            <LookupComparePokemon
+                items={props.items}
+                allTypeColors={props.allTypeColors}
+                fullDataCache={props.fullDataCache}
+                localPokemonCache={localPokemonCache}
+                loadingPokemon={loadingPokemon}
+                onRemovePin={props.onRemovePin}
+                onSelectMove={props.onSelectMove}
+            />
         );
     }
 

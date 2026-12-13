@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import type {
     PokemonLookupEntry,
     AbilitySlotFilter,
@@ -48,7 +48,9 @@ export function usePokemonLookup(
     const [displayLimit, setDisplayLimit] = useState<number>(50);
     const [expandedPokemon, setExpandedPokemon] = useState<string | null>(initialPokemonName || null);
     const [fullDataCache, setFullDataCache] = useState<Record<string, PokemonApiResponse | CustomPokemon>>({});
-    const [loadingDetails, setLoadingDetails] = useState<string | null>(null);
+    const [loadingDetailsMap, setLoadingDetailsMap] = useState<Record<string, boolean>>({});
+    const fullDataCacheRef = useRef<Record<string, PokemonApiResponse | CustomPokemon>>({});
+    const inFlightDetailsRef = useRef<Set<string>>(new Set());
     const [copiedName, setCopiedName] = useState<string | null>(null);
     const [copiedLookupLink, setCopiedLookupLink] = useState<boolean>(false);
     const [copiedCardLink, setCopiedCardLink] = useState<string | null>(null);
@@ -276,6 +278,37 @@ export function usePokemonLookup(
         hasActiveFilters
     ]);
 
+    // Keep ref synced with fullDataCache for concurrent ensureFullData checks
+    useEffect(() => {
+        fullDataCacheRef.current = fullDataCache;
+    }, [fullDataCache]);
+
+    const ensureFullData = useCallback(
+        async (pokemonName: string): Promise<PokemonApiResponse | CustomPokemon | undefined> => {
+            const cached = fullDataCacheRef.current[pokemonName];
+            if (cached) return cached;
+            if (inFlightDetailsRef.current.has(pokemonName)) return undefined;
+
+            inFlightDetailsRef.current.add(pokemonName);
+            setLoadingDetailsMap((prev) => ({ ...prev, [pokemonName]: true }));
+            try {
+                const fullData = await fetchPokemonData(pokemonName);
+                if (fullData) {
+                    fullDataCacheRef.current = { ...fullDataCacheRef.current, [pokemonName]: fullData };
+                    setFullDataCache((prev) => ({ ...prev, [pokemonName]: fullData }));
+                    return fullData;
+                }
+            } catch (err) {
+                console.error(`[usePokemonLookup] Failed to load full details for ${pokemonName}:`, err);
+            } finally {
+                inFlightDetailsRef.current.delete(pokemonName);
+                setLoadingDetailsMap((prev) => ({ ...prev, [pokemonName]: false }));
+            }
+            return undefined;
+        },
+        []
+    );
+
     // Expand & Detail Fetching
     const handleToggleExpand = async (pokemonName: string) => {
         if (expandedPokemon === pokemonName) {
@@ -284,36 +317,11 @@ export function usePokemonLookup(
         }
 
         setExpandedPokemon(pokemonName);
-
-        if (!fullDataCache[pokemonName]) {
-            setLoadingDetails(pokemonName);
-            try {
-                const fullData = await fetchPokemonData(pokemonName);
-                if (fullData) {
-                    setFullDataCache((prev) => ({ ...prev, [pokemonName]: fullData }));
-                }
-            } catch (err) {
-                console.error(`[usePokemonLookup] Failed to load full details for ${pokemonName}:`, err);
-            } finally {
-                setLoadingDetails(null);
-            }
-        }
+        await ensureFullData(pokemonName);
     };
 
     const getOrFetchFullData = async (pokemonName: string) => {
-        let fullData = fullDataCache[pokemonName];
-        if (!fullData) {
-            try {
-                const fetched = await fetchPokemonData(pokemonName);
-                if (fetched) {
-                    fullData = fetched;
-                    setFullDataCache((prev) => ({ ...prev, [pokemonName]: fetched }));
-                }
-            } catch (err) {
-                console.error(`[usePokemonLookup] Failed to fetch full data for ${pokemonName}:`, err);
-            }
-        }
-        return fullData;
+        return (await ensureFullData(pokemonName)) ?? fullDataCacheRef.current[pokemonName];
     };
 
     // Copy Discord
@@ -391,6 +399,11 @@ export function usePokemonLookup(
         setTooltipInfo({ title, desc });
     };
 
+    const loadingDetails = useMemo(
+        () => Object.keys(loadingDetailsMap).find((name) => loadingDetailsMap[name]) ?? null,
+        [loadingDetailsMap]
+    );
+
     return {
         lookupData,
         filteredPokemon,
@@ -401,6 +414,8 @@ export function usePokemonLookup(
         expandedPokemon,
         fullDataCache,
         loadingDetails,
+        loadingDetailsMap,
+        ensureFullData,
         copiedName,
         copiedLookupLink,
         copiedCardLink,

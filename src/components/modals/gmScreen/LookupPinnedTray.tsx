@@ -11,6 +11,7 @@ export interface LookupPinnedTrayProps {
     onChangeViewMode: (mode: CompareViewMode) => void;
     onRemovePin: (name: string) => void;
     onClearAll: () => void;
+    headerExtra?: ReactNode;
     children: ReactNode;
 }
 
@@ -21,6 +22,7 @@ export function LookupPinnedTray({
     onChangeViewMode,
     onRemovePin,
     onClearAll,
+    headerExtra,
     children
 }: LookupPinnedTrayProps) {
     if (pinnedNames.length === 0) {
@@ -37,6 +39,7 @@ export function LookupPinnedTray({
 
     const headerElements = (
         <div className="gm-lookup-pinned__header-actions">
+            {headerExtra}
             <div className="gm-lookup-pinned__mode-toggle" role="group" aria-label="Pinned view mode">
                 <button
                     type="button"
