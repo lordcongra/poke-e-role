@@ -30,7 +30,7 @@ import {
     Compass
 } from 'lucide-react';
 
-export const CURRENT_VERSION = '3.7.9';
+export const CURRENT_VERSION = '3.7.10';
 
 export interface ChangelogHighlight {
     id: string;
@@ -131,6 +131,30 @@ export function getChangelogDiff(lastSeenVersion: string | null): ChangelogDiffR
 }
 
 export const CHANGELOG_DATA: ChangelogEntry[] = [
+    {
+        version: '3.7.10',
+        date: 'December 2026',
+        changes: [
+            <ul
+                key="v3-7-10-list"
+                className="text-subtext"
+                style={{
+                    color: 'var(--text-main)',
+                    paddingLeft: '20px',
+                    marginTop: '6px',
+                    marginBottom: '16px',
+                    fontSize: '0.9em',
+                    lineHeight: '1.5'
+                }}
+            >
+                <li>Battle Bond tracking has been added to the Round Tracker.</li>
+                <li>
+                    Added an update indicator button in the toolbar header so players and GMs can see when a new version
+                    is available. Be sure to have all players in the room update to avoid any syncing issues (if you see the same version number in the "What's New" you should be good).
+                </li>
+            </ul>
+        ]
+    },
     {
         version: '3.7.9',
         date: 'December 2026',

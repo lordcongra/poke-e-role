@@ -16,6 +16,7 @@ import { ToolbarModals, type ActiveModal } from './ToolbarModals';
 import { ToolbarImportModals } from './ToolbarImportModals';
 import { getBattleOrganizerSettings } from '../modals/battleOrganizer/battleOrganizerSettingsHelper';
 import { DiscordIcon } from './DiscordIcon';
+import { UpdatePromptButton } from './UpdatePromptButton';
 
 // Icons
 import {
@@ -471,6 +472,8 @@ export function GlobalToolbar() {
                         <DiscordIcon size={14} color="#5865F2" />
                         <span className="global-toolbar__header-btn-text">Discord</span>
                     </a>
+
+                    <UpdatePromptButton />
 
                     <button
                         type="button"

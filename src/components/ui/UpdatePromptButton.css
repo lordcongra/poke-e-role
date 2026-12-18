@@ -1,0 +1,50 @@
+.update-prompt-btn {
+    background-color: color-mix(in srgb, var(--primary) 16%, var(--row-odd));
+    border: 1px solid var(--primary);
+    color: var(--text-main);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    height: 28px;
+    box-sizing: border-box;
+}
+
+.update-prompt-btn:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--primary) 26%, var(--row-odd));
+    border-color: var(--secondary);
+}
+
+.update-prompt-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.update-prompt-btn__spinner {
+    animation: update-prompt-spin 0.9s linear infinite;
+}
+
+@keyframes update-prompt-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 720px) {
+    .update-prompt-btn {
+        width: 30px;
+        height: 28px;
+        padding: 0;
+        justify-content: center;
+    }
+}
