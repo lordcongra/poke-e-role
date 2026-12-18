@@ -110,7 +110,10 @@ export function BattleBondEntryRow({
                 </div>
 
                 <div className="battle-bond-entry__actions">
-                    <label className="battle-bond-entry__used-label" title="Once per battle (resets on Rest)">
+                    <label
+                        className="battle-bond-entry__used-label"
+                        title="Once per battle (resets manually or on Rest)"
+                    >
                         <input type="checkbox" checked={isUsed} onChange={() => onToggleUsed(entry.id)} />
                         Used
                     </label>
