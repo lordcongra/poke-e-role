@@ -1,10 +1,12 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useCharacterStore } from '../../store/useCharacterStore';
 import { CombatStat, Skill } from '../../types/enums';
 import { rollDicePlus } from '../../utils/combat/combatUtils';
 import { CollapsingSection } from '../ui/CollapsingSection';
 import { NumberSpinner } from '../ui/NumberSpinner';
-import { Dices, XCircle } from 'lucide-react';
+import { Dices, XCircle, AlertTriangle, X } from 'lucide-react';
+import { getUserPreference, setUserPreference } from '@/utils/sync/userPreferences';
+import { BATTLE_BOND_PREF_DISMISS_HOMEBREW_WARN } from '@/utils/combat/battleBondUtils';
 import { ResourceBox } from '../ui/ResourceBox';
 import { TooltipIcon } from '../ui/TooltipIcon';
 import { StatusBox } from '../board/StatusBox';
@@ -90,6 +92,22 @@ export function DerivedBoard() {
     };
 
     const [tooltipInfo, setTooltipInfo] = useState<{ title: string; desc: string } | null>(null);
+    const [dismissedHomebrewWarn, setDismissedHomebrewWarn] = useState(false);
+
+    useEffect(() => {
+        let active = true;
+        getUserPreference<boolean>(BATTLE_BOND_PREF_DISMISS_HOMEBREW_WARN, false).then((val) => {
+            if (active) setDismissedHomebrewWarn(Boolean(val));
+        });
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    const handleDismissHomebrewWarn = () => {
+        setDismissedHomebrewWarn(true);
+        void setUserPreference(BATTLE_BOND_PREF_DISMISS_HOMEBREW_WARN, true);
+    };
 
     const [showAddTempModal, setShowAddTempModal] = useState(false);
     const [newTempHp, setNewTempHp] = useState(0);
@@ -355,33 +373,48 @@ export function DerivedBoard() {
                     </div>
 
                     {mode === 'Pokémon' && (
-                        <div className="derived-board__group-right">
-                            <div className="health-section__box derived-board__box derived-board__box--secondary-border">
-                                <div className="derived-board__box-header theme-header--secondary derived-board__box-header--small">
-                                    HAPPY
+                        <div className="derived-board__group-right-wrap">
+                            <div className="derived-board__group-right">
+                                <div className="health-section__box derived-board__box derived-board__box--secondary-border">
+                                    <div className="derived-board__box-header theme-header--secondary derived-board__box-header--small">
+                                        HAPPY
+                                    </div>
+                                    <div className="derived-board__box-content">
+                                        <NumberSpinner
+                                            value={derived.happy}
+                                            onChange={(value: number) => setDerived('happy', value)}
+                                            min={0}
+                                        />
+                                    </div>
                                 </div>
-                                <div className="derived-board__box-content">
-                                    <NumberSpinner
-                                        value={derived.happy}
-                                        onChange={(value: number) => setDerived('happy', value)}
-                                        min={0}
-                                        max={5}
-                                    />
+                                <div className="health-section__box derived-board__box derived-board__box--secondary-border">
+                                    <div className="derived-board__box-header theme-header--secondary derived-board__box-header--small">
+                                        LOYAL
+                                    </div>
+                                    <div className="derived-board__box-content">
+                                        <NumberSpinner
+                                            value={derived.loyal}
+                                            onChange={(value: number) => setDerived('loyal', value)}
+                                            min={0}
+                                        />
+                                    </div>
                                 </div>
                             </div>
-                            <div className="health-section__box derived-board__box derived-board__box--secondary-border">
-                                <div className="derived-board__box-header theme-header--secondary derived-board__box-header--small">
-                                    LOYAL
+                            {(derived.happy > 5 || derived.loyal > 5) && !dismissedHomebrewWarn && (
+                                <div className="derived-board__homebrew-warning" role="status">
+                                    <AlertTriangle size={12} />
+                                    <span>Happiness/Loyalty above 5 is homebrew.</span>
+                                    <button
+                                        type="button"
+                                        className="derived-board__homebrew-dismiss"
+                                        onClick={handleDismissHomebrewWarn}
+                                        aria-label="Dismiss homebrew warning"
+                                        title="Dismiss"
+                                    >
+                                        <X size={12} />
+                                    </button>
                                 </div>
-                                <div className="derived-board__box-content">
-                                    <NumberSpinner
-                                        value={derived.loyal}
-                                        onChange={(value: number) => setDerived('loyal', value)}
-                                        min={0}
-                                        max={5}
-                                    />
-                                </div>
-                            </div>
+                            )}
                         </div>
                     )}
                 </div>

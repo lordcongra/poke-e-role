@@ -3,6 +3,7 @@ import type { CharacterState, TrackerSlice } from '../storeTypes';
 import { saveToOwlbear } from '../../utils/sync/obr';
 import { parseCombatTags, getAbilityText, calculateMaxHp, calculateMaxWill } from '../../utils/combat/combatUtils';
 import { CombatStat } from '../../types/enums';
+import { createEmptyBattleBondState, normalizeBattleBondState } from '@/utils/combat/battleBondUtils';
 
 export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtools', never]], [], TrackerSlice> = (
     set
@@ -25,7 +26,8 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
         megaCharges: 10,
         bankedAccDice: {},
         boostLevels: {},
-        activeCombatBoost: null
+        activeCombatBoost: null,
+        battleBondData: createEmptyBattleBondState()
     },
 
     addStatus: () =>
@@ -116,10 +118,13 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
             else if (field === 'bankedAccDice') obrKey = 'banked-acc-dice';
             else if (field === 'boostLevels') obrKey = 'boost-levels';
             else if (field === 'activeCombatBoost') obrKey = 'active-combat-boost';
+            else if (field === 'battleBondData') obrKey = 'battle-bond-data';
 
             try {
                 if (field === 'bankedAccDice' || field === 'boostLevels') {
                     saveToOwlbear({ [obrKey]: JSON.stringify(value) });
+                } else if (field === 'battleBondData') {
+                    saveToOwlbear({ [obrKey]: JSON.stringify(normalizeBattleBondState(value)) });
                 } else if (field === 'activeCombatBoost') {
                     saveToOwlbear({ [obrKey]: value ? JSON.stringify(value) : '' });
                 } else {
@@ -249,6 +254,12 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
             let newStats = state.stats;
             let newDerived = state.derived;
 
+            const currentBattleBond = normalizeBattleBondState(state.trackers.battleBondData);
+            const resetBattleBond = {
+                ...currentBattleBond,
+                usedIds: []
+            };
+
             const updatesToSave: Record<string, unknown> = {
                 'hp-curr': targetHpMax,
                 'temporary-hit-points': 0,
@@ -268,6 +279,7 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
                 'banked-acc-dice': '{}',
                 'boost-levels': '{}',
                 'active-combat-boost': '',
+                'battle-bond-data': JSON.stringify(resetBattleBond),
                 'ability-boost-active': false,
                 'ability-boost-level': 0,
                 'ability-target-ids': '',
@@ -360,7 +372,8 @@ export const createTrackerSlice: StateCreator<CharacterState, [['zustand/devtool
                     megaCharges: 10,
                     bankedAccDice: {},
                     boostLevels: {},
-                    activeCombatBoost: null
+                    activeCombatBoost: null,
+                    battleBondData: resetBattleBond
                 },
                 effects: [],
                 moves: newMoves,

@@ -1,3 +1,5 @@
+import type { BattleBondState } from '@/utils/combat/battleBondUtils';
+
 export type Rank = 'Starter' | 'Rookie' | 'Standard' | 'Advanced' | 'Expert' | 'Ace' | 'Master' | 'Champion';
 
 export interface StatData {
@@ -178,6 +180,7 @@ export interface Trackers {
     bankedAccDice: Record<string, number>;
     boostLevels?: Record<string, number>;
     activeCombatBoost?: ActiveCombatBoost | null;
+    battleBondData?: BattleBondState;
 }
 
 export interface ExtraSkill {

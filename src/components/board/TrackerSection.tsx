@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import OBR from '@owlbear-rodeo/sdk';
 import { useCharacterStore } from '../../store/useCharacterStore';
 import { CombatStat, Skill } from '../../types/enums';
@@ -18,7 +18,14 @@ import { TakeChancesModal } from '../modals/combat/TakeChancesModal';
 import { ClashModal } from '../modals/combat/ClashModal';
 import { ManeuversModal } from '../modals/combat/ManeuversModal';
 import { RestModal } from '../modals/combat/RestModal';
-import { Dices, RotateCcw, Swords, Tent, XCircle } from 'lucide-react';
+import { BattleBondModal } from '../modals/combat/BattleBondModal';
+import { Dices, Heart, RotateCcw, Swords, Tent, XCircle } from 'lucide-react';
+import { getUserPreference } from '@/utils/sync/userPreferences';
+import {
+    BATTLE_BOND_PREF_ONLY_WHEN_UNLOCKED,
+    getBattleBondSummary,
+    normalizeBattleBondState
+} from '@/utils/combat/battleBondUtils';
 import { AbilityTrackerControl } from '../abilities/AbilityTrackerControl';
 import { ActiveFieldEffectsRow } from './ActiveFieldEffectsRow';
 import { TrackerBoostsList } from './TrackerBoostsList';
@@ -36,6 +43,9 @@ export function TrackerSection() {
     const clearActiveCombatBoost = useCharacterStore((state) => state.clearActiveCombatBoost);
 
     const activeTransformation = useCharacterStore((state) => state.identity.activeTransformation);
+    const mode = useCharacterStore((state) => state.identity.mode);
+    const happy = useCharacterStore((state) => state.derived.happy);
+    const loyal = useCharacterStore((state) => state.derived.loyal);
     const isMaxed = activeTransformation === 'Dynamax' || activeTransformation === 'Gigantamax';
 
     const painEnabled =
@@ -79,7 +89,19 @@ export function TrackerSection() {
     const [showManeuversModal, setShowManeuversModal] = useState(false);
     const [showClashModal, setShowClashModal] = useState(false);
     const [showRestModal, setShowRestModal] = useState(false);
+    const [showBattleBondModal, setShowBattleBondModal] = useState(false);
+    const [onlyShowBondWhenUnlocked, setOnlyShowBondWhenUnlocked] = useState(false);
     const [chancesModalOpen, setChancesModalOpen] = useState(false);
+
+    useEffect(() => {
+        let active = true;
+        getUserPreference<boolean>(BATTLE_BOND_PREF_ONLY_WHEN_UNLOCKED, false).then((val) => {
+            if (active) setOnlyShowBondWhenUnlocked(Boolean(val));
+        });
+        return () => {
+            active = false;
+        };
+    }, []);
     const [tooltipInfo, setTooltipInfo] = useState<{ title: string; desc: string } | null>(null);
     const [pendingTriggers, setPendingTriggers] = useState<RoundEndTrigger[] | null>(null);
 
@@ -295,26 +317,51 @@ export function TrackerSection() {
         onRefresh: () => setRefreshNonce((n) => n + 1)
     });
 
+    const bondSummary = getBattleBondSummary(happy, loyal, normalizeBattleBondState(trackers.battleBondData));
+    const showBondPill =
+        mode === 'Pokémon' &&
+        (!onlyShowBondWhenUnlocked || bondSummary.unlockedCount > 0 || bondSummary.cappedCount > 0);
+
     const megaChargesHeaderElements = (
-        <div className="tracker-section__mega-charges">
-            <span className="text-label">Mega Charges</span>
-            <TooltipIcon
-                onClick={() =>
-                    setTooltipInfo({
-                        title: 'Mega Charges (Key Stone)',
-                        desc: 'Key Stones hold up to 10 Mega Charges. Mega-Evolving costs 1 Willpower + 1 Mega Charge, and maintaining Mega Evolution costs 1 Mega Charge at the start of each new Round (and persists if recalled). Multiple Pokémon can share a Trainer’s Key Stone charges, and all charges recharge daily on a Long Rest.'
-                    })
-                }
-            />
-            <span className="text-label">:</span>
-            <NumberSpinner
-                value={trackers.megaCharges ?? 10}
-                onChange={(value) => updateTracker('megaCharges', Math.max(0, Math.min(10, value)))}
-                min={0}
-                max={10}
-                compact
-            />
-            <span className="text-label">/ 10</span>
+        <div className="tracker-section__header-controls">
+            {showBondPill && (
+                <button
+                    type="button"
+                    className={`action-button action-button--dark tracker-section__bond-pill${bondSummary.unlockedCount > 0 ? ' tracker-section__bond-pill--active' : ''}`}
+                    onClick={() => setShowBattleBondModal(true)}
+                    title={
+                        bondSummary.cappedCount > 0
+                            ? `Battle Bond (${bondSummary.cappedCount} above Party Cap)`
+                            : 'Open Battle Bond tracker'
+                    }
+                    aria-label="Open Battle Bond tracker"
+                >
+                    <Heart size={12} />
+                    <span>
+                        Bond {bondSummary.unusedUnlockedCount}/{bondSummary.unlockedCount}
+                    </span>
+                </button>
+            )}
+            <div className="tracker-section__mega-charges">
+                <span className="text-label">Mega Charges</span>
+                <TooltipIcon
+                    onClick={() =>
+                        setTooltipInfo({
+                            title: 'Mega Charges (Key Stone)',
+                            desc: 'Key Stones hold up to 10 Mega Charges. Mega-Evolving costs 1 Willpower + 1 Mega Charge, and maintaining Mega Evolution costs 1 Mega Charge at the start of each new Round (and persists if recalled). Multiple Pokémon can share a Trainer’s Key Stone charges, and all charges recharge daily on a Long Rest.'
+                        })
+                    }
+                />
+                <span className="text-label">:</span>
+                <NumberSpinner
+                    value={trackers.megaCharges ?? 10}
+                    onChange={(value) => updateTracker('megaCharges', Math.max(0, Math.min(10, value)))}
+                    min={0}
+                    max={10}
+                    compact
+                />
+                <span className="text-label">/ 10</span>
+            </div>
         </div>
     );
 
@@ -554,6 +601,12 @@ export function TrackerSection() {
             {chancesModalOpen && <TakeChancesModal onClose={() => setChancesModalOpen(false)} />}
             {showClashModal && <ClashModal onClose={() => setShowClashModal(false)} />}
             {showRestModal && <RestModal onClose={() => setShowRestModal(false)} />}
+            {showBattleBondModal && (
+                <BattleBondModal
+                    onClose={() => setShowBattleBondModal(false)}
+                    onOnlyWhenUnlockedChange={setOnlyShowBondWhenUnlocked}
+                />
+            )}
             {showManeuversModal && <ManeuversModal onClose={() => setShowManeuversModal(false)} />}
 
             {pendingTriggers && (

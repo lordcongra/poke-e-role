@@ -11,6 +11,7 @@ import type {
 import { getKnownAbility } from '@/data/abilities/knownAbilities';
 import { mapAttr, mapSkill, parseFiniteNumber } from './mapperHelpers';
 import { parsePokedex } from './parseCharacterFeatures';
+import { createEmptyBattleBondState, normalizeBattleBondState } from '@/utils/combat/battleBondUtils';
 
 export function parseExtraCategories(meta: Record<string, unknown>): ExtraCategory[] {
     try {
@@ -87,6 +88,20 @@ export function parseTrackers(meta: Record<string, unknown>) {
         }
     }
 
+    let parsedBattleBondData = createEmptyBattleBondState();
+    if (meta['battle-bond-data']) {
+        try {
+            const rawBond =
+                typeof meta['battle-bond-data'] === 'string'
+                    ? JSON.parse(meta['battle-bond-data'])
+                    : meta['battle-bond-data'];
+            parsedBattleBondData = normalizeBattleBondState(rawBond);
+        } catch (e) {
+            console.warn('[StateMapper] Failed to parse battle-bond-data from metadata:', e);
+            parsedBattleBondData = createEmptyBattleBondState();
+        }
+    }
+
     return {
         actions: parseFiniteNumber(meta['actions-used'], 0),
         evade: meta['evasions-used'] === true || meta['evasions-used'] === 'true',
@@ -103,7 +118,8 @@ export function parseTrackers(meta: Record<string, unknown>) {
         megaCharges: parseFiniteNumber(meta['mega-charges'], 10),
         bankedAccDice: parsedBankedAccDice,
         boostLevels: parsedBoostLevels,
-        activeCombatBoost: parsedActiveCombatBoost
+        activeCombatBoost: parsedActiveCombatBoost,
+        battleBondData: parsedBattleBondData
     };
 }
 

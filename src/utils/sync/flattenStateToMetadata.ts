@@ -1,4 +1,5 @@
 import type { CharacterState } from '../../store/storeTypes';
+import { normalizeBattleBondState } from '@/utils/combat/battleBondUtils';
 
 /**
  * Sanitizes legacy backup strings to avoid bloating token metadata.
@@ -212,6 +213,7 @@ export function flattenStateToMetadata(state: CharacterState): Record<string, st
             flatMetadata['banked-acc-dice'] = JSON.stringify(tr.bankedAccDice || {});
             flatMetadata['boost-levels'] = JSON.stringify(tr.boostLevels || {});
             flatMetadata['active-combat-boost'] = tr.activeCombatBoost ? JSON.stringify(tr.activeCombatBoost) : '';
+            flatMetadata['battle-bond-data'] = JSON.stringify(normalizeBattleBondState(tr.battleBondData));
         }
 
         // --- MOVES DATA (100% Fidelity: preserves custom power, scaling, tags, and descriptions) ---

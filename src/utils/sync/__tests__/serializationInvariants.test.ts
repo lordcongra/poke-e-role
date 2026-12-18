@@ -2518,4 +2518,75 @@ describe('Token Metadata & Serialization Invariants', () => {
             'Badge fallback ID is deterministic'
         );
     });
+
+    it('Explicitly serializes and hydrates battle-bond-data including empty arrays and objects', () => {
+        const emptyState = createTestCharacterState({
+            trackers: {
+                actions: 0,
+                evade: false,
+                clash: false,
+                chances: 0,
+                fate: 0,
+                globalAcc: 0,
+                globalDmg: 0,
+                globalSucc: 0,
+                globalChance: 0,
+                ignoredPain: 0,
+                firstHitAcc: false,
+                firstHitDmg: false,
+                megaCharges: 10,
+                bankedAccDice: {},
+                boostLevels: {},
+                battleBondData: {
+                    usedIds: [],
+                    partyCap: null,
+                    customOverrides: {},
+                    customEntries: []
+                }
+            }
+        });
+
+        const emptyMeta = flattenStateToMetadata(emptyState);
+        assert.equal(
+            emptyMeta['battle-bond-data'],
+            JSON.stringify({ usedIds: [], partyCap: null, customOverrides: {}, customEntries: [] }),
+            'battle-bond-data must explicitly serialize empty arrays/objects and null partyCap'
+        );
+
+        const populatedState = createTestCharacterState({
+            trackers: {
+                ...emptyState.trackers,
+                battleBondData: {
+                    usedIds: ['bb-lv1'],
+                    partyCap: 3,
+                    customOverrides: { 'bb-lv1': { title: 'Custom Bond 1' } },
+                    customEntries: [
+                        {
+                            id: 'bb-custom-6',
+                            tier: 6,
+                            title: 'Apex Bond',
+                            minHappy: 6,
+                            minLoyal: 6,
+                            description: 'Homebrew Lv 6',
+                            isCustom: true
+                        }
+                    ]
+                }
+            }
+        });
+
+        const populatedMeta = flattenStateToMetadata(populatedState);
+        const hydrated = hydrateStateFromMetadata(populatedMeta, emptyState);
+        assert.deepEqual(hydrated.trackers?.battleBondData, populatedState.trackers.battleBondData);
+
+        // Delta merge with empty state must overwrite stale populated battle-bond-data
+        const merged = Object.assign({}, populatedMeta, emptyMeta);
+        const rehydratedEmpty = hydrateStateFromMetadata(merged, populatedState);
+        assert.deepEqual(rehydratedEmpty.trackers?.battleBondData, {
+            usedIds: [],
+            partyCap: null,
+            customOverrides: {},
+            customEntries: []
+        });
+    });
 });

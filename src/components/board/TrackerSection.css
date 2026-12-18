@@ -4,8 +4,31 @@
     padding: 8px 10px;
 }
 
-.tracker-section__mega-charges {
+.tracker-section__header-controls {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+.tracker-section__bond-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.tracker-section__bond-pill--active {
+    border-color: var(--primary);
+}
+
+.tracker-section__mega-charges {
     display: flex;
     align-items: center;
     gap: 5px;
