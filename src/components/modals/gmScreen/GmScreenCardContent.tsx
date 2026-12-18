@@ -205,6 +205,7 @@ export function GmScreenCardContent({ itemId }: GmScreenCardContentProps) {
     }
 
     const gimmickIds = [
+        'gimmick-battle-bond',
         'gimmick-dynamax-gigamax',
         'gimmick-max-moves',
         'gimmick-mega-evolution',

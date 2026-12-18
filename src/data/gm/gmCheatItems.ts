@@ -1918,6 +1918,48 @@ ${formatDiscordTable(
 > 💡 *Note: Assist and partner rules are from Prof. Drake’s optional Pokémon Rangers supplement for Pokerole.*`
     },
     {
+        id: 'gimmick-battle-bond',
+        title: 'Battle Bond',
+        category: 'gimmicks',
+        categoryLabel: 'Gimmicks',
+        badge: 'Happy & Loyal • 1 / Battle',
+        summary:
+            '5-tier bond system driven by Happiness and Loyalty traits, 1/battle per level, highest tier limited to 1 Pokémon per party, and customizable effects.',
+        keywords: [
+            'battle bond',
+            'bond',
+            'happiness',
+            'loyalty',
+            'gimmick',
+            'transformation',
+            'together forever',
+            'disobedient',
+            'training points',
+            'clash',
+            'initiative',
+            'will point',
+            'homebrew'
+        ],
+        broadcastText:
+            'Battle Bond:\n• Driven by Happiness & Loyalty (gained via role-play). Only 1 Pokémon per party can access the highest level (ties chosen before battle). Each level activates 1/battle. Disobedient Pokémon cannot use Battle Bonds. Customizable.\n• Lv 1 (3/3) I wanna be the very best: Reroll all dice in 1 Roll (keep highest) OR +TP equal to Trainer Rank.\n• Lv 2 (4/3) You teach me, I’ll teach you!: 5 Chance dice to cure Status OR roll full Damage Pool on successful Clash.\n• Lv 3 (4/4) And I believe!: Recover 1 Will on 3+ extra successes when spending Will for auto-success OR +3 Extra Damage Dice on a successful Move.\n• Lv 4 (5/4) Oh, we are unbeatable!: Go first in Initiative OR Trainer acts in both battlefield & Trainer Zone.\n• Lv 5 (5/5) Together Forever: Transform (full HP/Will/Status restore, limits/moves/Ability at Storyteller discretion, stay conscious at 0 HP until Round end).',
+        discordMarkdown: `## 💖 **Battle Bond**
+> *Supported in this app via the Bond button in the Round Tracker header, with homebrew customization.*
+
+• **Rules & Usage:**
+  - Determined by **Happiness** and **Loyalty** traits (increased through role-play across sessions).
+  - Only **1 Pokémon per party** can access the highest level; other party members can only use lower levels.
+  - If two or more Pokémon are tied, you may choose which gets the highest level before a battle.
+  - Each Battle Bond level per Pokémon can activate **only once per battle**.
+  - **Disobedient Pokémon** cannot use Battle Bonds. Customizable at Storyteller's discretion.
+
+• **Battle Bond Levels:**
+  - **Level 1 — I wanna be the very best** *(Happy 3 / Loyal 3)*: Re-roll all dice in 1 Roll (keep highest) **OR** gain extra TP at battle end equal to Trainer's Rank.
+  - **Level 2 — You teach me, I'll teach you!** *(Happy 4 / Loyal 3)*: Roll 5 Chance dice to cure a Status Ailment **OR** roll full Damage Pool on a successful Clash.
+  - **Level 3 — And I believe!** *(Happy 4 / Loyal 4)*: Recover 1 Will when spending Will for an auto-success with 3+ extra successes (rest of battle) **OR** +3 Extra damage dice on a successful Move.
+  - **Level 4 — Oh, we are unbeatable!** *(Happy 5 / Loyal 4)*: Go first in Initiative **OR** Trainer counts as both on the battlefield and in the Trainer Zone while Pokémon is conscious and in-battle.
+  - **Level 5 — Together Forever** *(Happy 5 / Loyal 5)*: Transform (custom or Advanced Tactics; may raise limits, change Moves & Ability at Storyteller's discretion). Restore Full HP, all spent Will, & cure Status. Remain conscious at 0 HP until end of the Round.`
+    },
+    {
         id: 'gimmick-dynamax-gigamax',
         title: 'Dynamax & Gigantamax',
         category: 'gimmicks',

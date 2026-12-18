@@ -1,6 +1,6 @@
 /**
  * Pokerole GM Screen - Battle Gimmicks Data
- * Covers Dynamax & Gigamax, Max Moves, Mega-Evolution, Terastallization, and Z-Moves.
+ * Covers Battle Bond, Dynamax & Gigamax, Max Moves, Mega-Evolution, Terastallization, and Z-Moves.
  */
 
 export interface GimmickRuleSection {
@@ -19,6 +19,13 @@ export interface MaxFormStatRow {
 
 export interface ZMoveRankBudgetRow {
     rank: string;
+    effects: string;
+}
+
+export interface BattleBondLevelRow {
+    level: string;
+    title: string;
+    minScores: string;
     effects: string;
 }
 
@@ -53,6 +60,66 @@ export const Z_MOVE_RANK_BUDGET_TABLE: ZMoveRankBudgetRow[] = [
     { rank: 'Ace', effects: '5 Effects' },
     { rank: 'Master+', effects: '6 Effects' }
 ];
+
+export const BATTLE_BOND_LEVELS_TABLE: BattleBondLevelRow[] = [
+    {
+        level: 'Level 1',
+        title: 'I wanna be the very best',
+        minScores: 'Happy 3 / Loyal 3',
+        effects:
+            'Choose One: (1) Re-roll all dice in one Roll (Accuracy, Damage, Evasion, Clash, etc.) and keep the highest result. (2) Gain extra Training Points at battle end equal to Trainer’s Rank (Starter 1, Rookie 2, Standard 3, etc.).'
+    },
+    {
+        level: 'Level 2',
+        title: 'You teach me, I’ll teach you!',
+        minScores: 'Happy 4 / Loyal 3',
+        effects:
+            'Choose One: (1) Roll 5 Chance dice to cure a Status Ailment. (2) On a successful Clash, roll your full Damage Pool against the Target (Strength + Move Power - Foe’s Defense).'
+    },
+    {
+        level: 'Level 3',
+        title: 'And I believe!',
+        minScores: 'Happy 4 / Loyal 4',
+        effects:
+            'Choose One: (1) For the rest of the battle, when spending Will for an auto-success, recover 1 Will Point if that roll gets 3+ more successes than required. (2) On a successful Move, add 3 Extra damage dice to the Damage pool.'
+    },
+    {
+        level: 'Level 4',
+        title: 'Oh, we are unbeatable!',
+        minScores: 'Happy 5 / Loyal 4',
+        effects:
+            'Choose One: (1) Go first in Initiative order (stalemates resolved by highest Initiative score). (2) Trainer mounts or marches alongside the Pokémon; while conscious and in-battle, Trainer counts as both on the battlefield and in the Trainer Zone with all benefits and no downsides.'
+    },
+    {
+        level: 'Level 5',
+        title: 'Together Forever',
+        minScores: 'Happy 5 / Loyal 5',
+        effects:
+            'Transform (custom or Advanced Tactics). May raise limits, change Move pool & pick a new Ability (Storyteller’s discretion). On transform: Restore Full HP, all spent Will Points, & heal all Status Ailments/Conditions. If reduced to 0 HP, remain conscious until the end of the Round.'
+    }
+];
+
+export const BATTLE_BOND_DATA: GimmickCardData = {
+    id: 'gimmick-battle-bond',
+    title: 'Battle Bond',
+    badge: 'Happy & Loyal • 1 / Battle',
+    appNote: 'Supported in this app via the Bond button in the Round Tracker header, with homebrew customization.',
+    sections: [
+        {
+            id: 'battle-bond-rules',
+            title: 'Rules & Usage',
+            badge: 'Requirements',
+            rules: [
+                'Battle Bond level is determined by both Happiness and Loyalty traits (increased through role-play and across several game sessions).',
+                'Only one Pokémon per party can access the highest level of Battle Bond; other party members can only use lower levels (e.g., if Pikachu has Level 3, others may only reach Levels 1 and 2).',
+                'If two or more Pokémon have their scores tied, you may choose which gets the highest Battle Bond level before a battle.',
+                'Each Battle Bond level per Pokémon can activate only once per battle.',
+                'Disobedient Pokémon cannot use Battle Bonds.',
+                'Battle Bonds are customizable; tables and Storytellers can create custom effects or tiers.'
+            ]
+        }
+    ]
+};
 
 export const DYNAMAX_GIGAMAX_DATA: GimmickCardData = {
     id: 'gimmick-dynamax-gigamax',

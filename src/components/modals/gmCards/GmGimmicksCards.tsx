@@ -1,11 +1,13 @@
 import React from 'react';
-import { Flame, Zap, Shield, Gem, Sparkles, Megaphone, Info } from 'lucide-react';
+import { Flame, Zap, Shield, Gem, Sparkles, Heart, Megaphone, Info } from 'lucide-react';
 import {
+    BATTLE_BOND_DATA,
     DYNAMAX_GIGAMAX_DATA,
     MAX_MOVES_DATA,
     MEGA_EVOLUTION_DATA,
     TERASTALLIZATION_DATA,
     Z_MOVES_DATA,
+    BATTLE_BOND_LEVELS_TABLE,
     MAX_FORMS_TABLE,
     Z_MOVE_RANK_BUDGET_TABLE,
     type GimmickCardData,
@@ -18,6 +20,7 @@ interface GmGimmicksCardsProps {
 }
 
 const GIMMICK_CARDS_BY_ID: Record<string, GimmickCardData> = {
+    'gimmick-battle-bond': BATTLE_BOND_DATA,
     'gimmick-dynamax-gigamax': DYNAMAX_GIGAMAX_DATA,
     'gimmick-max-moves': MAX_MOVES_DATA,
     'gimmick-mega-evolution': MEGA_EVOLUTION_DATA,
@@ -27,6 +30,8 @@ const GIMMICK_CARDS_BY_ID: Record<string, GimmickCardData> = {
 
 function getGimmickIcon(itemId: string): React.ReactNode {
     switch (itemId) {
+        case 'gimmick-battle-bond':
+            return <Heart size={16} color="var(--primary)" />;
         case 'gimmick-dynamax-gigamax':
             return <Flame size={16} color="var(--primary)" />;
         case 'gimmick-max-moves':
@@ -71,6 +76,35 @@ export const GmGimmicksCards: React.FC<GmGimmicksCardsProps> = ({ itemId }) => {
                 >
                     <Info size={15} color="var(--primary)" style={{ flexShrink: 0 }} />
                     <span>{cardData.appNote}</span>
+                </div>
+            )}
+
+            {itemId === 'gimmick-battle-bond' && (
+                <div className="gm-table-wrapper">
+                    <table className="gm-table">
+                        <thead>
+                            <tr>
+                                <th>Level</th>
+                                <th>Title</th>
+                                <th>Min Scores</th>
+                                <th>Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {BATTLE_BOND_LEVELS_TABLE.map((row) => (
+                                <tr key={row.level}>
+                                    <td style={{ whiteSpace: 'nowrap' }}>
+                                        <strong>{row.level}</strong>
+                                    </td>
+                                    <td>
+                                        <strong>{row.title}</strong>
+                                    </td>
+                                    <td style={{ whiteSpace: 'nowrap' }}>{row.minScores}</td>
+                                    <td>{row.effects}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             )}
 
