@@ -24,6 +24,20 @@ describe('battleBondUtils', () => {
         ]);
     });
 
+    it('matches key official Corebook v3.1 rule phrases for all 5 levels', () => {
+        const [lv1, lv2, lv3, lv4, lv5] = OFFICIAL_BATTLE_BOND_ENTRIES;
+        expect(lv1.description).toContain('Re-roll all dice in one of your Rolls');
+        expect(lv1.description).toContain('extra Training Points');
+        expect(lv2.description).toContain('Roll 5 Chance dice');
+        expect(lv2.description).toContain('full Damage Pool');
+        expect(lv3.description).toContain('recover one Will point');
+        expect(lv3.description).toContain('Add 3 Extra damage dice');
+        expect(lv4.description).toContain('Go first in the initiative order');
+        expect(lv4.description).toContain('Trainer Zone');
+        expect(lv5.description).toContain('Your Pokémon transforms');
+        expect(lv5.description).toContain('0 HP, it will remain conscious until the end of the Round');
+    });
+
     it('computes unlocked tiers and summary counts accurately', () => {
         const empty = createEmptyBattleBondState();
         expect(getBattleBondSummary(2, 2, empty)).toEqual({

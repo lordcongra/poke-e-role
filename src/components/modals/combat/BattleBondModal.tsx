@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Heart, Plus, RotateCcw, X, Check } from 'lucide-react';
 import { useCharacterStore } from '@/store/useCharacterStore';
 import { NumberSpinner } from '@/components/ui/NumberSpinner';
+import { CollapsingSection } from '@/components/ui/CollapsingSection';
+import { BATTLE_BOND_DATA } from '@/data/gm/gmGimmicksData';
 import { broadcastInfo } from '@/utils/combat/diceRoller';
 import { getUserPreference, setUserPreference } from '@/utils/sync/userPreferences';
 import {
@@ -157,7 +159,12 @@ export function BattleBondModal({ onClose, onOnlyWhenUnlockedChange }: BattleBon
 
                 <div className="battle-bond-modal__controls">
                     <div className="battle-bond-modal__cap-group">
-                        <span className="text-label">Party Cap:</span>
+                        <span
+                            className="text-label"
+                            title="Only one Pokémon per party can use the highest Battle Bond level. Other party members are limited to lower levels; ties are chosen before battle."
+                        >
+                            Party Cap:
+                        </span>
                         <button
                             type="button"
                             className={`action-button ${bondState.partyCap === null ? 'action-button--theme' : 'action-button--dark'} battle-bond-entry__icon-btn`}
@@ -214,6 +221,18 @@ export function BattleBondModal({ onClose, onOnlyWhenUnlockedChange }: BattleBon
                 </div>
 
                 <div className="battle-bond-modal__body">
+                    <CollapsingSection
+                        title={<span className="text-label">Battle Bond Rules &amp; Usage</span>}
+                        defaultCollapsed
+                        className="sheet-panel battle-bond-modal__rules"
+                    >
+                        <ul className="battle-bond-modal__rules-list">
+                            {(BATTLE_BOND_DATA.sections[0]?.rules ?? []).map((rule) => (
+                                <li key={rule}>{rule}</li>
+                            ))}
+                        </ul>
+                    </CollapsingSection>
+
                     {grouped.map((group) => (
                         <div key={group.tier} className="battle-bond-modal__tier-group">
                             <div className="battle-bond-modal__tier-header">

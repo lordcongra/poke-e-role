@@ -37,7 +37,7 @@ export const OFFICIAL_BATTLE_BOND_ENTRIES: BattleBondEntry[] = [
         minHappy: 3,
         minLoyal: 3,
         description:
-            'Once per battle, spend 1 Will to reroll up to 2 failed dice on an Accuracy, Evasion, or Clash roll.'
+            "Choose One:\n• Re-roll all dice in one of your Rolls (Accuracy, Damage, Evasion, Clash, etc.) and keep the highest result.\n• Obtain extra Training Points at the end of the battle equal to the Trainer's Rank (i.e. Starter 1 point, Rookie 2 points, Standard 3 points, and so on)."
     },
     {
         id: 'bb-lv2',
@@ -46,7 +46,7 @@ export const OFFICIAL_BATTLE_BOND_ENTRIES: BattleBondEntry[] = [
         minHappy: 4,
         minLoyal: 3,
         description:
-            'Once per battle, take an extra Action without suffering the multiple-action penalty, or let your Trainer command from afar.'
+            "Choose One:\n• Roll 5 Chance dice for the Pokémon to cure itself of a Status Ailment.\n• On a successful Clash, the Pokémon may roll their full Damage Pool against their Target (i.e. Strength + Move's Power - Foe's Defense)."
     },
     {
         id: 'bb-lv3',
@@ -54,7 +54,8 @@ export const OFFICIAL_BATTLE_BOND_ENTRIES: BattleBondEntry[] = [
         title: 'And I believe!',
         minHappy: 4,
         minLoyal: 4,
-        description: 'Once per battle, shrug off a status ailment or ignore Pain penalties for the rest of the round.'
+        description:
+            'Choose One:\n• For the rest of the battle, if you spend Will Points to get an automatic success on a roll and that roll gets 3 more successes than required, you recover one Will point.\n• On a successful Move, Add 3 Extra damage dice to the Damage pool.'
     },
     {
         id: 'bb-lv4',
@@ -62,7 +63,8 @@ export const OFFICIAL_BATTLE_BOND_ENTRIES: BattleBondEntry[] = [
         title: 'Oh, we are unbeatable!',
         minHappy: 5,
         minLoyal: 4,
-        description: 'Once per battle, add 2 automatic successes to a single Accuracy, Damage, Evasion, or Clash roll.'
+        description:
+            'Choose One:\n• Go first in the initiative order. In case of a stalemate, the highest Initiative score wins.\n• The Trainer can mount on the Pokémon or march alongside them during battle to fight together. As long as the Pokémon is conscious and in-battle, the Trainer is considered to be both on the battlefield and in the Trainer Zone, getting all benefits from each zone and none of the downsides.'
     },
     {
         id: 'bb-lv5',
@@ -71,7 +73,7 @@ export const OFFICIAL_BATTLE_BOND_ENTRIES: BattleBondEntry[] = [
         minHappy: 5,
         minLoyal: 5,
         description:
-            'Once per battle, survive a knockout at 1 HP with 1 Will restored, or unleash a synchronized signature turn.'
+            "Your Pokémon transforms (It can be a custom transformation or one from Advanced Tactics). You may increase their limits, change their Move pool & choose a new Ability at Storyteller's discretion. Upon transforming, the Pokémon: Restores Full HP, restores all spent Will Points, and Heals all Status Ailments/Conditions. If the Pokémon reaches 0 HP, it will remain conscious until the end of the Round.\nTip: You can create custom forms for your Pokémon in the Homebrew Workshop."
     }
 ];
 
