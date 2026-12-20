@@ -1924,7 +1924,7 @@ ${formatDiscordTable(
         categoryLabel: 'Gimmicks',
         badge: 'Happy & Loyal • 1 / Battle',
         summary:
-            '5-tier bond system driven by Happiness and Loyalty traits, 1/battle per level across your party, highest tier limited to 1 Pokémon per party, and customizable effects.',
+            '5-tier bond system driven by Happiness and Loyalty traits, 1/battle per level across your party (a single Pokémon may use multiple different levels), highest tier limited to 1 Pokémon per party, and customizable effects.',
         keywords: [
             'battle bond',
             'bond',
@@ -1941,7 +1941,7 @@ ${formatDiscordTable(
             'homebrew'
         ],
         broadcastText:
-            'Battle Bond:\n• Driven by Happiness & Loyalty (gained via role-play). Only 1 Pokémon per party can access the highest level (ties chosen before battle). Each level can only be used once per battle across your party (e.g., using Lv 1 on one Pokémon locks Lv 1 for the rest of the team that battle). Disobedient Pokémon cannot use Battle Bonds. Customizable.\n• Lv 1 (3/3) I wanna be the very best: Reroll all dice in 1 Roll (keep highest) OR +TP at battle end equal to Trainer Rank.\n• Lv 2 (4/3) You teach me, I’ll teach you!: 5 Chance dice to cure Status OR roll full Damage Pool on successful Clash.\n• Lv 3 (4/4) And I believe!: For the rest of the battle, recover 1 Will on 3+ extra successes when spending Will for auto-success OR +3 Extra Damage Dice on a successful Move.\n• Lv 4 (5/4) Oh, we are unbeatable!: Go first in Initiative (stalemate: highest Initiative score wins) OR Trainer acts in both battlefield & Trainer Zone (while conscious & in-battle; all benefits, no downsides).\n• Lv 5 (5/5) Together Forever: Transform (full HP/Will/Status restore, limits/moves/Ability at Storyteller discretion, stay conscious at 0 HP until Round end).',
+            'Battle Bond:\n• Driven by Happiness & Loyalty (gained via role-play). Only 1 Pokémon per party can access the highest level (ties chosen before battle). Each level can only be used once per battle across your party (e.g., using Lv 1 on one Pokémon locks Lv 1 for the rest of the team that battle). A single Pokémon can use multiple different levels in the same battle (even all 5), consuming them for the rest of the party. Disobedient Pokémon cannot use Battle Bonds. Customizable.\n• Lv 1 (3/3) I wanna be the very best: Reroll all dice in 1 Roll (keep highest) OR +TP at battle end equal to Trainer Rank.\n• Lv 2 (4/3) You teach me, I’ll teach you!: 5 Chance dice to cure Status OR roll full Damage Pool on successful Clash.\n• Lv 3 (4/4) And I believe!: For the rest of the battle, recover 1 Will on 3+ extra successes when spending Will for auto-success OR +3 Extra Damage Dice on a successful Move.\n• Lv 4 (5/4) Oh, we are unbeatable!: Go first in Initiative (stalemate: highest Initiative score wins) OR Trainer acts in both battlefield & Trainer Zone (while conscious & in-battle; all benefits, no downsides).\n• Lv 5 (5/5) Together Forever: Transform (full HP/Will/Status restore, limits/moves/Ability at Storyteller discretion, stay conscious at 0 HP until Round end).',
         discordMarkdown: `## 💖 **Battle Bond**
 > *Supported in this app via the Bond button in the Round Tracker header, with homebrew customization.*
 
@@ -1950,6 +1950,7 @@ ${formatDiscordTable(
   - Only **1 Pokémon per party** can access the highest level; other party members can only use lower levels.
   - If two or more Pokémon are tied, you may choose which gets the highest level before a battle.
   - Each level of Battle Bond can only be used **once per battle across your party** (if you use Level 1 with one Pokémon, you cannot use Level 1 again with another in the same battle).
+  - A single Pokémon can use **multiple different Battle Bond levels** in the same battle (theoretically all 5), though doing so leaves those levels unavailable for the rest of your party.
   - **Disobedient Pokémon** cannot use Battle Bonds. Battle Bonds are customizable; feel free to create your own.
 
 • **Battle Bond Levels:**
