@@ -113,7 +113,7 @@ export const BATTLE_BOND_DATA: GimmickCardData = {
                 'Battle Bond level is determined by both Happiness and Loyalty traits (increased through role-play and across several game sessions).',
                 'Only one Pokémon per party can access the highest level of Battle Bond; other party members can only use lower levels (e.g., if Pikachu has Level 3, others may only reach Levels 1 and 2).',
                 'If two or more Pokémon have their scores tied, you may choose which gets the highest Battle Bond level before a battle.',
-                'Each Battle Bond level per Pokémon can activate only once per battle.',
+                'Each level of Battle Bond can only be used once per battle across your party (e.g., if you used Level 1 with one Pokémon, you cannot use Level 1 again with another Pokémon in the same battle).',
                 'Disobedient Pokémon cannot use Battle Bonds.',
                 'Battle Bonds are customizable; tables and Storytellers can create custom effects or tiers.'
             ]

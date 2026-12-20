@@ -112,7 +112,7 @@ export function BattleBondEntryRow({
                 <div className="battle-bond-entry__actions">
                     <label
                         className="battle-bond-entry__used-label"
-                        title="Once per battle (resets manually or on Rest)"
+                        title="Each level can only be used once per battle across your party (tracked per sheet; resets manually or on Rest)"
                     >
                         <input type="checkbox" checked={isUsed} onChange={() => onToggleUsed(entry.id)} />
                         Used
